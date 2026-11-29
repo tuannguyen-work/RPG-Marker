@@ -103,7 +103,7 @@ index 4bf99c7..cb687e6 100644
      }
      
 diff --git a/ios/binding-mri-ios.cpp b/ios/binding-mri-ios.cpp
-index 1da3b5c..fe3b087 100644
+index 1da3b5c..4cfff17 100644
 --- a/ios/binding-mri-ios.cpp
 +++ b/ios/binding-mri-ios.cpp
 @@ -441,8 +441,10 @@ static void mriBindingInit() {
@@ -227,7 +227,7 @@ index 1da3b5c..fe3b087 100644
      }
      
      /* Execute preloaded scripts */
-@@ -4231,6 +4282,36 @@ else
+@@ -4231,6 +4282,47 @@ else
    puts "[MKXP-Z] MiniFFI class not defined yet, skipping patch"
  end
  
@@ -261,10 +261,21 @@ index 1da3b5c..fe3b087 100644
 +  puts "[MKXP-Z] [OK] StringInput uses Ruby 1.8 byte semantics"
 +end
 +
++# ---------- Pokemon Essentials: Pokegear checks before the player exists ----------
++# Field controls check $Trainer.pokegear (e.g. Insurgence's DexNav key), which raised
++# NoMethodError when pressed during the intro, before the player is created. On PC that key is
++# rarely pressed there; the on-screen Z button made it easy. No player means no Pokegear.
++if Object.const_defined?(:PokeBattle_Trainer) && !nil.respond_to?(:pokegear)
++  class NilClass
++    def pokegear; false; end
++  end
++  puts "[MKXP-Z] [OK] Pokegear check is safe before the player exists"
++end
++
  # ---------- NEW: YEA Debug Extension F10-trap neutralizer ----------
  # Yanfly Engine Ace - Debug Extension hooks Scene_Base#update so that pressing
  # F10 opens an in-game eval window via a Ruby `loop do` that only exits on
-@@ -5036,7 +5117,7 @@ static void mriBindingExecute() {
+@@ -5036,7 +5128,7 @@ static void mriBindingExecute() {
          // We use the volatile stack_anchor_start declared at the top of this function.
          MKXP_DEBUG_LOG("About to call ruby_init_stack with stack anchor at %p...\n", 
                  (void*)&stack_anchor_start);
@@ -273,7 +284,7 @@ index 1da3b5c..fe3b087 100644
          MKXP_DEBUG_LOG("ruby_init_stack completed");
          
          MKXP_DEBUG_LOG("About to call ruby_init...");
-@@ -5056,9 +5137,13 @@ static void mriBindingExecute() {
+@@ -5056,9 +5148,13 @@ static void mriBindingExecute() {
          MKXP_DEBUG_LOG("Ruby already initialized, skipping init calls");
          // Even when reusing Ruby, we need to ensure the stack is properly anchored
          // This is important for proper GC behavior across game launches
@@ -288,7 +299,7 @@ index 1da3b5c..fe3b087 100644
      MKXP_DEBUG_LOG("About to call ruby_options...");
      std::vector<const char*> rubyArgsC{"mkxp-z"};
      rubyArgsC.push_back("-e ");
-@@ -5113,6 +5198,7 @@ static void mriBindingExecute() {
+@@ -5113,6 +5209,7 @@ static void mriBindingExecute() {
          shState->rtData().rqTermAck.set();
          return;
      }
