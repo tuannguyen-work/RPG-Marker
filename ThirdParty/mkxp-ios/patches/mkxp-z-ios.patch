@@ -1,8 +1,117 @@
+diff --git a/binding/filesystem-binding.cpp b/binding/filesystem-binding.cpp
+index 9c479a0..3f85f71 100644
+--- a/binding/filesystem-binding.cpp
++++ b/binding/filesystem-binding.cpp
+@@ -291,7 +291,10 @@ void fileIntBindingInit() {
+      * insert our utf8proc that ensures all read strings will be
+      * UTF-8 encoded */
+     VALUE marsh = rb_const_get(rb_cObject, rb_intern("Marshal"));
+-    rb_define_alias(rb_singleton_class(marsh), "_mkxp_load_alias", "load");
++    // Bindings are set up again for every game run in the same Ruby VM: alias the original only
++    // once, or the alias would point at our wrapper and recurse forever.
++    if (!rb_respond_to(marsh, rb_intern("_mkxp_load_alias")))
++        rb_define_alias(rb_singleton_class(marsh), "_mkxp_load_alias", "load");
+     _rb_define_module_function(marsh, "load", _marshalLoad);
+ #endif
+ }
+diff --git a/binding/miniffi-binding.cpp b/binding/miniffi-binding.cpp
+index 4bf99c7..878545d 100644
+--- a/binding/miniffi-binding.cpp
++++ b/binding/miniffi-binding.cpp
+@@ -252,10 +252,40 @@ void* miniffi_call_cb(void *args) {
+     }
+ #endif
+ 
++// Windows calls that games need answered with more than 0 on iOS (their DLLs are stubbed):
++// - GetAsyncKeyState/GetKeyState: the virtual gamepad and keyboard. Pokemon Essentials XP
++//   (e.g. Pokemon Insurgence) reads every key this way; with 0 it sees no input at all.
++// - The game window is always the foreground window, owned by the calling thread. Essentials
++//   ignores keys unless pbSameThread(GetForegroundWindow()) is true.
++// Qundef means: no emulation, return 0 as before.
++static VALUE emulateStubbedWindowsCall(VALUE self, int argc, VALUE *argv) {
++    VALUE name = rb_iv_get(self, "_funcname");
++    if (!RB_TYPE_P(name, RUBY_T_STRING))
++        return Qundef;
++    const char *function = RSTRING_PTR(name);
++    if (!strcasecmp(function, "GetAsyncKeyState") || !strcasecmp(function, "GetKeyState")) {
++        // Defined by the Win32API patch that runs before the game's Main script.
++        VALUE check = rb_gv_get("$__mkxpz_check_keystate_proc");
++        if (argc < 1 || NIL_P(check))
++            return Qundef;
++        VALUE pressed = rb_funcall(check, rb_intern("call"), 1, rb_Integer(argv[0]));
++        return INT2FIX(FIXNUM_P(pressed) && FIX2INT(pressed) == 1 ? 0x8000 : 0);
++    }
++    if (!strcasecmp(function, "GetForegroundWindow") || !strcasecmp(function, "GetActiveWindow") ||
++        !strcasecmp(function, "GetFocus"))
++        return INT2FIX(42);
++    if (!strcasecmp(function, "GetCurrentThreadId") || !strcasecmp(function, "GetWindowThreadProcessId"))
++        return INT2FIX(1);
++    return Qundef;
++}
++
+ RB_METHOD_GUARD(MiniFFI_call) {
+     // On iOS, stubbed functions should just return 0
+     VALUE is_stub = rb_iv_get(self, "_is_stub");
+     if (RTEST(is_stub)) {
++        VALUE emulated = emulateStubbedWindowsCall(self, argc, argv);
++        if (emulated != Qundef)
++            return emulated;
+         return INT2FIX(0);
+     }
+     
 diff --git a/ios/binding-mri-ios.cpp b/ios/binding-mri-ios.cpp
-index 1da3b5c..f11e66d 100644
+index 1da3b5c..bf71d8c 100644
 --- a/ios/binding-mri-ios.cpp
 +++ b/ios/binding-mri-ios.cpp
-@@ -5036,7 +5036,7 @@ static void mriBindingExecute() {
+@@ -441,8 +441,10 @@ static void mriBindingInit() {
+         _rb_define_module_function(rb_mKernel, "print", mriPrint);
+         _rb_define_module_function(rb_mKernel, "p", mriP);
+         
+-        rb_define_alias(rb_singleton_class(rb_mKernel), "_mkxp_kernel_caller_alias",
+-                        "caller");
++        // Once per Ruby VM, as Marshal's alias in fileIntBindingInit.
++        if (!rb_respond_to(rb_mKernel, rb_intern("_mkxp_kernel_caller_alias")))
++            rb_define_alias(rb_singleton_class(rb_mKernel), "_mkxp_kernel_caller_alias",
++                            "caller");
+         _rb_define_module_function(rb_mKernel, "caller", _kernelCaller);
+     }
+     
+@@ -3859,6 +3861,9 @@ static std::string applyTargetedSyntaxRecovery(const std::string& script, const
+ 
+ #define SCRIPT_SECTION_FMT (rgssVer >= 3 ? "{%04ld}" : "Section%03ld")
+ 
++// Provided by the host app (optional): scripts prepared so far, to show loading progress.
++extern "C" void mkxpz_host_loading_progress(long done, long total) __attribute__((weak));
++
+ static void runRMXPScripts(BacktraceData &btData) {
+     MKXP_DEBUG_LOG("runRMXPScripts starting...");
+     const Config &conf = shState->rtData().config;
+@@ -3955,6 +3960,8 @@ static void runRMXPScripts(BacktraceData &btData) {
+         std::string processedScript = applyScriptPreprocessing(decodeBuffer.c_str(), RSTRING_PTR(scriptName));
+         
+         rb_ary_store(script, 3, rb_utf8_str_new_cstr(processedScript.c_str()));
++        if (mkxpz_host_loading_progress)
++            mkxpz_host_loading_progress(i + 1, scriptCount);
+     }
+     
+     /* Execute preloaded scripts */
+@@ -4231,6 +4238,15 @@ else
+   puts "[MKXP-Z] MiniFFI class not defined yet, skipping patch"
+ end
+ 
++# ---------- Pokemon Essentials FontInstaller ----------
++# Essentials (up to v19) copies the game's fonts into the Windows Fonts folder on the load
++# screen, then asks to restart the game and quits. On iOS that folder never exists, so the game
++# would quit at every start. mkxp-z already loads the game's Fonts folder, so skip the install.
++if Object.const_defined?(:FontInstaller) && FontInstaller.respond_to?(:install)
++  FontInstaller.define_singleton_method(:install) { }
++  puts "[MKXP-Z] [OK] FontInstaller.install skipped (fonts load from the game's Fonts folder)"
++end
++
+ # ---------- NEW: YEA Debug Extension F10-trap neutralizer ----------
+ # Yanfly Engine Ace - Debug Extension hooks Scene_Base#update so that pressing
+ # F10 opens an in-game eval window via a Ruby `loop do` that only exits on
+@@ -5036,7 +5052,7 @@ static void mriBindingExecute() {
          // We use the volatile stack_anchor_start declared at the top of this function.
          MKXP_DEBUG_LOG("About to call ruby_init_stack with stack anchor at %p...\n", 
                  (void*)&stack_anchor_start);
@@ -11,7 +120,7 @@ index 1da3b5c..f11e66d 100644
          MKXP_DEBUG_LOG("ruby_init_stack completed");
          
          MKXP_DEBUG_LOG("About to call ruby_init...");
-@@ -5056,7 +5056,7 @@ static void mriBindingExecute() {
+@@ -5056,9 +5072,13 @@ static void mriBindingExecute() {
          MKXP_DEBUG_LOG("Ruby already initialized, skipping init calls");
          // Even when reusing Ruby, we need to ensure the stack is properly anchored
          // This is important for proper GC behavior across game launches
@@ -19,7 +128,21 @@ index 1da3b5c..f11e66d 100644
 +        ruby_init_stack((volatile VALUE *)&stack_anchor_start);
      }
      
++    // ruby_options compiles and runs an empty "-e" program: only needed (and safe) once per VM.
++    static bool rubyOptionsDone = false;
++    if (!rubyOptionsDone) {
++    rubyOptionsDone = true;
      MKXP_DEBUG_LOG("About to call ruby_options...");
+     std::vector<const char*> rubyArgsC{"mkxp-z"};
+     rubyArgsC.push_back("-e ");
+@@ -5113,6 +5133,7 @@ static void mriBindingExecute() {
+         shState->rtData().rqTermAck.set();
+         return;
+     }
++    }
+     rb_enc_set_default_internal(rb_enc_from_encoding(rb_utf8_encoding()));
+     rb_enc_set_default_external(rb_enc_from_encoding(rb_utf8_encoding()));
+ #else
 diff --git a/ios/filesystemImplApple-ios.mm b/ios/filesystemImplApple-ios.mm
 index 8fdb9c2..6bdd29f 100644
 --- a/ios/filesystemImplApple-ios.mm
@@ -69,3 +192,115 @@ index ca43994..99002f4 100644
      SET_OPT_CUSTOMKEY(midi.chorus, midiChorus, boolean);
      SET_OPT_CUSTOMKEY(midi.reverb, midiReverb, boolean);
      SET_OPT_CUSTOMKEY(SE.sourceCount, SESourceCount, integer);
+diff --git a/src/display/graphics.cpp b/src/display/graphics.cpp
+index 732bd68..a7490b8 100644
+--- a/src/display/graphics.cpp
++++ b/src/display/graphics.cpp
+@@ -61,6 +61,9 @@
+  * Frame-scoped memoization is safe; cross-frame is not. */
+ extern "C" void mkxpz_fastblit_invalidate_frame();
+ 
++// Provided by the host app (optional): called after each frame is shown, e.g. to end a loading screen.
++extern "C" void mkxpz_host_frame_presented(void) __attribute__((weak));
++
+ #include <algorithm>
+ #include <errno.h>
+ #include <stdio.h>
+@@ -1057,6 +1060,8 @@ struct GraphicsPrivate {
+         
+         ++frameCount;
+         swapCount++;
++        if (mkxpz_host_frame_presented)
++            mkxpz_host_frame_presented();
+         
+         if (swapCount <= 5 || swapCount % 100 == 0) {
+             MKXP_DEBUG_LOG("swapGLBuffer #%d completed, frame count: %d\n", swapCount, frameCount);
+diff --git a/src/main.cpp b/src/main.cpp
+index 6875b09..78e8399 100644
+--- a/src/main.cpp
++++ b/src/main.cpp
+@@ -235,6 +235,65 @@ static void printRgssVersion(int ver) {
+   Debug() << buf;
+ }
+ 
++#include <condition_variable>
++#include <mutex>
++#include <pthread.h>
++
++/* Ruby is initialized once per process and stays bound to the native thread that initialized it:
++ * calling into it from another thread blocks forever (Ruby 3.1 can't adopt foreign threads). The
++ * host app can run several games in one process, so every game's RGSS thread runs on the same
++ * long-lived worker thread instead of a new one per game. */
++namespace RGSSWorker {
++static std::mutex mutex;
++static std::condition_variable changed;
++static void *job = nullptr;
++static bool finished = false;
++static bool started = false;
++
++static void *run(void *) {
++  for (;;) {
++    void *data;
++    {
++      std::unique_lock<std::mutex> lock(mutex);
++      changed.wait(lock, [] { return job != nullptr; });
++      data = job;
++    }
++    rgssThreadFun(data);
++    {
++      std::lock_guard<std::mutex> lock(mutex);
++      job = nullptr;
++      finished = true;
++    }
++    changed.notify_all();
++  }
++  return nullptr;
++}
++
++static bool start(void *data, size_t stackSize) {
++  std::lock_guard<std::mutex> lock(mutex);
++  if (!started) {
++    pthread_attr_t attr;
++    pthread_attr_init(&attr);
++    pthread_attr_setstacksize(&attr, stackSize);
++    pthread_attr_setdetachstate(&attr, PTHREAD_CREATE_DETACHED);
++    pthread_t thread;
++    started = pthread_create(&thread, &attr, run, nullptr) == 0;
++    pthread_attr_destroy(&attr);
++    if (!started)
++      return false;
++  }
++  finished = false;
++  job = data;
++  changed.notify_all();
++  return true;
++}
++
++static void wait() {
++  std::unique_lock<std::mutex> lock(mutex);
++  changed.wait(lock, [] { return finished; });
++}
++} // namespace RGSSWorker
++
+ static void rgssThreadError(RGSSThreadData *rtData, const std::string &msg) {
+   rtData->rgssErrorMsg = msg;
+   rtData->ethread->requestTerminate();
+@@ -512,7 +571,8 @@ int main(int argc, char *argv[]) {
+     // This fixes EXC_BAD_ACCESS crashes in remove_unreachable_chunk and similar
+     // Ruby internal functions that use stack allocation (ALLOCA_N).
+     const size_t rgssStackSize = 8 * 1024 * 1024;  // 8 MB
+-    SDL_Thread *rgssThread = SDL_CreateThreadWithStackSize(rgssThreadFun, "rgss", rgssStackSize, &rtData);
++    if (!RGSSWorker::start(&rtData, rgssStackSize))
++      rtData.rqTermAck.set();
+ 
+     /* Start event processing */
+     eventThread.process(rtData);
+@@ -535,7 +595,7 @@ int main(int argc, char *argv[]) {
+     /* If RGSS thread ack'd request, wait for it to shutdown,
+      * otherwise abandon hope and just end the process as is. */
+     if (rtData.rqTermAck)
+-      SDL_WaitThread(rgssThread, 0);
++      RGSSWorker::wait();
+     else
+       SDL_ShowSimpleMessageBox(
+           SDL_MESSAGEBOX_ERROR, conf.game.title.c_str(),

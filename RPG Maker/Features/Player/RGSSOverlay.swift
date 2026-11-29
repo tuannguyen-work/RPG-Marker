@@ -13,11 +13,31 @@ final class RGSSSession {
     let title: String
     private(set) var isPaused = false
     var showsControls = true
+    /// True until the game shows its first frame. Large games (e.g. Pokémon Essentials) take up to
+    /// a minute to prepare their scripts, with nothing on screen meanwhile.
+    private(set) var isLoading = true
+    /// 0...1 while the game's scripts are prepared.
+    private(set) var loadingProgress = 0.0
     /// Paused because the app left the foreground, not by the player.
     private var pausedForBackground = false
 
     init(title: String) {
         self.title = title
+    }
+
+    func updateLoading(progress: Double, finished: Bool) {
+        guard isLoading else { return }
+        if finished {
+            isLoading = false
+        } else {
+            loadingProgress = max(loadingProgress, progress)
+        }
+    }
+
+    /// A runtime built without the loading hooks never reports; don't cover its game forever.
+    func endLoadingIfSilent(after delay: Duration) async {
+        try? await Task.sleep(for: delay)
+        if isLoading && loadingProgress == 0 { isLoading = false }
     }
 
     func setPaused(_ paused: Bool) {
@@ -63,6 +83,48 @@ final class RGSSSession {
     }
 }
 
+/// Shown while an XP/VX/VX Ace game loads, before its first frame.
+struct RGSSLoadingView: View {
+    let title: String
+    let progress: Double
+
+    var body: some View {
+        ZStack {
+            Color.black.ignoresSafeArea()
+
+            VStack(spacing: Theme.Spacing.md) {
+                HStack(spacing: Theme.Spacing.sm) {
+                    PixelCursor()
+                    Text("LOADING")
+                        .font(Theme.Fonts.pixelLabel)
+                        .foregroundStyle(Theme.Colors.gold)
+                }
+                Text(title)
+                    .font(Theme.Fonts.title)
+                    .foregroundStyle(Theme.Colors.textPrimary)
+                    .lineLimit(1)
+                    .minimumScaleFactor(0.7)
+                PixelProgressBar(value: progress, accessibilityTitle: "Loading progress")
+                    .animation(.easeOut(duration: 0.2), value: progress)
+                Text(progress < 1
+                     ? "Preparing game scripts… \(Int(progress * 100))%"
+                     : "Starting the game…")
+                    .font(Theme.Fonts.caption)
+                    .foregroundStyle(Theme.Colors.textSecondary)
+                    .monospacedDigit()
+                Text("Large games can take up to a minute.")
+                    .font(Theme.Fonts.caption)
+                    .foregroundStyle(Theme.Colors.textSecondary.opacity(0.7))
+            }
+            .padding(24)
+            .frame(maxWidth: 380)
+            .pixelFrame(.window)
+            .padding(24)
+        }
+        .accessibilityElement(children: .combine)
+    }
+}
+
 /// On-screen controls and pause menu laid over mkxp-z's window.
 struct RGSSOverlayView: View {
     @Bindable var session: RGSSSession
@@ -70,7 +132,12 @@ struct RGSSOverlayView: View {
 
     var body: some View {
         ZStack {
-            if session.showsControls && !session.isPaused {
+            if session.isLoading && !session.isPaused {
+                RGSSLoadingView(title: session.title, progress: session.loadingProgress)
+                    .transition(.opacity)
+            }
+
+            if session.showsControls && !session.isPaused && !session.isLoading {
                 VirtualGamepadView(turboTitle: "Dash") { button, isPressed in
                     session.handle(button, isPressed: isPressed)
                 }
@@ -101,12 +168,13 @@ struct RGSSOverlayView: View {
                 pauseMenu
             }
 
-            if session.showsControls && !session.isPaused && !hasSeenControlsGuide {
+            if session.showsControls && !session.isPaused && !session.isLoading && !hasSeenControlsGuide {
                 ControlsGuideOverlay(turboTitle: "Dash", turboMeaning: "Hold while moving to run.") {
                     hasSeenControlsGuide = true
                 }
             }
         }
+        .animation(.easeOut(duration: 0.3), value: session.isLoading)
         .preferredColorScheme(.dark)
     }
 

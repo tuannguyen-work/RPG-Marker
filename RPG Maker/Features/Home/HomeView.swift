@@ -14,6 +14,9 @@ struct HomeView: View {
     @State private var isFilePickerPresented = false
     @State private var gamePendingDeletion: GameProject?
     @State private var playingGame: GameProject?
+    #if DEBUG
+    private static var didReplay = false
+    #endif
     @State private var unsupportedGame: GameProject?
     @State private var isSettingsPresented = false
     @State private var detailGame: GameProject?
@@ -140,6 +143,16 @@ struct HomeView: View {
             if let game = sessionGame {
                 sessionGame = nil
                 Task { await dependencies.cloudSaves.sync(game, timeout: .seconds(30)) }
+                #if DEBUG
+                // `-replayOnce`: start the same game again after it quits (tests a second run in one process).
+                if ProcessInfo.processInfo.arguments.contains("-replayOnce"), !Self.didReplay {
+                    Self.didReplay = true
+                    Task {
+                        try? await Task.sleep(for: .seconds(2))
+                        play(game)
+                    }
+                }
+                #endif
             }
         }) { game in
             if game.engine.usesWebRuntime {
@@ -172,8 +185,10 @@ struct HomeView: View {
             }
             if let index = arguments.firstIndex(of: "-autoplay") {
                 let name = arguments.indices.contains(index + 1) ? arguments[index + 1] : ""
-                playingGame = viewModel.projects.first {
+                if let game = viewModel.projects.first(where: {
                     $0.engine.isPlayable && (name.isEmpty || $0.name.localizedCaseInsensitiveContains(name))
+                }) {
+                    play(game)
                 }
             }
             #endif

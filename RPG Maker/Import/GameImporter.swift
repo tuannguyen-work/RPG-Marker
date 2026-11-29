@@ -74,7 +74,9 @@ actor GameImporter {
             throw ImportError.noGameFound
         }
 
-        if detection.engine.isPlayable, !Self.hasSystemImages(in: detection.root) {
+        // Only MV/MZ keep their UI images in img/system. XP/VX/VX Ace games (e.g. Pokémon Essentials
+        // fan games) use Graphics/ or pack everything into Game.rgssad, so this check must not apply.
+        if detection.engine.usesWebRuntime, !Self.hasSystemImages(in: detection.root) {
             throw ImportError.missingImages
         }
 

@@ -29,6 +29,10 @@ void MKXPStartGame(const char *gameRoot, void (^completion)(int status));
 /// for on the main thread once the game's window and GL view exist.
 void MKXPSetOverlayProvider(UIViewController *(^provider)(void));
 
+/// Reports how far the next game has loaded, on the main thread: `progress` (0...1) while mkxp-z
+/// prepares the game's scripts, then `finished` once the game shows its first frame.
+void MKXPSetLoadingHandler(void (^handler)(double progress, bool finished));
+
 /// Presses or releases a key, as an SDL scancode (e.g. 40 = Return).
 void MKXPSetKey(int scancode, bool pressed);
 

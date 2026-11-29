@@ -21,8 +21,8 @@ struct RGSSPlayerView: View {
     @State private var session: RGSSSession?
 
     var body: some View {
-        Color.black
-            .ignoresSafeArea()
+        // Seen until SDL's window covers it; the overlay then shows the same loading screen.
+        RGSSLoadingView(title: game.name, progress: session?.loadingProgress ?? 0)
             .statusBarHidden()
             .task { await run() }
             .onChange(of: scenePhase) { _, phase in
@@ -52,18 +52,54 @@ struct RGSSPlayerView: View {
 
         let session = RGSSSession(title: game.name)
         self.session = session
+        MKXPSetLoadingHandler { progress, finished in
+            // The bridge calls this on the main queue.
+            MainActor.assumeIsolated { session.updateLoading(progress: progress, finished: finished) }
+        }
+        let loadingFallback = Task { await session.endLoadingIfSilent(after: .seconds(20)) }
+        defer { loadingFallback.cancel() }
+        #if DEBUG
+        // `-tapKeys 40,40,27`: quick taps of these SDL scancodes, 3 s apart, once the game has loaded
+        // (tests input in the simulator, where the on-screen controls can't be scripted).
+        let arguments = ProcessInfo.processInfo.arguments
+        let tapper = Task {
+            guard let index = arguments.firstIndex(of: "-tapKeys"), arguments.indices.contains(index + 1) else { return }
+            while session.isLoading { try await Task.sleep(for: .milliseconds(200)) }
+            for code in arguments[index + 1].split(separator: ",").compactMap({ Int32($0) }) {
+                try await Task.sleep(for: .seconds(3))
+                Logger.runtime.info("Debug tap \(code)")
+                MKXPSetKey(code, true)
+                try await Task.sleep(for: .milliseconds(40))
+                MKXPSetKey(code, false)
+            }
+        }
+        defer { tapper.cancel() }
+        // `-quitAfterLoad 5`: quit the game this many seconds after it has loaded, as the pause menu does.
+        let quitter = Task {
+            guard let index = arguments.firstIndex(of: "-quitAfterLoad"), arguments.indices.contains(index + 1),
+                  let seconds = Double(arguments[index + 1]) else { return }
+            while session.isLoading { try await Task.sleep(for: .milliseconds(200)) }
+            try await Task.sleep(for: .seconds(seconds))
+            Logger.runtime.info("Debug quit")
+            session.quit()
+        }
+        defer { quitter.cancel() }
+        #endif
         MKXPSetOverlayProvider {
             let overlay = UIHostingController(rootView: RGSSOverlayView(session: session))
             overlay.view.backgroundColor = .clear
             return overlay
         }
 
+        GameAudioSession.begin()
+        defer { GameAudioSession.end() }
         let start = Date.now
         Logger.runtime.info("Starting mkxp-z for \(game.engine.displayName, privacy: .public)")
         let status = await withCheckedContinuation { continuation in
             MKXPStartGame(directories.contentRoot(for: game).path) { continuation.resume(returning: $0) }
         }
         Logger.runtime.info("mkxp-z finished with status \(status)")
+        MKXPSetLoadingHandler(nil)
 
         saves.collect()
         played.playTime += Date.now.timeIntervalSince(start)

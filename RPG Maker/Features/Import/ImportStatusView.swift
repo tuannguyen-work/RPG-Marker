@@ -71,6 +71,7 @@ struct ImportStatusView: View {
 /// Segmented RPG-style progress bar.
 struct PixelProgressBar: View {
     let value: Double
+    var accessibilityTitle: LocalizedStringKey = "Import progress"
     private let segments = 20
 
     var body: some View {
@@ -85,7 +86,7 @@ struct PixelProgressBar: View {
         .padding(3)
         .overlay(Rectangle().strokeBorder(Theme.Colors.textPrimary, lineWidth: 2))
         .accessibilityElement()
-        .accessibilityLabel("Import progress")
+        .accessibilityLabel(accessibilityTitle)
         .accessibilityValue(Text(value, format: .percent.precision(.fractionLength(0))))
     }
 }

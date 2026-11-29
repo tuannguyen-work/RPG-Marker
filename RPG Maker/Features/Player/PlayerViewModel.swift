@@ -36,6 +36,7 @@ final class PlayerViewModel {
 
     func start() async {
         guard session == nil else { return }
+        GameAudioSession.begin()
         do {
             let store = GameSaveStore(directory: directories.saveDirectory(for: game.id))
             let session = try await WebGameSession.make(contentRoot: directories.contentRoot(for: game), engine: game.engine, saveStore: store)
@@ -55,6 +56,7 @@ final class PlayerViewModel {
         await recordProgress()
         session?.tearDown()
         session = nil
+        GameAudioSession.end()
     }
 
     /// Flushes saves and adds the play time so far to the library, so nothing is lost

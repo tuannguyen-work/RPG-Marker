@@ -10,6 +10,7 @@
 #import <OpenGLES/EAGL.h>
 #import <objc/runtime.h>
 #include <stdlib.h>
+#include <atomic>
 
 #if MKXPZ_AVAILABLE
 
@@ -62,6 +63,32 @@ unsigned int mkxpz_get_sdl_framebuffer(void) {
     Ivar ivar = class_getInstanceVariable([view class], "viewFramebuffer");
     return ivar ? *(unsigned int *)((uint8_t *)(__bridge void *)view + ivar_getOffset(ivar)) : 0;
 }
+
+// ---- Loading progress (hooks added by ThirdParty/mkxp-ios/patches), called on the RGSS thread.
+
+static void (^loadingHandler)(double progress, bool finished);
+static std::atomic<bool> firstFramePresented{false};
+
+static void reportLoading(double progress, bool finished) {
+    void (^handler)(double, bool) = loadingHandler;
+    if (!handler) return;
+    dispatch_async(dispatch_get_main_queue(), ^{ handler(progress, finished); });
+}
+
+/// Each of the game's scripts has been prepared (decompressed and patched for Ruby 3), which is
+/// most of the loading time for large games.
+void mkxpz_host_loading_progress(long done, long total) {
+    if (total > 0 && !firstFramePresented.load()) reportLoading((double)done / (double)total, false);
+}
+
+/// Called after every frame; only the first one of a game matters.
+void mkxpz_host_frame_presented(void) {
+    if (!firstFramePresented.exchange(true)) reportLoading(1, true);
+}
+}
+
+void MKXPSetLoadingHandler(void (^handler)(double progress, bool finished)) {
+    loadingHandler = [handler copy];
 }
 
 bool MKXPIsAvailable(void) { return true; }
@@ -107,6 +134,7 @@ static int runGame(const char *gameRoot) {
     char *argv[] = { name, NULL };
 
     mkxpz_reset_library_injected_key_state();
+    firstFramePresented = false;
     // SDL creates its window in the app's window scene (ThirdParty/mkxp-deps/patches).
     SDL_SetMainReady();
     int status = SDL_main(1, argv);
@@ -151,6 +179,7 @@ void MKXPRequestQuit(void) {
 bool MKXPIsAvailable(void) { return false; }
 void MKXPStartGame(const char *gameRoot, void (^completion)(int status)) { completion(-1); }
 void MKXPSetOverlayProvider(UIViewController *(^provider)(void)) {}
+void MKXPSetLoadingHandler(void (^handler)(double progress, bool finished)) {}
 void MKXPSetKey(int scancode, bool pressed) {}
 void MKXPSetPaused(bool paused) {}
 void MKXPRequestQuit(void) {}
