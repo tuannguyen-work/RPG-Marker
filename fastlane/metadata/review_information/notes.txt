@@ -1,3 +1,11 @@
+Version 1.1 is a maintenance update with bug fixes and performance improvements. It adds no new permissions, accounts, purchases or content.
+
+Bug fixes: importing RPG Maker XP, VX and VX Ace games (they were wrongly rejected); on-screen controls not responding in some games; crashes when starting a new game, continuing a save or opening a second game; no sound with the Ring/Silent switch on; saves of XP/VX/VX Ace games are now included in the backup and iCloud sync.
+
+Performance: lower CPU use while playing; a loading screen with progress while large games start; game speed control (×1 / ×3 / ×5) and quick Save / Load in the pause menu.
+
+Testing works as before:
+
 RPG Deck is a player for role-playing games the user already owns. It does not include, sell or download any games, and it has no accounts or in-app purchases.
 
 To try it, please use the attached "GameDev The Beginning.zip": a free RPG Maker MV game by Ivan Yancharkin (https://yancharkin.itch.io/gamedev-the-beginning, source: https://github.com/yancharkin/game_jams). Its code is MIT-licensed and its assets CC BY-SA 4.0, so it may be redistributed; the license files and credits are inside the ZIP.

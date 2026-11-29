@@ -80,10 +80,11 @@ platform :ios do
     )
   end
 
-  desc "Upload App Store text (fastlane/metadata) without a build or screenshots"
-  lane :metadata do
+  desc "Upload App Store text (fastlane/metadata) without a build or screenshots. `version:1.1` targets (or creates) that version"
+  lane :metadata do |options|
     upload_to_app_store(
       api_key: api_key,
+      app_version: options[:version],
       skip_binary_upload: true,
       skip_screenshots: true,
       metadata_path: "fastlane/metadata",
