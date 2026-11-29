@@ -15,10 +15,53 @@ index 9c479a0..3f85f71 100644
  #endif
  }
 diff --git a/binding/miniffi-binding.cpp b/binding/miniffi-binding.cpp
-index 4bf99c7..878545d 100644
+index 4bf99c7..cb687e6 100644
 --- a/binding/miniffi-binding.cpp
 +++ b/binding/miniffi-binding.cpp
-@@ -252,10 +252,40 @@ void* miniffi_call_cb(void *args) {
+@@ -50,14 +50,29 @@ static void *MiniFFI_GetFunctionHandle(void *libhandle, const char *func) {
+ // MiniFFI.new(library, function[, imports[, exports]])
+ // Yields itself in blocks
+ 
++#ifdef __APPLE__
++static bool isKnownWindowsLibrary(const char *name) {
++    std::string lower(name);
++    std::transform(lower.begin(), lower.end(), lower.begin(), ::tolower);
++    for (const char *dll : {"user32", "kernel32", "gdi32", "shell32", "ntdll", "advapi32", "ole32", "winmm"})
++        if (lower.find(dll) != std::string::npos)
++            return true;
++    return false;
++}
++#endif
++
+ RB_METHOD_GUARD(MiniFFI_initialize) {
+     VALUE libname, func, imports, exports;
+     rb_scan_args(argc, argv, "22", &libname, &func, &imports, &exports);
+     SafeStringValue(libname);
+     SafeStringValue(func);
+ #ifdef __APPLE__
+-    // On iOS, try to load but don't fail if the library doesn't exist
+-    void *hlib = SDL_LoadObject(mkxp_fs::normalizePath(RSTRING_PTR(libname), 1, 1).c_str());
++    // Windows DLLs (user32, kernel32, ...) never exist on iOS: stub them without trying to load
++    // them first. Pokemon Essentials creates new Win32API objects for every key it checks
++    // (pbSameThread), and a failed SDL_LoadObject each time took 80% of the CPU in a cutscene.
++    void *hlib = isKnownWindowsLibrary(RSTRING_PTR(libname))
++        ? nullptr
++        : SDL_LoadObject(mkxp_fs::normalizePath(RSTRING_PTR(libname), 1, 1).c_str());
+     
+     // iOS specific: If this looks like a Windows DLL (user32, kernel32, etc.), 
+     // silently fail instead of throwing an error. This allows games with 
+@@ -87,7 +102,9 @@ RB_METHOD_GUARD(MiniFFI_initialize) {
+             rb_iv_set(self, "_is_stub", Qtrue);
+             rb_iv_set(self, "_imports", rb_ary_new());
+             rb_iv_set(self, "_exports", INT2FIX(_T_VOID));
+-            Debug() << "MiniFFI: Stubbing Windows DLL '" << lib << "' on iOS";
++            static int stubLogs = 0; // games may create these every frame
++            if (stubLogs < 40 && ++stubLogs)
++                Debug() << "MiniFFI: Stubbing Windows DLL '" << lib << "' on iOS";
+             if (rb_block_given_p())
+                 rb_yield(self);
+             return Qnil;
+@@ -252,10 +269,40 @@ void* miniffi_call_cb(void *args) {
      }
  #endif
  
