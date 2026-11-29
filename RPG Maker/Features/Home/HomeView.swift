@@ -144,12 +144,20 @@ struct HomeView: View {
                 sessionGame = nil
                 Task { await dependencies.cloudSaves.sync(game, timeout: .seconds(30)) }
                 #if DEBUG
-                // `-replayOnce`: start the same game again after it quits (tests a second run in one process).
-                if ProcessInfo.processInfo.arguments.contains("-replayOnce"), !Self.didReplay {
+                // `-replayOnce`, or `-thenPlay <part of a name>`: after the game quits, start it again or
+                // another one, once (tests running a second game in one process).
+                let arguments = ProcessInfo.processInfo.arguments
+                var next: GameProject?
+                if let index = arguments.firstIndex(of: "-thenPlay"), arguments.indices.contains(index + 1) {
+                    next = viewModel.projects.first { $0.name.localizedCaseInsensitiveContains(arguments[index + 1]) }
+                } else if arguments.contains("-replayOnce") {
+                    next = game
+                }
+                if let next, !Self.didReplay {
                     Self.didReplay = true
                     Task {
                         try? await Task.sleep(for: .seconds(2))
-                        play(game)
+                        play(next)
                     }
                 }
                 #endif
