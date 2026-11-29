@@ -303,10 +303,10 @@ index ca43994..99002f4 100644
      SET_OPT_CUSTOMKEY(midi.reverb, midiReverb, boolean);
      SET_OPT_CUSTOMKEY(SE.sourceCount, SESourceCount, integer);
 diff --git a/src/display/graphics.cpp b/src/display/graphics.cpp
-index 732bd68..a7490b8 100644
+index 732bd68..0e524ec 100644
 --- a/src/display/graphics.cpp
 +++ b/src/display/graphics.cpp
-@@ -61,6 +61,9 @@
+@@ -61,7 +61,15 @@
   * Frame-scoped memoization is safe; cross-frame is not. */
  extern "C" void mkxpz_fastblit_invalidate_frame();
  
@@ -314,9 +314,25 @@ index 732bd68..a7490b8 100644
 +extern "C" void mkxpz_host_frame_presented(void) __attribute__((weak));
 +
  #include <algorithm>
++#include <atomic>
++
++/* Fast-forward set by the host app: the game runs this many updates per displayed frame. */
++static std::atomic<int> hostSpeed{1};
++extern "C" void mkxpz_set_speed(int speed) { hostSpeed = std::max(1, std::min(speed, 8)); }
  #include <errno.h>
  #include <stdio.h>
-@@ -1057,6 +1060,8 @@ struct GraphicsPrivate {
+ #include <sys/time.h>
+@@ -817,6 +825,9 @@ struct GraphicsPrivate {
+     
+     // Can be set from Ruby. Takes priority over config setting.
+     bool useFrameSkip;
++    /* hostSpeed currently applied, and updates since the last displayed frame */
++    int appliedSpeed = 1;
++    unsigned int speedFrame = 0;
+     
+     bool frozen;
+     TEXFBO frozenScene;
+@@ -1057,6 +1068,8 @@ struct GraphicsPrivate {
          
          ++frameCount;
          swapCount++;
@@ -325,6 +341,39 @@ index 732bd68..a7490b8 100644
          
          if (swapCount <= 5 || swapCount % 100 == 0) {
              MKXP_DEBUG_LOG("swapGLBuffer #%d completed, frame count: %d\n", swapCount, frameCount);
+@@ -1298,6 +1311,23 @@ void Graphics::update(bool checkForShutdown) {
+     if (p->frozen)
+         return;
+     
++    /* Fast-forward: run `speed` times the game's frame rate, but draw only every `speed`th
++     * frame, so the screen keeps the game's own rate (and isn't held back by vsync). */
++    const int speed = hostSpeed.load();
++    if (speed != p->appliedSpeed) {
++        p->appliedSpeed = speed;
++        p->speedFrame = 0;
++        if (!p->threadData->config.syncToRefreshrate && p->threadData->config.fixedFramerate <= 0)
++            p->fpsLimiter.setDesiredFPS(p->frameRate * speed);
++        p->fpsLimiter.resetFrameAdjust();
++    }
++    if (speed > 1 && (++p->speedFrame % speed) != 0) {
++        p->fpsLimiter.delay();
++        ++p->frameCount;
++        p->threadData->ethread->notifyFrame();
++        return;
++    }
++    
+     if (p->fpsLimiter.frameSkipRequired()) {
+         if (p->useFrameSkip) {
+             /* Skip frame */
+@@ -1462,7 +1492,7 @@ void Graphics::setFrameRate(int value) {
+     if (p->threadData->config.fixedFramerate > 0)
+         return;
+     
+-    p->fpsLimiter.setDesiredFPS(p->frameRate);
++    p->fpsLimiter.setDesiredFPS(p->frameRate * std::max(1, hostSpeed.load()));
+     //shState->input().recalcRepeat((unsigned int)p->frameRate);
+ }
+ 
 diff --git a/src/main.cpp b/src/main.cpp
 index 6875b09..78e8399 100644
 --- a/src/main.cpp

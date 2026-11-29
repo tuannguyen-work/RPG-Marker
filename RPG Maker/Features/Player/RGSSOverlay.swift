@@ -18,6 +18,8 @@ final class RGSSSession {
     private(set) var isLoading = true
     /// 0...1 while the game's scripts are prepared.
     private(set) var loadingProgress = 0.0
+    /// Fast-forward multiplier, as the MV/MZ player's Turbo.
+    private(set) var speed = 1
     /// Paused because the app left the foreground, not by the player.
     private var pausedForBackground = false
 
@@ -38,6 +40,11 @@ final class RGSSSession {
     func endLoadingIfSilent(after delay: Duration) async {
         try? await Task.sleep(for: delay)
         if isLoading && loadingProgress == 0 { isLoading = false }
+    }
+
+    func toggleSpeed() {
+        speed = speed == 1 ? 3 : 1
+        MKXPSetSpeed(Int32(speed))
     }
 
     func setPaused(_ paused: Bool) {
@@ -78,6 +85,10 @@ final class RGSSSession {
         case .cancel: 27   // X → Input::B
         case .menu: 41     // Escape → Input::B (opens the menu)
         case .turbo: 225   // Left Shift → Input::A (dash)
+        case .x: 4         // A → Input::X
+        case .y: 22        // S → Input::Y
+        case .z: 7         // D → Input::Z
+        case .f5: 62       // F5 → Input::F5 (Essentials: registered item)
         }
         MKXPSetKey(scancode, isPressed)
     }
@@ -138,13 +149,14 @@ struct RGSSOverlayView: View {
             }
 
             if session.showsControls && !session.isPaused && !session.isLoading {
-                VirtualGamepadView(turboTitle: "Dash") { button, isPressed in
+                VirtualGamepadView(turboTitle: "Dash", showsExtraKeys: true) { button, isPressed in
                     session.handle(button, isPressed: isPressed)
                 }
                 .ignoresSafeArea(edges: .horizontal)
             }
 
             if !session.isPaused {
+                HStack(alignment: .top) {
                 Button {
                     session.setPaused(true)
                 } label: {
@@ -160,6 +172,18 @@ struct RGSSOverlayView: View {
                         .contentShape(Rectangle())
                 }
                 .accessibilityLabel("Pause")
+                Spacer()
+                if session.speed > 1 {
+                    Text("×\(session.speed)")
+                        .font(Theme.Fonts.pixelLabel)
+                        .foregroundStyle(Theme.Colors.background)
+                        .padding(.horizontal, 10)
+                        .padding(.vertical, 4)
+                        .background(Theme.Colors.gold, in: Capsule())
+                        .padding(.top, 10)
+                        .accessibilityLabel("Fast forward \(session.speed) times")
+                }
+                }
                 .padding(.horizontal, 20)
                 .padding(.top, 8)
                 .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
@@ -202,6 +226,14 @@ struct RGSSOverlayView: View {
                     Text("Resume").frame(maxWidth: .infinity)
                 }
                 .buttonStyle(.pixel)
+
+                Button {
+                    session.toggleSpeed()
+                    session.setPaused(false)
+                } label: {
+                    Text(session.speed == 1 ? "Speed ×1" : "Speed ×\(session.speed)").frame(maxWidth: .infinity)
+                }
+                .buttonStyle(.pixelSecondary)
 
                 Button {
                     session.showsControls.toggle()

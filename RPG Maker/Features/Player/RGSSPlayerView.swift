@@ -84,6 +84,13 @@ struct RGSSPlayerView: View {
             session.quit()
         }
         defer { quitter.cancel() }
+        // `-fastForward`: turn on ×3 once the game has loaded.
+        let fastForward = Task {
+            guard arguments.contains("-fastForward") else { return }
+            while session.isLoading { try await Task.sleep(for: .milliseconds(200)) }
+            session.toggleSpeed()
+        }
+        defer { fastForward.cancel() }
         #endif
         MKXPSetOverlayProvider {
             let overlay = UIHostingController(rootView: RGSSOverlayView(session: session))

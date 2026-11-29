@@ -88,6 +88,7 @@ final class WebGameSession: NSObject {
         case .cancel: 88   // X → "escape" (cancel)
         case .menu: 27     // Escape → "escape" (menu)
         case .turbo: nil   // handled by the app
+        case .x, .y, .z, .f5: nil  // XP/VX/VX Ace only
         }
     }
 

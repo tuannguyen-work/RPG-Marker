@@ -28,6 +28,8 @@ int SDL_PushEvent(SDL_Event *event);
 // Input injection from the RPGPlayer fork (src/eventthread.cpp): works for quick taps too.
 void mkxpz_set_library_injected_key_state(int scancode, int pressed);
 void mkxpz_reset_library_injected_key_state(void);
+// Fast-forward (ThirdParty/mkxp-ios/patches: src/display/graphics.cpp).
+void mkxpz_set_speed(int speed);
 
 // ---- Symbols mkxp-z (RPGPlayer iOS fork) expects the host app to provide.
 
@@ -135,6 +137,7 @@ static int runGame(const char *gameRoot) {
 
     mkxpz_reset_library_injected_key_state();
     firstFramePresented = false;
+    mkxpz_set_speed(1);
     // SDL creates its window in the app's window scene (ThirdParty/mkxp-deps/patches).
     SDL_SetMainReady();
     int status = SDL_main(1, argv);
@@ -161,6 +164,10 @@ void MKXPSetKey(int scancode, bool pressed) {
     mkxpz_set_library_injected_key_state(scancode, pressed ? 1 : 0);
 }
 
+void MKXPSetSpeed(int speed) {
+    mkxpz_set_speed(speed);
+}
+
 void MKXPSetPaused(bool paused) {
     // mkxp-z's event filter halts its threads and audio device for these, as on app backgrounding.
     SDL_Event event = {};
@@ -181,6 +188,7 @@ void MKXPStartGame(const char *gameRoot, void (^completion)(int status)) { compl
 void MKXPSetOverlayProvider(UIViewController *(^provider)(void)) {}
 void MKXPSetLoadingHandler(void (^handler)(double progress, bool finished)) {}
 void MKXPSetKey(int scancode, bool pressed) {}
+void MKXPSetSpeed(int speed) {}
 void MKXPSetPaused(bool paused) {}
 void MKXPRequestQuit(void) {}
 

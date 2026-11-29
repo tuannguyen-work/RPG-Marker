@@ -11,6 +11,8 @@ enum GamepadButton: Hashable, Sendable {
     case up, down, left, right
     case confirm, cancel
     case menu, turbo
+    /// Extra RGSS buttons (keyboard A, S, D and F5), shown for XP/VX/VX Ace games only.
+    case x, y, z, f5
 }
 
 /// On-screen controller overlay. Reports every press and release through `onChange`.
@@ -20,6 +22,9 @@ struct VirtualGamepadView: View {
     var coversGame = false
     /// The small button next to Menu: fast-forward for MV/MZ, dash for XP/VX/VX Ace.
     var turboTitle: LocalizedStringKey = "Turbo"
+    /// X, Y, Z and F5 above Menu, for XP/VX/VX Ace games (e.g. autorun, DexNav and the registered
+    /// item in Pokémon Essentials games).
+    var showsExtraKeys = false
     var onChange: (GamepadButton, _ isPressed: Bool) -> Void
 
     /// Width each side needs for the controls not to overlap the game.
@@ -46,6 +51,16 @@ struct VirtualGamepadView: View {
             SmallPadButton(title: "Menu", button: .menu, onChange: onChange)
                 .scaleEffect(layout.scale)
                 .position(layout.menu)
+            if showsExtraKeys {
+                HStack(spacing: 2) {
+                    KeyPadButton(title: "X", button: .x, onChange: onChange)
+                    KeyPadButton(title: "Y", button: .y, onChange: onChange)
+                    KeyPadButton(title: "Z", button: .z, onChange: onChange)
+                    KeyPadButton(title: "F5", button: .f5, onChange: onChange)
+                }
+                .scaleEffect(layout.scale)
+                .position(layout.extraKeys)
+            }
         }
         .opacity(coversGame ? opacity * 0.5 : opacity)
         .animation(.easeInOut, value: coversGame)
@@ -63,6 +78,7 @@ struct GamepadLayout {
     let confirm: CGPoint
     let cancel: CGPoint
     let menu: CGPoint
+    let extraKeys: CGPoint
 
     /// From the screen edge: clears the Dynamic Island (either side) and keeps the buttons under
     /// the thumbs rather than at the very edge.
@@ -87,6 +103,8 @@ struct GamepadLayout {
         confirm = CGPoint(x: aX, y: thumbY - 12 * scale)
         cancel = CGPoint(x: aX - 66 * scale, y: thumbY + 38 * scale)
         menu = CGPoint(x: aX - 40 * scale, y: thumbY - 78 * scale)
+        // XP/VX/VX Ace extra keys: a row above Menu, out of the way of A and B.
+        extraKeys = CGPoint(x: aX - 18 * scale, y: thumbY - 126 * scale)
     }
 }
 
@@ -215,6 +233,9 @@ private struct RoundPadButton: View {
     let onChange: (GamepadButton, Bool) -> Void
 
     @State private var isPressed = false
+    /// Counts presses; each one starts a ripple.
+    @State private var presses = 0
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
     static let size: CGFloat = 64
 
     var body: some View {
@@ -227,9 +248,83 @@ private struct RoundPadButton: View {
                     .foregroundStyle(Theme.Colors.background)
                     .offset(y: isPressed ? 1 : -2)
             }
+            .scaleEffect(isPressed ? 0.9 : 1)
+            // Glow while held.
+            .background {
+                Circle()
+                    .fill(Theme.Colors.ember.opacity(isPressed ? 0.55 : 0))
+                    .frame(width: Self.size + 22, height: Self.size + 22)
+                    .blur(radius: 10)
+            }
+            .overlay {
+                if !reduceMotion {
+                    PressRipple(trigger: presses, diameter: Self.size)
+                }
+            }
+            .animation(.spring(response: 0.16, dampingFraction: 0.55), value: isPressed)
+            .onChange(of: isPressed) { _, pressed in
+                if pressed { presses += 1 }
+            }
             .padding(8) // larger touch target than the drawn button
             .modifier(HoldGesture(button: button, onChange: onChange, isPressed: $isPressed))
             .accessibilityLabel(Text(title))
+    }
+}
+
+/// A gold ring that spreads out and fades from a button each time it's pressed.
+private struct PressRipple: View {
+    let trigger: Int
+    let diameter: CGFloat
+
+    private struct Frame {
+        var scale = 1.0
+        var opacity = 0.0
+    }
+
+    var body: some View {
+        Circle()
+            .strokeBorder(Theme.Colors.gold, lineWidth: 3)
+            .frame(width: diameter, height: diameter)
+            .keyframeAnimator(initialValue: Frame(), trigger: trigger) { ring, frame in
+                ring.scaleEffect(frame.scale).opacity(frame.opacity)
+            } keyframes: { _ in
+                KeyframeTrack(\.scale) {
+                    LinearKeyframe(1.0, duration: 0)
+                    CubicKeyframe(1.75, duration: 0.35)
+                }
+                KeyframeTrack(\.opacity) {
+                    LinearKeyframe(0.9, duration: 0)
+                    LinearKeyframe(0, duration: 0.35)
+                }
+            }
+            .allowsHitTesting(false)
+            .accessibilityHidden(true)
+    }
+}
+
+/// A compact square key for the extra XP/VX/VX Ace buttons.
+private struct KeyPadButton: View {
+    let title: String
+    let button: GamepadButton
+    let onChange: (GamepadButton, Bool) -> Void
+
+    @State private var isPressed = false
+
+    var body: some View {
+        Text(title)
+            .font(Theme.Fonts.pixelLabel)
+            .foregroundStyle(isPressed ? Theme.Colors.background : Theme.Colors.textPrimary)
+            .frame(width: 30, height: 30)
+            .background {
+                Image(.padButtonSmall)
+                    .resizable(capInsets: EdgeInsets(top: 19, leading: 20, bottom: 19, trailing: 20), resizingMode: .stretch)
+                    .colorMultiply(isPressed ? Theme.Colors.gold : .white)
+            }
+            .offset(y: isPressed ? 1 : 0)
+            .padding(.vertical, 7) // 44 pt touch target
+            .padding(.horizontal, 1)
+            .modifier(HoldGesture(button: button, onChange: onChange, isPressed: $isPressed))
+            .accessibilityLabel(Text("\(title) key"))
     }
 }
 

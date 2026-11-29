@@ -36,6 +36,9 @@ void MKXPSetLoadingHandler(void (^handler)(double progress, bool finished));
 /// Presses or releases a key, as an SDL scancode (e.g. 40 = Return).
 void MKXPSetKey(int scancode, bool pressed);
 
+/// Fast-forward: the game runs `speed` times faster (1 = normal). Reset to 1 for every game.
+void MKXPSetSpeed(int speed);
+
 /// Halts the game and its audio, or resumes them.
 void MKXPSetPaused(bool paused);
 
