@@ -98,6 +98,34 @@ struct RGSSPlayerView: View {
             }
         }
         defer { quickSaver.cancel() }
+        // `-saveThenLoad`: save (retried until the player is free), walk down, then load the save.
+        let saveThenLoad = Task {
+            guard arguments.contains("-saveThenLoad") else { return }
+            while session.isLoading { try await Task.sleep(for: .milliseconds(200)) }
+            repeat {
+                try await Task.sleep(for: .seconds(6))
+                session.lastGameAction = nil
+                session.request(.save)
+                try await Task.sleep(for: .seconds(1.5))
+            } while !(session.lastGameAction?.action == 1 && session.lastGameAction?.result == 1)
+            print("[SAVE-THEN-LOAD] saved")
+            try await Task.sleep(for: .seconds(3))
+            for _ in 0..<3 {
+                MKXPSetKey(81, true)  // Down
+                try await Task.sleep(for: .milliseconds(250))
+                MKXPSetKey(81, false)
+                try await Task.sleep(for: .milliseconds(150))
+            }
+            print("[SAVE-THEN-LOAD] walked")
+            repeat {
+                try await Task.sleep(for: .seconds(4))
+                session.lastGameAction = nil
+                session.request(.load)
+                print("[SAVE-THEN-LOAD] load requested")
+                try await Task.sleep(for: .seconds(1.5))
+            } while session.lastGameAction?.result == 2
+        }
+        defer { saveThenLoad.cancel() }
         // `-quickLoadAfter 20`: ask the game to load its last save once, 20 s after it has loaded.
         let quickLoader = Task {
             guard let index = arguments.firstIndex(of: "-quickLoadAfter"), arguments.indices.contains(index + 1),

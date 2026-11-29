@@ -28,6 +28,10 @@ final class RGSSSession {
     private(set) var toast: GameToast?
     private var pendingAction: Task<Void, Never>?
     private var toastDismissal: Task<Void, Never>?
+    #if DEBUG
+    /// Latest result from the game, for the -saveThenLoad test.
+    var lastGameAction: (action: Int32, result: Int32)?
+    #endif
 
     init(title: String) {
         self.title = title
@@ -104,6 +108,7 @@ final class RGSSSession {
     func handleGameAction(_ action: Int32, result: Int32) {
         #if DEBUG
         print("[GAME-ACTION] action=\(action) result=\(result)")
+        lastGameAction = (action, result)
         #endif
         if action == 0 {
             supportsQuickSave = result == 1
