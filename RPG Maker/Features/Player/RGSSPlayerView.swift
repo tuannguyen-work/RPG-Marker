@@ -111,7 +111,13 @@ struct RGSSPlayerView: View {
         let fastForward = Task {
             guard arguments.contains("-fastForward") else { return }
             while session.isLoading { try await Task.sleep(for: .milliseconds(200)) }
+            try await Task.sleep(for: .seconds(3))
+            // As the pause menu: pause, pick Speed, which resumes the game.
+            session.setPaused(true)
+            try await Task.sleep(for: .seconds(1))
             session.toggleSpeed()
+            if arguments.contains("-fastForward5") { session.toggleSpeed() }
+            session.setPaused(false)
         }
         defer { fastForward.cancel() }
         #endif

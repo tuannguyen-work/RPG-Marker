@@ -48,9 +48,17 @@ final class RGSSSession {
         if isLoading && loadingProgress == 0 { isLoading = false }
     }
 
+    static let speeds = [1, 3, 5]
+
+    func setSpeed(_ value: Int) {
+        speed = value
+        MKXPSetSpeed(Int32(value))
+    }
+
+    /// ×1 → ×3 → ×5 → ×1. Long cutscenes (e.g. Pokémon Insurgence's intro) still drag at ×3.
     func toggleSpeed() {
-        speed = speed == 1 ? 3 : 1
-        MKXPSetSpeed(Int32(speed))
+        let index = Self.speeds.firstIndex(of: speed) ?? 0
+        setSpeed(Self.speeds[(index + 1) % Self.speeds.count])
     }
 
     func setPaused(_ paused: Bool) {
@@ -146,6 +154,42 @@ final class RGSSSession {
         case .f5: 62       // F5 → Input::F5 (Essentials: registered item)
         }
         MKXPSetKey(scancode, isPressed)
+    }
+}
+
+/// ×1 / ×3 / ×5 in the top-right corner: one tap changes the game speed.
+struct SpeedPicker: View {
+    let speed: Int
+    let onSelect: (Int) -> Void
+    @AppStorage(PreferenceKey.hapticsEnabled) private var hapticsEnabled = true
+
+    var body: some View {
+        HStack(spacing: 2) {
+            ForEach(RGSSSession.speeds, id: \.self) { value in
+                let isSelected = value == speed
+                Button {
+                    onSelect(value)
+                } label: {
+                    Text("×\(value)")
+                        .font(Theme.Fonts.pixelLabel)
+                        .foregroundStyle(isSelected ? Theme.Colors.background : Theme.Colors.textPrimary)
+                        .frame(width: 40, height: 28)
+                        .background(isSelected ? Theme.Colors.gold : .clear, in: Capsule())
+                        .contentShape(Capsule())
+                }
+                .buttonStyle(.plain)
+                .accessibilityLabel(value == 1 ? Text("Normal speed") : Text("\(value) times speed"))
+                .accessibilityAddTraits(isSelected ? .isSelected : [])
+            }
+        }
+        .padding(3)
+        .background(Theme.Colors.background.opacity(0.75), in: Capsule())
+        .overlay(Capsule().strokeBorder(Theme.Colors.textPrimary.opacity(0.35), lineWidth: 1))
+        .frame(minHeight: 44) // touch target
+        .animation(.easeOut(duration: 0.15), value: speed)
+        .sensoryFeedback(.selection, trigger: speed) { _, _ in hapticsEnabled }
+        .accessibilityElement(children: .contain)
+        .accessibilityLabel("Game speed")
     }
 }
 
@@ -257,15 +301,9 @@ struct RGSSOverlayView: View {
                 }
                 .accessibilityLabel("Pause")
                 Spacer()
-                if session.speed > 1 {
-                    Text("×\(session.speed)")
-                        .font(Theme.Fonts.pixelLabel)
-                        .foregroundStyle(Theme.Colors.background)
-                        .padding(.horizontal, 10)
-                        .padding(.vertical, 4)
-                        .background(Theme.Colors.gold, in: Capsule())
-                        .padding(.top, 10)
-                        .accessibilityLabel("Fast forward \(session.speed) times")
+                if !session.isLoading {
+                    SpeedPicker(speed: session.speed) { session.setSpeed($0) }
+                        .padding(.top, 6)
                 }
                 }
                 .padding(.horizontal, 20)
@@ -341,14 +379,6 @@ struct RGSSOverlayView: View {
                         .buttonStyle(.pixelSecondary)
                     }
                 }
-
-                Button {
-                    session.toggleSpeed()
-                    session.setPaused(false)
-                } label: {
-                    Text(session.speed == 1 ? "Speed ×1" : "Speed ×\(session.speed)").frame(maxWidth: .infinity)
-                }
-                .buttonStyle(.pixelSecondary)
 
                 Button {
                     session.showsControls.toggle()
