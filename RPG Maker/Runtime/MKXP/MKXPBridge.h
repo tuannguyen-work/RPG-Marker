@@ -39,6 +39,13 @@ void MKXPSetKey(int scancode, bool pressed);
 /// Fast-forward: the game runs `speed` times faster (1 = normal). Reset to 1 for every game.
 void MKXPSetSpeed(int speed);
 
+/// Asks the game to save (1) or load its last save (2) from the pause menu. The result arrives
+/// through the game action handler: action, then 1 = done, 0 = failed, 2 = not possible right
+/// now, 3 = nothing to load. Action 0 reports, once the game has started, whether it supports
+/// this (result 1).
+void MKXPRequestGameAction(int action);
+void MKXPSetGameActionHandler(void (^handler)(int action, int result));
+
 /// Halts the game and its audio, or resumes them.
 void MKXPSetPaused(bool paused);
 

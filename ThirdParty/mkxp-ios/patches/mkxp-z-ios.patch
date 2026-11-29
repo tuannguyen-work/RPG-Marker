@@ -103,10 +103,18 @@ index 4bf99c7..cb687e6 100644
      }
      
 diff --git a/ios/binding-mri-ios.cpp b/ios/binding-mri-ios.cpp
-index 1da3b5c..bd966fc 100644
+index 1da3b5c..37614a4 100644
 --- a/ios/binding-mri-ios.cpp
 +++ b/ios/binding-mri-ios.cpp
-@@ -441,8 +441,10 @@ static void mriBindingInit() {
+@@ -41,6 +41,7 @@
+ #include "eventthread.h"
+ 
+ #include <vector>
++#include <atomic>
+ #include <unordered_map>
+ #include "util/rapidcsv.h"
+ 
+@@ -441,8 +442,10 @@ static void mriBindingInit() {
          _rb_define_module_function(rb_mKernel, "print", mriPrint);
          _rb_define_module_function(rb_mKernel, "p", mriP);
          
@@ -119,7 +127,35 @@ index 1da3b5c..bd966fc 100644
          _rb_define_module_function(rb_mKernel, "caller", _kernelCaller);
      }
      
-@@ -1337,6 +1339,17 @@ static void mriBindingInit() {
+@@ -1315,6 +1318,27 @@ static void mriBindingInit() {
+             "end\n",
+             &state);
+ 
++        // Ruby 1.8's Kernel#proc made lambdas, so `return` inside one only left the proc.
++        // Pokemon Essentials event handlers rely on it (Events.onMapChange += proc { return if ... });
++        // in Ruby 3 that `return` raises LocalJumpError ("unexpected return") once the defining
++        // method has returned, e.g. when continuing a saved game. Treat it as leaving the proc.
++        rb_eval_string_protect(
++            "unless Proc.method_defined?(:__mkxpz_call18)\n"
++            "  class Proc\n"
++            "    alias_method :__mkxpz_call18, :call\n"
++            "    def call(*args, &block)\n"
++            "      __mkxpz_call18(*args, &block)\n"
++            "    rescue LocalJumpError => e\n"
++            "      raise unless e.reason == :return\n"
++            "      e.exit_value\n"
++            "    end\n"
++            "    def [](*args, &block)\n"
++            "      call(*args, &block)\n"
++            "    end\n"
++            "  end\n"
++            "end\n",
++            &state);
++
+         MKXP_INFO_LOG("Legacy Ruby compatibility shims installed for RGSS%d\n", rgssVer);
+     } else {
+         MKXP_DEBUG_LOG("Skipping legacy shims for RGSS%d (not needed for VX Ace)\n", rgssVer);
+@@ -1337,6 +1361,17 @@ static void mriBindingInit() {
          "      false\n"
          "    end\n"
          "\n"
@@ -137,7 +173,7 @@ index 1da3b5c..bd966fc 100644
          "    def target_for(scope)\n"
          "      scope.is_a?(Module) ? scope : Object\n"
          "    end\n"
-@@ -1356,7 +1369,7 @@ static void mriBindingInit() {
+@@ -1356,7 +1391,7 @@ static void mriBindingInit() {
          "    end\n"
          "\n"
          "    def apply_original_alias(owner, new_name, old_name)\n"
@@ -146,7 +182,7 @@ index 1da3b5c..bd966fc 100644
          "      owner.__send__(:__mkxpz_original_alias_method__, new_name, old_name)\n"
          "      true\n"
          "    rescue NameError\n"
-@@ -1377,7 +1390,7 @@ static void mriBindingInit() {
+@@ -1377,7 +1412,7 @@ static void mriBindingInit() {
          "        if method_available?(owner, old_name)\n"
          "          if apply_original_alias(owner, new_name, old_name)\n"
          "            log_deferred_alias(owner, new_name, old_name)\n"
@@ -155,7 +191,7 @@ index 1da3b5c..bd966fc 100644
          "            remaining << [new_name, old_name]\n"
          "          end\n"
          "        else\n"
-@@ -1406,7 +1419,7 @@ static void mriBindingInit() {
+@@ -1406,7 +1441,7 @@ static void mriBindingInit() {
          "      new_name = new_name.to_sym\n"
          "      old_name = old_name.to_sym\n"
          "\n"
@@ -164,7 +200,7 @@ index 1da3b5c..bd966fc 100644
          "\n"
          "      if method_available?(owner, old_name)\n"
          "        apply_original_alias(owner, new_name, old_name)\n"
-@@ -1432,7 +1445,7 @@ static void mriBindingInit() {
+@@ -1432,7 +1467,7 @@ static void mriBindingInit() {
          "    old_name = old_name.to_sym\n"
          "\n"
          "    if MKXPZAliasCompat.method_available?(self, old_name)\n"
@@ -173,7 +209,7 @@ index 1da3b5c..bd966fc 100644
          "      __mkxpz_original_alias_method__(new_name, old_name)\n"
          "      self\n"
          "    else\n"
-@@ -3859,8 +3872,44 @@ static std::string applyTargetedSyntaxRecovery(const std::string& script, const
+@@ -3859,8 +3894,69 @@ static std::string applyTargetedSyntaxRecovery(const std::string& script, const
  
  #define SCRIPT_SECTION_FMT (rgssVer >= 3 ? "{%04ld}" : "Section%03ld")
  
@@ -184,6 +220,29 @@ index 1da3b5c..bd966fc 100644
 +// what the previous game added at the top level (classes and modules, $globals, top-level
 +// methods), so the next game, or the same one again, starts as on a fresh VM: no "superclass
 +// mismatch" from a class of the same name, no stale state. The first run records the baseline.
++// Quick save / load from the host app's pause menu. The host posts a request; the game's scripts
++// (see "Quick save / load" in the Main patch) take it at a safe moment and report the result.
++// Actions: 0 = capabilities (result 1 = supported), 1 = save, 2 = load.
++// Results: 1 = done, 0 = failed, 2 = not possible right now, 3 = nothing to load.
++static std::atomic<int> hostGameRequest{0};
++extern "C" void mkxpz_request_game_action(int action) { hostGameRequest = action; }
++extern "C" void mkxpz_host_game_action_result(int action, int result) __attribute__((weak));
++
++static VALUE mkxpzHostRequest(VALUE) { return INT2FIX(hostGameRequest.load()); }
++static VALUE mkxpzHostTakeRequest(VALUE) { return INT2FIX(hostGameRequest.exchange(0)); }
++static VALUE mkxpzHostReport(VALUE, VALUE action, VALUE result) {
++    if (mkxpz_host_game_action_result)
++        mkxpz_host_game_action_result(NUM2INT(action), NUM2INT(result));
++    return Qnil;
++}
++
++static void defineHostModule() {
++    VALUE host = rb_define_module("MKXPZHost");
++    rb_define_module_function(host, "request", RUBY_METHOD_FUNC(mkxpzHostRequest), 0);
++    rb_define_module_function(host, "take_request", RUBY_METHOD_FUNC(mkxpzHostTakeRequest), 0);
++    rb_define_module_function(host, "report", RUBY_METHOD_FUNC(mkxpzHostReport), 2);
++}
++
 +static void resetRubyStateFromPreviousGame() {
 +    static const char *reset = R"RUBY(
 +if $__mkxpz_baseline
@@ -214,11 +273,13 @@ index 1da3b5c..bd966fc 100644
 +
  static void runRMXPScripts(BacktraceData &btData) {
      MKXP_DEBUG_LOG("runRMXPScripts starting...");
++    hostGameRequest = 0;
++    defineHostModule(); // before the baseline, so the reset keeps it
 +    resetRubyStateFromPreviousGame();
      const Config &conf = shState->rtData().config;
      const std::string &scriptPack = conf.game.scripts;
      MKXP_DEBUG_LOG("Script pack path: %s\n", scriptPack.c_str());
-@@ -3955,6 +4004,8 @@ static void runRMXPScripts(BacktraceData &btData) {
+@@ -3955,6 +4051,8 @@ static void runRMXPScripts(BacktraceData &btData) {
          std::string processedScript = applyScriptPreprocessing(decodeBuffer.c_str(), RSTRING_PTR(scriptName));
          
          rb_ary_store(script, 3, rb_utf8_str_new_cstr(processedScript.c_str()));
@@ -227,7 +288,7 @@ index 1da3b5c..bd966fc 100644
      }
      
      /* Execute preloaded scripts */
-@@ -4231,6 +4282,81 @@ else
+@@ -4231,6 +4329,212 @@ else
    puts "[MKXP-Z] MiniFFI class not defined yet, skipping patch"
  end
  
@@ -306,10 +367,141 @@ index 1da3b5c..bd966fc 100644
 +  end
 +end
 +
++# ---------- Quick save / load from the app's pause menu ----------
++# The app posts a request (MKXPZHost); it runs at the start of Scene_Map#update, when the player
++# is free on the map, through the game's own save and load code:
++# - Pokemon Essentials: pbSave, and the load screen's Continue for the slot being played.
++# - RPG Maker VX Ace: DataManager, slot last used.
++# Anywhere else (battle, menu, message, cutscene) the app is told "not now".
++if defined?(MKXPZHost) && !defined?(MKXPZQuick)
++  module MKXPZQuick
++    def self.kind
++      if Object.private_method_defined?(:pbSave) && defined?(PokemonLoad) && defined?(PokemonLoadScene) &&
++         defined?(Scene_Map)
++        :essentials
++      elsif defined?(DataManager) && DataManager.respond_to?(:save_game) && defined?(SceneManager)
++        :ace
++      end
++    end
++
++    def self.free_on_map?(scene)
++      case kind
++      when :essentials
++        scene.is_a?(Scene_Map) && $Trainer && !pbMapInterpreterRunning? &&
++          !($game_temp && $game_temp.message_window_showing) && !$game_player.moving?
++      when :ace
++        SceneManager.scene_is?(Scene_Map) && !$game_map.interpreter.running? &&
++          !$game_message.busy? && !$game_player.moving?
++      end
++    rescue
++      false
++    end
++
++    # Pokemon Insurgence keeps the slot being played in variable 96 (Game_<n>.rxdata).
++    def self.essentials_save_file
++      slot = ($game_variables[96] rescue 0).to_i
++      [slot, RTP.getSaveFileName(slot > 0 ? "Game_#{slot}.rxdata" : "Game.rxdata")]
++    end
++
++    # Called at the start of Scene_Map#update. Returns true when the update must be skipped
++    # (a game was loaded: a new Scene_Map takes over).
++    def self.handle(scene)
++      request = MKXPZHost.request
++      return false if request == 0
++      unless free_on_map?(scene)
++        MKXPZHost.take_request
++        MKXPZHost.report(request, 2)
++        return false
++      end
++      MKXPZHost.take_request
++      request == 1 ? save : load(scene)
++    end
++
++    def self.save
++      ok = begin
++        kind == :essentials ? pbSave : DataManager.save_game(DataManager.last_savefile_index)
++      rescue
++        false
++      end
++      MKXPZHost.report(1, ok ? 1 : 0)
++      false
++    end
++
++    def self.load(scene)
++      if kind == :essentials
++        slot, file = essentials_save_file
++        unless File.exist?(file)
++          MKXPZHost.report(2, 3)
++          return false
++        end
++        $__mkxpz_autocontinue = true
++        pbSetUpSystem(slot, true) if slot > 0 rescue nil
++        PokemonLoad.new(PokemonLoadScene.new).pbStartLoadScreen(slot)
++        $__mkxpz_autocontinue = false
++        loaded = $scene.is_a?(Scene_Map) && !$scene.equal?(scene)
++      else
++        index = DataManager.last_savefile_index
++        unless DataManager.respond_to?(:savefile_exists?) ? File.exist?(DataManager.make_filename(index)) : true
++          MKXPZHost.report(2, 3)
++          return false
++        end
++        loaded = DataManager.load_game(index)
++        if loaded
++          $game_system.on_after_load
++          SceneManager.goto(Scene_Map)
++        end
++      end
++      MKXPZHost.report(2, loaded ? 1 : 0)
++      loaded
++    rescue => e
++      puts "[MKXP-Z] Quick load failed: #{e.class}: #{e.message}"
++      MKXPZHost.report(2, 0)
++      false
++    end
++
++    module MapHook
++      def update(*args)
++        return if MKXPZQuick.handle(self)
++        super
++      end
++    end
++
++    # A request made outside Scene_Map (battle, menus) is answered "not now" right away.
++    module GraphicsHook
++      def update(*args)
++        super
++        request = MKXPZHost.request
++        if request != 0 && !MKXPZQuick.free_on_map?($scene || (SceneManager.scene rescue nil))
++          MKXPZHost.take_request
++          MKXPZHost.report(request, 2)
++        end
++      end
++    end
++
++    # Essentials load screen: pick Continue by itself during a quick load.
++    module LoadSceneHook
++      def pbChoose(commands)
++        if $__mkxpz_autocontinue
++          index = commands.index(_INTL("Continue")) || commands.index("Continue")
++          return index if index
++        end
++        super
++      end
++    end
++  end
++
++  if MKXPZQuick.kind
++    Scene_Map.prepend(MKXPZQuick::MapHook)
++    Graphics.singleton_class.prepend(MKXPZQuick::GraphicsHook)
++    PokemonLoadScene.prepend(MKXPZQuick::LoadSceneHook) if MKXPZQuick.kind == :essentials
++  end
++end
++MKXPZHost.report(0, (defined?(MKXPZQuick) && MKXPZQuick.kind) ? 1 : 0) if defined?(MKXPZHost)
++
  # ---------- NEW: YEA Debug Extension F10-trap neutralizer ----------
  # Yanfly Engine Ace - Debug Extension hooks Scene_Base#update so that pressing
  # F10 opens an in-game eval window via a Ruby `loop do` that only exits on
-@@ -5036,7 +5162,7 @@ static void mriBindingExecute() {
+@@ -5036,7 +5340,7 @@ static void mriBindingExecute() {
          // We use the volatile stack_anchor_start declared at the top of this function.
          MKXP_DEBUG_LOG("About to call ruby_init_stack with stack anchor at %p...\n", 
                  (void*)&stack_anchor_start);
@@ -318,7 +510,7 @@ index 1da3b5c..bd966fc 100644
          MKXP_DEBUG_LOG("ruby_init_stack completed");
          
          MKXP_DEBUG_LOG("About to call ruby_init...");
-@@ -5056,9 +5182,13 @@ static void mriBindingExecute() {
+@@ -5056,9 +5360,13 @@ static void mriBindingExecute() {
          MKXP_DEBUG_LOG("Ruby already initialized, skipping init calls");
          // Even when reusing Ruby, we need to ensure the stack is properly anchored
          // This is important for proper GC behavior across game launches
@@ -333,7 +525,7 @@ index 1da3b5c..bd966fc 100644
      MKXP_DEBUG_LOG("About to call ruby_options...");
      std::vector<const char*> rubyArgsC{"mkxp-z"};
      rubyArgsC.push_back("-e ");
-@@ -5113,6 +5243,7 @@ static void mriBindingExecute() {
+@@ -5113,6 +5421,7 @@ static void mriBindingExecute() {
          shState->rtData().rqTermAck.set();
          return;
      }

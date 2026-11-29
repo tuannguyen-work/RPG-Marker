@@ -56,6 +56,9 @@ struct RGSSPlayerView: View {
             // The bridge calls this on the main queue.
             MainActor.assumeIsolated { session.updateLoading(progress: progress, finished: finished) }
         }
+        MKXPSetGameActionHandler { action, result in
+            MainActor.assumeIsolated { session.handleGameAction(action, result: result) }
+        }
         let loadingFallback = Task { await session.endLoadingIfSilent(after: .seconds(20)) }
         defer { loadingFallback.cancel() }
         #if DEBUG
@@ -84,6 +87,26 @@ struct RGSSPlayerView: View {
             session.quit()
         }
         defer { quitter.cancel() }
+        // `-quickSaveEvery 10`: ask the game to save every 10 s once it has loaded (results are logged).
+        let quickSaver = Task {
+            guard let index = arguments.firstIndex(of: "-quickSaveEvery"), arguments.indices.contains(index + 1),
+                  let seconds = Double(arguments[index + 1]) else { return }
+            while session.isLoading { try await Task.sleep(for: .milliseconds(200)) }
+            while true {
+                try await Task.sleep(for: .seconds(seconds))
+                MKXPRequestGameAction(RGSSSession.GameAction.save.rawValue)
+            }
+        }
+        defer { quickSaver.cancel() }
+        // `-quickLoadAfter 20`: ask the game to load its last save once, 20 s after it has loaded.
+        let quickLoader = Task {
+            guard let index = arguments.firstIndex(of: "-quickLoadAfter"), arguments.indices.contains(index + 1),
+                  let seconds = Double(arguments[index + 1]) else { return }
+            while session.isLoading { try await Task.sleep(for: .milliseconds(200)) }
+            try await Task.sleep(for: .seconds(seconds))
+            MKXPRequestGameAction(RGSSSession.GameAction.load.rawValue)
+        }
+        defer { quickLoader.cancel() }
         // `-fastForward`: turn on ×3 once the game has loaded.
         let fastForward = Task {
             guard arguments.contains("-fastForward") else { return }
@@ -107,6 +130,7 @@ struct RGSSPlayerView: View {
         }
         Logger.runtime.info("mkxp-z finished with status \(status)")
         MKXPSetLoadingHandler(nil)
+        MKXPSetGameActionHandler(nil)
 
         saves.collect()
         played.playTime += Date.now.timeIntervalSince(start)

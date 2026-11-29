@@ -30,6 +30,8 @@ void mkxpz_set_library_injected_key_state(int scancode, int pressed);
 void mkxpz_reset_library_injected_key_state(void);
 // Fast-forward (ThirdParty/mkxp-ios/patches: src/display/graphics.cpp).
 void mkxpz_set_speed(int speed);
+// Quick save / load requests (ThirdParty/mkxp-ios/patches: ios/binding-mri-ios.cpp).
+void mkxpz_request_game_action(int action);
 
 // ---- Symbols mkxp-z (RPGPlayer iOS fork) expects the host app to provide.
 
@@ -81,6 +83,14 @@ static void reportLoading(double progress, bool finished) {
 /// most of the loading time for large games.
 void mkxpz_host_loading_progress(long done, long total) {
     if (total > 0 && !firstFramePresented.load()) reportLoading((double)done / (double)total, false);
+}
+
+static void (^gameActionHandler)(int action, int result);
+
+/// The game's answer to a quick save / load request, on the RGSS thread.
+void mkxpz_host_game_action_result(int action, int result) {
+    void (^handler)(int, int) = gameActionHandler;
+    if (handler) dispatch_async(dispatch_get_main_queue(), ^{ handler(action, result); });
 }
 
 /// Called after every frame; only the first one of a game matters.
@@ -168,6 +178,14 @@ void MKXPSetSpeed(int speed) {
     mkxpz_set_speed(speed);
 }
 
+void MKXPRequestGameAction(int action) {
+    mkxpz_request_game_action(action);
+}
+
+void MKXPSetGameActionHandler(void (^handler)(int action, int result)) {
+    gameActionHandler = [handler copy];
+}
+
 void MKXPSetPaused(bool paused) {
     // mkxp-z's event filter halts its threads and audio device for these, as on app backgrounding.
     SDL_Event event = {};
@@ -189,6 +207,8 @@ void MKXPSetOverlayProvider(UIViewController *(^provider)(void)) {}
 void MKXPSetLoadingHandler(void (^handler)(double progress, bool finished)) {}
 void MKXPSetKey(int scancode, bool pressed) {}
 void MKXPSetSpeed(int speed) {}
+void MKXPRequestGameAction(int action) {}
+void MKXPSetGameActionHandler(void (^handler)(int action, int result)) {}
 void MKXPSetPaused(bool paused) {}
 void MKXPRequestQuit(void) {}
 

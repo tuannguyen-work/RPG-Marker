@@ -22,6 +22,12 @@ final class RGSSSession {
     private(set) var speed = 1
     /// Paused because the app left the foreground, not by the player.
     private var pausedForBackground = false
+    /// The game can save and load from the pause menu (Pokémon Essentials, VX Ace).
+    private(set) var supportsQuickSave = false
+    /// Short message over the game, e.g. "Game saved".
+    private(set) var toast: GameToast?
+    private var pendingAction: Task<Void, Never>?
+    private var toastDismissal: Task<Void, Never>?
 
     init(title: String) {
         self.title = title
@@ -68,6 +74,55 @@ final class RGSSSession {
         }
     }
 
+    enum GameAction: Int32 {
+        case save = 1, load = 2
+    }
+
+    /// Asks the game to save or load; the game does it once the player is free on the map.
+    func request(_ action: GameAction) {
+        setPaused(false)
+        MKXPRequestGameAction(action.rawValue)
+        pendingAction?.cancel()
+        pendingAction = Task { [weak self] in
+            // The game answers within a frame or two; no answer means it's stuck in a long wait.
+            try? await Task.sleep(for: .seconds(4))
+            guard !Task.isCancelled, let self else { return }
+            MKXPRequestGameAction(0)
+            showToast(action == .save ? "Couldn't save right now" : "Couldn't load right now", isError: true)
+        }
+    }
+
+    /// Results from the game (see MKXPRequestGameAction).
+    func handleGameAction(_ action: Int32, result: Int32) {
+        #if DEBUG
+        print("[GAME-ACTION] action=\(action) result=\(result)")
+        #endif
+        if action == 0 {
+            supportsQuickSave = result == 1
+            return
+        }
+        pendingAction?.cancel()
+        pendingAction = nil
+        let isSave = action == GameAction.save.rawValue
+        switch result {
+        case 1: showToast(isSave ? "Game saved" : "Game loaded", isError: false)
+        case 2: showToast(isSave ? "Can't save right now. Walk freely on the map first."
+                                 : "Can't load right now. Walk freely on the map first.", isError: true)
+        case 3: showToast("No save to load yet", isError: true)
+        default: showToast(isSave ? "Save failed" : "Load failed", isError: true)
+        }
+    }
+
+    private func showToast(_ message: LocalizedStringKey, isError: Bool) {
+        toast = GameToast(message: message, isError: isError)
+        toastDismissal?.cancel()
+        toastDismissal = Task { [weak self] in
+            try? await Task.sleep(for: .seconds(2.5))
+            guard !Task.isCancelled else { return }
+            self?.toast = nil
+        }
+    }
+
     func quit() {
         // A halted game can't process the quit request.
         setPaused(false)
@@ -91,6 +146,34 @@ final class RGSSSession {
         case .f5: 62       // F5 → Input::F5 (Essentials: registered item)
         }
         MKXPSetKey(scancode, isPressed)
+    }
+}
+
+struct GameToast: Equatable {
+    let id = UUID()
+    let message: LocalizedStringKey
+    let isError: Bool
+
+    static func == (lhs: GameToast, rhs: GameToast) -> Bool { lhs.id == rhs.id }
+}
+
+/// A short pixel-style notice at the top of the game, e.g. "Game saved".
+struct GameToastView: View {
+    let toast: GameToast
+
+    var body: some View {
+        HStack(spacing: Theme.Spacing.sm) {
+            Image(systemName: toast.isError ? "exclamationmark.triangle.fill" : "checkmark.circle.fill")
+                .foregroundStyle(toast.isError ? Theme.Colors.ember : Theme.Colors.gold)
+            Text(toast.message)
+                .font(Theme.Fonts.caption)
+                .foregroundStyle(Theme.Colors.textPrimary)
+        }
+        .padding(.horizontal, 16)
+        .padding(.vertical, 10)
+        .pixelFrame(.window)
+        .accessibilityElement(children: .combine)
+        .accessibilityAddTraits(.isStaticText)
     }
 }
 
@@ -140,6 +223,7 @@ struct RGSSLoadingView: View {
 struct RGSSOverlayView: View {
     @Bindable var session: RGSSSession
     @AppStorage(PreferenceKey.hasSeenControlsGuide) private var hasSeenControlsGuide = false
+    @State private var isConfirmingLoad = false
 
     var body: some View {
         ZStack {
@@ -198,6 +282,20 @@ struct RGSSOverlayView: View {
                 }
             }
         }
+        .overlay(alignment: .top) {
+            if let toast = session.toast {
+                GameToastView(toast: toast)
+                    .padding(.top, 12)
+                    .transition(.move(edge: .top).combined(with: .opacity))
+            }
+        }
+        .animation(.spring(response: 0.35, dampingFraction: 0.8), value: session.toast)
+        .alert("Load your last save?", isPresented: $isConfirmingLoad) {
+            Button("Load", role: .destructive) { session.request(.load) }
+            Button("Cancel", role: .cancel) {}
+        } message: {
+            Text("Progress since your last save will be lost.")
+        }
         .animation(.easeOut(duration: 0.3), value: session.isLoading)
         .preferredColorScheme(.dark)
     }
@@ -226,6 +324,23 @@ struct RGSSOverlayView: View {
                     Text("Resume").frame(maxWidth: .infinity)
                 }
                 .buttonStyle(.pixel)
+
+                if session.supportsQuickSave {
+                    HStack(spacing: 10) {
+                        Button {
+                            session.request(.save)
+                        } label: {
+                            Text("Save Game").frame(maxWidth: .infinity)
+                        }
+                        .buttonStyle(.pixelSecondary)
+                        Button {
+                            isConfirmingLoad = true
+                        } label: {
+                            Text("Load Game").frame(maxWidth: .infinity)
+                        }
+                        .buttonStyle(.pixelSecondary)
+                    }
+                }
 
                 Button {
                     session.toggleSpeed()
