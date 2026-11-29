@@ -120,6 +120,8 @@ nonisolated struct SaveLibrary {
 
     private func isSaveFile(_ url: URL) -> Bool {
         guard !url.lastPathComponent.hasPrefix(".") else { return false }
+        // A game's own data (Data/Map001.rxdata, …) when a whole game folder is picked.
+        guard url.deletingLastPathComponent().lastPathComponent.lowercased() != "data" else { return false }
         return game.engine.usesWebRuntime ? url.pathExtension.lowercased() == "sav" : RGSSSaveSync.isSaveFile(url)
     }
 

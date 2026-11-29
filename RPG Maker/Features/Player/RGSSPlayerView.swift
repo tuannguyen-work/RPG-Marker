@@ -120,7 +120,7 @@ struct RGSSPlayerView: View {
     }
 }
 
-/// RGSS games write their saves (Save01.rvdata2, Save1.rxdata, …) next to Game.ini, inside the game
+/// RGSS games write their saves (Save01.rvdata2, Save1.rxdata, Essentials' Game.rxdata, …) next to Game.ini, inside the game
 /// folder, which is excluded from backups and removed with the game. They are kept in Saves/<id>
 /// and copied in before playing and back out afterwards.
 nonisolated struct RGSSSaveSync {
@@ -147,8 +147,11 @@ nonisolated struct RGSSSaveSync {
         }
     }
 
+    /// Any .rxdata/.rvdata/.rvdata2 file next to Game.ini. A game's own data lives in Data/, so these
+    /// are saves: Save1.rxdata (RPG Maker), but also Game.rxdata, Game_1.rxdata and their backups
+    /// (Pokémon Essentials, which falls back to the game folder when Windows' Saved Games is missing).
     static func isSaveFile(_ url: URL) -> Bool {
-        url.lastPathComponent.lowercased().hasPrefix("save") && saveExtensions.contains(url.pathExtension.lowercased())
+        saveExtensions.contains(url.pathExtension.lowercased())
     }
 
     private func copy(from source: URL, to destination: URL, where include: (URL) -> Bool) {
