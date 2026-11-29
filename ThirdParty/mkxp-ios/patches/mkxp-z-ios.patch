@@ -60,7 +60,7 @@ index 4bf99c7..878545d 100644
      }
      
 diff --git a/ios/binding-mri-ios.cpp b/ios/binding-mri-ios.cpp
-index 1da3b5c..52efa2f 100644
+index 1da3b5c..fe3b087 100644
 --- a/ios/binding-mri-ios.cpp
 +++ b/ios/binding-mri-ios.cpp
 @@ -441,8 +441,10 @@ static void mriBindingInit() {
@@ -76,7 +76,61 @@ index 1da3b5c..52efa2f 100644
          _rb_define_module_function(rb_mKernel, "caller", _kernelCaller);
      }
      
-@@ -3859,8 +3861,44 @@ static std::string applyTargetedSyntaxRecovery(const std::string& script, const
+@@ -1337,6 +1339,17 @@ static void mriBindingInit() {
+         "      false\n"
+         "    end\n"
+         "\n"
++        // Whether `owner` itself (not an ancestor) has the method. An alias is skipped only when
++        // its new name already exists on the owner, i.e. the same script ran twice. Checking
++        // ancestors too dropped aliases that shadow an inherited method: Pokemon Essentials'
++        // `class << self; alias open new` on StringInput was skipped because of Kernel#open, so
++        // StringInput.open(data) opened `data` as a path ("path name contains null byte").
++        "    def own_method?(owner, name)\n"
++        "      owner.method_defined?(name, false) || owner.private_method_defined?(name, false) || owner.protected_method_defined?(name, false)\n"
++        "    rescue\n"
++        "      false\n"
++        "    end\n"
++        "\n"
+         "    def target_for(scope)\n"
+         "      scope.is_a?(Module) ? scope : Object\n"
+         "    end\n"
+@@ -1356,7 +1369,7 @@ static void mriBindingInit() {
+         "    end\n"
+         "\n"
+         "    def apply_original_alias(owner, new_name, old_name)\n"
+-        "      return false if method_available?(owner, new_name)\n"
++        "      return false if own_method?(owner, new_name)\n"
+         "      owner.__send__(:__mkxpz_original_alias_method__, new_name, old_name)\n"
+         "      true\n"
+         "    rescue NameError\n"
+@@ -1377,7 +1390,7 @@ static void mriBindingInit() {
+         "        if method_available?(owner, old_name)\n"
+         "          if apply_original_alias(owner, new_name, old_name)\n"
+         "            log_deferred_alias(owner, new_name, old_name)\n"
+-        "          elsif !method_available?(owner, new_name)\n"
++        "          elsif !own_method?(owner, new_name)\n"
+         "            remaining << [new_name, old_name]\n"
+         "          end\n"
+         "        else\n"
+@@ -1406,7 +1419,7 @@ static void mriBindingInit() {
+         "      new_name = new_name.to_sym\n"
+         "      old_name = old_name.to_sym\n"
+         "\n"
+-        "      return owner if method_available?(owner, new_name)\n"
++        "      return owner if own_method?(owner, new_name)\n"
+         "\n"
+         "      if method_available?(owner, old_name)\n"
+         "        apply_original_alias(owner, new_name, old_name)\n"
+@@ -1432,7 +1445,7 @@ static void mriBindingInit() {
+         "    old_name = old_name.to_sym\n"
+         "\n"
+         "    if MKXPZAliasCompat.method_available?(self, old_name)\n"
+-        "      return self if MKXPZAliasCompat.method_available?(self, new_name)\n"
++        "      return self if MKXPZAliasCompat.own_method?(self, new_name)\n"
+         "      __mkxpz_original_alias_method__(new_name, old_name)\n"
+         "      self\n"
+         "    else\n"
+@@ -3859,8 +3872,44 @@ static std::string applyTargetedSyntaxRecovery(const std::string& script, const
  
  #define SCRIPT_SECTION_FMT (rgssVer >= 3 ? "{%04ld}" : "Section%03ld")
  
@@ -121,7 +175,7 @@ index 1da3b5c..52efa2f 100644
      const Config &conf = shState->rtData().config;
      const std::string &scriptPack = conf.game.scripts;
      MKXP_DEBUG_LOG("Script pack path: %s\n", scriptPack.c_str());
-@@ -3955,6 +3993,8 @@ static void runRMXPScripts(BacktraceData &btData) {
+@@ -3955,6 +4004,8 @@ static void runRMXPScripts(BacktraceData &btData) {
          std::string processedScript = applyScriptPreprocessing(decodeBuffer.c_str(), RSTRING_PTR(scriptName));
          
          rb_ary_store(script, 3, rb_utf8_str_new_cstr(processedScript.c_str()));
@@ -130,7 +184,7 @@ index 1da3b5c..52efa2f 100644
      }
      
      /* Execute preloaded scripts */
-@@ -4231,6 +4271,15 @@ else
+@@ -4231,6 +4282,36 @@ else
    puts "[MKXP-Z] MiniFFI class not defined yet, skipping patch"
  end
  
@@ -143,10 +197,31 @@ index 1da3b5c..52efa2f 100644
 +  puts "[MKXP-Z] [OK] FontInstaller.install skipped (fonts load from the game's Fonts folder)"
 +end
 +
++# ---------- Pokemon Essentials StringInput (Ruby 1.8 byte semantics) ----------
++# Essentials reads its .dat files through StringInput, written for Ruby 1.8 where String#[i]
++# is a byte (Integer) and positions count bytes. In Ruby 3, getc returned a 1-character String
++# (fgetdw: "String can't be coerced into Integer") and a UTF-8 string counts characters.
++if Object.const_defined?(:StringInput) && StringInput.method_defined?(:getc) &&
++   !StringInput.method_defined?(:__mkxpz_getc_char)
++  StringInput.class_eval do
++    alias_method :__mkxpz_initialize_text, :initialize
++    def initialize(str, *rest)
++      str = str.dup.force_encoding(Encoding::BINARY) if str.is_a?(String)
++      __mkxpz_initialize_text(str, *rest)
++    end
++    alias_method :__mkxpz_getc_char, :getc
++    def getc
++      c = __mkxpz_getc_char
++      c.is_a?(String) ? c.ord : c
++    end
++  end
++  puts "[MKXP-Z] [OK] StringInput uses Ruby 1.8 byte semantics"
++end
++
  # ---------- NEW: YEA Debug Extension F10-trap neutralizer ----------
  # Yanfly Engine Ace - Debug Extension hooks Scene_Base#update so that pressing
  # F10 opens an in-game eval window via a Ruby `loop do` that only exits on
-@@ -5036,7 +5085,7 @@ static void mriBindingExecute() {
+@@ -5036,7 +5117,7 @@ static void mriBindingExecute() {
          // We use the volatile stack_anchor_start declared at the top of this function.
          MKXP_DEBUG_LOG("About to call ruby_init_stack with stack anchor at %p...\n", 
                  (void*)&stack_anchor_start);
@@ -155,7 +230,7 @@ index 1da3b5c..52efa2f 100644
          MKXP_DEBUG_LOG("ruby_init_stack completed");
          
          MKXP_DEBUG_LOG("About to call ruby_init...");
-@@ -5056,9 +5105,13 @@ static void mriBindingExecute() {
+@@ -5056,9 +5137,13 @@ static void mriBindingExecute() {
          MKXP_DEBUG_LOG("Ruby already initialized, skipping init calls");
          // Even when reusing Ruby, we need to ensure the stack is properly anchored
          // This is important for proper GC behavior across game launches
@@ -170,7 +245,7 @@ index 1da3b5c..52efa2f 100644
      MKXP_DEBUG_LOG("About to call ruby_options...");
      std::vector<const char*> rubyArgsC{"mkxp-z"};
      rubyArgsC.push_back("-e ");
-@@ -5113,6 +5166,7 @@ static void mriBindingExecute() {
+@@ -5113,6 +5198,7 @@ static void mriBindingExecute() {
          shState->rtData().rqTermAck.set();
          return;
      }
