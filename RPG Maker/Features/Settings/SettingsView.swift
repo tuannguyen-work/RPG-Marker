@@ -244,11 +244,13 @@ struct LanguagePickerView: View {
                                 }
                             }
                             Spacer()
-                            if language == selection {
-                                Image(systemName: "checkmark")
-                                    .fontWeight(.semibold)
-                                    .foregroundStyle(Theme.Colors.ember)
-                            }
+                            Text(verbatim: language.flag)
+                                .font(.title2)
+                                .accessibilityHidden(true)
+                            Image(systemName: "checkmark")
+                                .fontWeight(.semibold)
+                                .foregroundStyle(Theme.Colors.ember)
+                                .opacity(language == selection ? 1 : 0) // keeps the flags lined up
                         }
                         .contentShape(Rectangle())
                     }

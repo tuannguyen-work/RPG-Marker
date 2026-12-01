@@ -37,6 +37,19 @@ nonisolated enum AppLanguage: String, CaseIterable, Identifiable, Sendable {
         }
     }
 
+    /// Flag of the main market for each translation; a globe for the system language.
+    var flag: String {
+        switch self {
+        case .system: "🌐"
+        case .english: "🇺🇸"
+        case .japanese: "🇯🇵"
+        case .german: "🇩🇪"
+        case .simplifiedChinese: "🇨🇳"
+        case .traditionalChinese: "🇹🇼"
+        case .canadianFrench: "🇨🇦"
+        }
+    }
+
     /// Change notification for views that keep state across a language change.
     static let didChange = Notification.Name("AppLanguage.didChange")
 
