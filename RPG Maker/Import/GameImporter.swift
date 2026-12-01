@@ -22,19 +22,19 @@ actor GameImporter {
         var errorDescription: String? {
             switch self {
             case .archiveFormatNotSupportedYet(let format):
-                String(localized: "\(format.uppercased()) archives aren't supported yet. Extract it first, or import a ZIP file or a folder.")
+                L("\(format.uppercased()) archives aren't supported yet. Extract it first, or import a ZIP file or a folder.")
             case .unsupportedFile:
-                String(localized: "This file type isn't supported. Import a ZIP file or a folder.")
+                L("This file type isn't supported. Import a ZIP file or a folder.")
             case .passwordProtected:
-                String(localized: "Password-protected archives aren't supported yet.")
+                L("Password-protected archives aren't supported yet.")
             case .damagedArchive:
-                String(localized: "The archive seems to be damaged or incomplete.")
+                L("The archive seems to be damaged or incomplete.")
             case .rpgMaker2000:
-                String(localized: "RPG Maker 2000 and 2003 games aren't supported yet.")
+                L("RPG Maker 2000 and 2003 games aren't supported yet.")
             case .noGameFound:
-                String(localized: "No RPG Maker XP, VX, VX Ace, MV or MZ game was found in this file.")
+                L("No RPG Maker XP, VX, VX Ace, MV or MZ game was found in this file.")
             case .missingImages:
-                String(localized: "This game is missing its image files. It may be the game's source code rather than a playable build; download the full release instead.")
+                L("This game is missing its image files. It may be the game's source code rather than a playable build; download the full release instead.")
             }
         }
     }

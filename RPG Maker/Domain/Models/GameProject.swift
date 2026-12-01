@@ -89,7 +89,7 @@ nonisolated struct GameProject: Identifiable, Hashable, Codable, Sendable {
 
     /// "12h 40m", or "New" before the first session.
     var formattedPlayTime: String {
-        guard playTime > 0 else { return String(localized: "New") }
+        guard playTime > 0 else { return L("New") }
         return Duration.seconds(playTime).formatted(.units(allowed: [.hours, .minutes], width: .narrow))
     }
 }

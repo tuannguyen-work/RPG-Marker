@@ -191,6 +191,12 @@ struct HomeView: View {
             if let index = arguments.firstIndex(of: "-showGuide") {
                 showHelp(arguments.indices.contains(index + 1) ? GuideTopic(rawValue: arguments[index + 1]) : nil)
             }
+            // `-selectLanguage ja`: pick a language 2 s after launch, as the Language screen does.
+            if let index = arguments.firstIndex(of: "-selectLanguage"), arguments.indices.contains(index + 1),
+               let language = AppLanguage(rawValue: arguments[index + 1]), AppLanguage.current != language {
+                try? await Task.sleep(for: .seconds(2))
+                AppLanguage.select(language)
+            }
             if let index = arguments.firstIndex(of: "-autoplay") {
                 let name = arguments.indices.contains(index + 1) ? arguments[index + 1] : ""
                 if let game = viewModel.projects.first(where: {

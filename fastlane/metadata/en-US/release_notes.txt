@@ -1,5 +1,6 @@
 Bug fixes and performance improvements.
 
+• Now in Japanese, German, Chinese (Simplified and Traditional) and French, with a language picker in Settings
 • RPG Maker XP, VX and VX Ace games now import and play
 • On-screen controls respond in more games
 • Fixed crashes when starting a new game, continuing a save or opening another game

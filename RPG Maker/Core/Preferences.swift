@@ -33,9 +33,9 @@ nonisolated enum ControlsSize: String, CaseIterable, Identifiable {
 
     var title: String {
         switch self {
-        case .small: String(localized: "Small")
-        case .medium: String(localized: "Medium")
-        case .large: String(localized: "Large")
+        case .small: L("Small")
+        case .medium: L("Medium")
+        case .large: L("Large")
         }
     }
 }

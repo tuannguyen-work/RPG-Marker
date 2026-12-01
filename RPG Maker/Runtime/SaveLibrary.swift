@@ -78,7 +78,7 @@ nonisolated struct SaveLibrary {
         case noSavesFound
 
         var errorDescription: String? {
-            String(localized: "No save files for this game were found.")
+            L("No save files for this game were found.")
         }
     }
 

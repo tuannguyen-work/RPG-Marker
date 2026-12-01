@@ -1,0 +1,12 @@
+Fehlerbehebungen und Leistungsverbesserungen.
+
+• Jetzt auf Deutsch, Japanisch, Chinesisch (vereinfacht und traditionell) und Französisch, mit Sprachauswahl in den Einstellungen
+• Spiele mit RPG Maker XP, VX und VX Ace lassen sich jetzt importieren und spielen
+• Bildschirmtasten reagieren in mehr Spielen
+• Abstürze beim Start eines neuen Spiels, beim Fortsetzen eines Spielstands oder beim Öffnen eines weiteren Spiels behoben
+• Ton funktioniert jetzt auch, wenn der Klingel-/Stummschalter auf lautlos steht
+• Spielstände von XP-, VX- und VX-Ace-Spielen werden jetzt gesichert und mit iCloud synchronisiert
+• Flüssigeres Spielen bei geringerer CPU-Last
+• Ein Ladebildschirm zeigt den Fortschritt, während große Spiele starten
+• Spielgeschwindigkeit (×1, ×3, ×5) oben rechts wählen
+• Schnell speichern und laden im Pausenmenü

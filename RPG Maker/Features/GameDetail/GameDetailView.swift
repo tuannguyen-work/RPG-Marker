@@ -159,7 +159,7 @@ struct GameDetailView: View {
     private func stats(_ game: GameProject) -> some View {
         Panel(title: "Details") {
             StatRow(label: "Play Time", value: game.formattedPlayTime)
-            StatRow(label: "Last Played", value: game.lastPlayedAt.map { $0.formatted(.relative(presentation: .named)) } ?? String(localized: "Never"))
+            StatRow(label: "Last Played", value: game.lastPlayedAt.map { $0.formatted(.relative(presentation: .named)) } ?? L("Never"))
             StatRow(label: "Added", value: game.addedAt.formatted(date: .abbreviated, time: .omitted))
             StatRow(label: "Engine", value: game.engine.displayName)
             StatRow(label: "Size", value: sizeOnDisk.map { $0 > 0 ? DirectorySize.formatted($0) : "—" } ?? "…")
@@ -278,7 +278,7 @@ struct GameDetailView: View {
             library.removeAll()
             cloud.removeAll(for: game)
         }.value
-        viewModel.toast = .info(String(localized: "Saves deleted"))
+        viewModel.toast = .info(L("Saves deleted"))
         await refreshLocal()
     }
 
@@ -287,7 +287,7 @@ struct GameDetailView: View {
         let result = await Task.detached { Result { try library.importSaves(from: urls) } }.value
         switch result {
         case .success(let count):
-            viewModel.toast = .success(count == 1 ? String(localized: "Imported 1 save file") : String(localized: "Imported \(count) save files"))
+            viewModel.toast = .success(count == 1 ? L("Imported 1 save file") : L("Imported \(count) save files"))
             await refresh()
         case .failure(let error):
             viewModel.toast = .error(error.localizedDescription)

@@ -11,6 +11,7 @@ struct RootView: View {
     @Environment(AppDependencies.self) private var dependencies
     @AppStorage("hasCompletedOnboarding") private var hasCompletedOnboarding = false
     @State private var showsSplash = true
+    @State private var language = AppLanguage.current
 
     var body: some View {
         NavigationStack {
@@ -18,6 +19,12 @@ struct RootView: View {
                 repository: dependencies.projectRepository,
                 importer: dependencies.gameImporter
             ))
+        }
+        // A new language rebuilds the screens, so text made outside views is redone too.
+        .id(language)
+        .environment(\.locale, language.locale)
+        .onReceive(NotificationCenter.default.publisher(for: AppLanguage.didChange)) { _ in
+            language = AppLanguage.current
         }
         .tint(Theme.Colors.ember)
         .preferredColorScheme(.dark)
@@ -32,6 +39,7 @@ struct RootView: View {
             set: { hasCompletedOnboarding = !$0 }
         )) {
             OnboardingView { hasCompletedOnboarding = true }
+                .environment(\.locale, language.locale)
                 .preferredColorScheme(.dark)
         }
     }

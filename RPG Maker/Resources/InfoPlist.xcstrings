@@ -1,0 +1,48 @@
+{
+  "sourceLanguage" : "en",
+  "strings" : {
+    "NSBluetoothAlwaysUsageDescription" : {
+      "comment" : "Bluetooth permission (game controllers)",
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "RPG Deck verwendet Bluetooth nur, um Gamecontroller zu verbinden, die du zum Spielen koppelst."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "RPG Deck uses Bluetooth only to connect game controllers you choose to pair for playing games."
+          }
+        },
+        "fr-CA" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "RPG Deck utilise le Bluetooth uniquement pour connecter les manettes de jeu que vous choisissez de jumeler pour jouer."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "RPG Deckは、ゲームをプレイするためにペアリングしたゲームコントローラの接続にのみBluetoothを使用します。"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "RPG Deck 仅使用蓝牙连接你配对用来玩游戏的游戏手柄。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "RPG Deck 只會使用藍牙連接你配對用來玩遊戲的遊戲控制器。"
+          }
+        }
+      }
+    }
+  },
+  "version" : "1.0"
+}

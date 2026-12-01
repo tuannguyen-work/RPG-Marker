@@ -18,8 +18,8 @@ enum LibraryFilter: Hashable, Identifiable {
 
     var title: String {
         switch self {
-        case .all: String(localized: "All")
-        case .favorites: String(localized: "Favorites")
+        case .all: L("All")
+        case .favorites: L("Favorites")
         case .engine(let engine): engine.displayName
         }
     }
@@ -32,10 +32,10 @@ enum LibrarySort: String, CaseIterable, Identifiable {
 
     var title: String {
         switch self {
-        case .recent: String(localized: "Recently Played")
-        case .name: String(localized: "Name")
-        case .playTime: String(localized: "Play Time")
-        case .added: String(localized: "Recently Added")
+        case .recent: L("Recently Played")
+        case .name: L("Name")
+        case .playTime: L("Play Time")
+        case .added: L("Recently Added")
         }
     }
 
@@ -150,7 +150,7 @@ final class HomeViewModel {
             }
             importState = nil
             await load()
-            toast = .success(String(localized: "Added \(game.name)"))
+            toast = .success(L("Added \(game.name)"))
             return game
         } catch {
             Logger.data.error("Import failed: \(error.localizedDescription)")
@@ -195,7 +195,7 @@ final class HomeViewModel {
         do {
             try await importer.deleteGame(game)
             await load()
-            toast = .info(String(localized: "Deleted \(game.name)"))
+            toast = .info(L("Deleted \(game.name)"))
         } catch {
             toast = .error(error.localizedDescription)
         }

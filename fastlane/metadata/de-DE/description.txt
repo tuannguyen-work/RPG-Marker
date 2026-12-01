@@ -1,0 +1,37 @@
+RPG Deck macht dein iPhone zur Handheld-Konsole für die PC-Rollenspiele, die du bereits besitzt.
+
+Importiere ein Spiel aus der Dateien-App und spiele es im Querformat im Vollbild, mit Bildschirmtasten direkt unter deinen Daumen.
+
+UNTERSTÜTZTE SPIELE
+Windows-Spiele, die mit RPG Maker XP, VX, VX Ace, MV und MZ erstellt wurden. Die Engine wird beim Import automatisch erkannt.
+
+DEINE BIBLIOTHEK
+• ZIP-Dateien oder Ordner aus „Dateien“, iCloud Drive oder dem Teilen-Menü importieren
+• Cover aus dem Titelbild jedes Spiels
+• Suche, Favoriten, Filter und Sortierung
+• Spielzeit und „Weiterspielen“ für das zuletzt gespielte Spiel
+
+FÜR TOUCH GEMACHT
+• Steuerkreuz mit Diagonalen, A-, B-, Menü- und Turbo/Sprint-Tasten
+• Einstellbare Tastengröße und Deckkraft, Vibration optional
+• Spielgeschwindigkeit ×1, ×3 oder ×5, schnelles Speichern und Laden im Pausenmenü
+• Tippen zum Laufen in MV- und MZ-Spielen
+
+SPIELSTÄNDE, DIE DICH BEGLEITEN
+• Spielstände werden per iCloud mit deinen anderen Geräten synchronisiert
+• Beim Löschen eines Spiels bleiben seine Spielstände in iCloud; importiere es erneut, und sie sind wieder da
+• Spielstände als ZIP-Dateien exportieren und importieren
+
+IN DEINER SPRACHE
+Deutsch, Englisch, Japanisch, Chinesisch (vereinfacht und traditionell) und Französisch. Die Sprache lässt sich jederzeit in den Einstellungen ändern.
+
+HILFE, WENN DU SIE BRAUCHST
+Eine bebilderte Anleitung zeigt dir, wie du dein erstes Spiel hinzufügst, wie die Steuerung funktioniert, wo deine Spielstände liegen und wie du häufige Probleme löst.
+
+PRIVAT UND OFFEN
+Keine Konten, keine Werbung, kein Tracking, keine Datenerhebung. RPG Deck ist freie Software unter der GNU GPL, Version 3 oder neuer; der vollständige Quellcode ist auf der auf dieser Seite verlinkten Website des Entwicklers erhältlich.
+
+RPG Deck enthält, verkauft oder lädt keine Spiele herunter. Importiere nur Spiele, die du legal erworben hast. RPG Maker ist eine Marke des jeweiligen Inhabers; RPG Deck ist weder mit ihm verbunden noch von ihm unterstützt.
+
+Nutzungsbedingungen: https://solidstudiogame.com/terms
+Datenschutzrichtlinie: https://solidstudiogame.com/privacy

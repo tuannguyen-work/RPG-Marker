@@ -1,0 +1,37 @@
+RPG Deck transforme votre iPhone en console portable pour les jeux de rôle PC que vous possédez déjà.
+
+Importez un jeu depuis l’app Fichiers et jouez-y en plein écran à l’horizontale, avec des boutons à l’écran placés juste sous vos pouces.
+
+JEUX PRIS EN CHARGE
+Les jeux Windows créés avec RPG Maker XP, VX, VX Ace, MV et MZ. Le moteur est détecté automatiquement à l’importation.
+
+VOTRE BIBLIOTHÈQUE
+• Importez des fichiers ZIP ou des dossiers depuis Fichiers, iCloud Drive ou le menu Partager
+• Des couvertures créées à partir de l’écran titre de chaque jeu
+• Recherche, favoris, filtres et tri
+• Le temps de jeu et « Continuer » pour le dernier jeu joué
+
+CONÇU POUR LE TACTILE
+• Croix directionnelle avec diagonales, boutons A, B, Menu et Turbo/Courir
+• Taille et opacité des boutons réglables, vibration en option
+• Vitesse du jeu ×1, ×3 ou ×5, sauvegarde et chargement rapides depuis le menu pause
+• Touchez pour vous déplacer dans les jeux MV et MZ
+
+DES SAUVEGARDES QUI VOUS SUIVENT
+• Les sauvegardes se synchronisent avec vos autres appareils grâce à iCloud
+• Supprimer un jeu conserve ses sauvegardes dans iCloud; importez-le de nouveau et elles reviennent
+• Exportez et importez vos sauvegardes en fichiers ZIP
+
+DANS VOTRE LANGUE
+Français, anglais, japonais, allemand et chinois (simplifié et traditionnel). Changez de langue à tout moment dans les réglages.
+
+DE L’AIDE AU BESOIN
+Un guide illustré vous montre comment ajouter votre premier jeu, utiliser les commandes, gérer vos sauvegardes et résoudre les problèmes courants.
+
+PRIVÉ ET OUVERT
+Aucun compte, aucune publicité, aucun suivi, aucune donnée recueillie. RPG Deck est un logiciel libre sous licence GNU GPL, version 3 ou ultérieure; son code source complet est disponible sur le site Web du développeur indiqué sur cette page.
+
+RPG Deck n’inclut, ne vend ni ne télécharge aucun jeu. N’importez que des jeux obtenus légalement. RPG Maker est une marque de commerce de son propriétaire respectif; RPG Deck n’est ni affilié à celui-ci ni approuvé par lui.
+
+Conditions d’utilisation : https://solidstudiogame.com/terms
+Politique de confidentialité : https://solidstudiogame.com/privacy

@@ -28,6 +28,18 @@ struct SettingsView: View {
             List {
                 Section {
                     NavigationLink {
+                        LanguagePickerView()
+                    } label: {
+                        LabeledContent {
+                            Text(AppLanguage.current == .system ? L("System") : AppLanguage.current.nativeName)
+                        } label: {
+                            Label("Language", systemImage: "globe")
+                        }
+                    }
+                }
+
+                Section {
+                    NavigationLink {
                         HelpCenterView()
                     } label: {
                         Label("Guide", systemImage: "book.fill")
@@ -158,6 +170,11 @@ struct SettingsView: View {
             }
             .scrollContentBackground(.hidden)
             .background { AppBackground(style: .pattern) }
+            #if DEBUG
+            .navigationDestination(isPresented: .constant(ProcessInfo.processInfo.arguments.contains("-showLanguages"))) {
+                LanguagePickerView()
+            }
+            #endif
             .navigationTitle("Settings")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
@@ -196,6 +213,56 @@ nonisolated struct StorageUsage: Sendable {
             saves: DirectorySize.bytes(at: directories.saves),
             cache: DirectorySize.bytes(at: OggTranscoder.cacheDirectory)
         )
+    }
+}
+
+/// The app's language: the system's, or one of the translations.
+struct LanguagePickerView: View {
+    @State private var selection = AppLanguage.current
+    @AppStorage(PreferenceKey.hapticsEnabled) private var hapticsEnabled = true
+
+    var body: some View {
+        List {
+            Section {
+                ForEach(AppLanguage.allCases) { language in
+                    Button {
+                        guard language != selection else { return }
+                        selection = language
+                        AppLanguage.select(language)
+                    } label: {
+                        HStack {
+                            VStack(alignment: .leading, spacing: 2) {
+                                if language == .system {
+                                    Text("System Language")
+                                        .foregroundStyle(Theme.Colors.textPrimary)
+                                    Text(AppLanguage.system.resolved.nativeName)
+                                        .font(Theme.Fonts.caption)
+                                        .foregroundStyle(Theme.Colors.textSecondary)
+                                } else {
+                                    Text(verbatim: language.nativeName)
+                                        .foregroundStyle(Theme.Colors.textPrimary)
+                                }
+                            }
+                            Spacer()
+                            if language == selection {
+                                Image(systemName: "checkmark")
+                                    .fontWeight(.semibold)
+                                    .foregroundStyle(Theme.Colors.ember)
+                            }
+                        }
+                        .contentShape(Rectangle())
+                    }
+                    .accessibilityAddTraits(language == selection ? .isSelected : [])
+                }
+            } footer: {
+                Text("Some system screens, like the file picker, change language the next time you open the app.")
+            }
+        }
+        .scrollContentBackground(.hidden)
+        .background { AppBackground(style: .pattern) }
+        .navigationTitle("Language")
+        .navigationBarTitleDisplayMode(.inline)
+        .sensoryFeedback(.selection, trigger: selection) { _, _ in hapticsEnabled }
     }
 }
 

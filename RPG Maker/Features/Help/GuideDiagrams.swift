@@ -174,7 +174,7 @@ struct FilesDiagram: View {
                 .foregroundStyle(Theme.Colors.ember)
                 .padding(.top, 24)
 
-                ForEach(["Photos Backup", "Notes"], id: \.self) { name in
+                ForEach([L("Photos Backup"), L("Notes")], id: \.self) { name in
                     row(icon: "folder.fill", name: name, tint: Theme.Colors.textSecondary)
                 }
                 row(icon: "doc.zipper", name: "MyGame.zip", tint: Theme.Colors.gold)
