@@ -282,7 +282,7 @@
 					"$(inherited)",
 					"$(SRCROOT)/ThirdParty/Build/$(PLATFORM_NAME)",
 				);
-				MARKETING_VERSION = 1.1;
+				MARKETING_VERSION = 1.2.0;
 				OTHER_LDFLAGS = (
 					"$(inherited)",
 					"-lmkxpz-all",
@@ -363,7 +363,7 @@
 					"$(inherited)",
 					"$(SRCROOT)/ThirdParty/Build/$(PLATFORM_NAME)",
 				);
-				MARKETING_VERSION = 1.1;
+				MARKETING_VERSION = 1.2.0;
 				OTHER_LDFLAGS = (
 					"$(inherited)",
 					"-lmkxpz-all",
