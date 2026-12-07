@@ -1,1 +1,3 @@
 Corrections de bogues et améliorations des performances.
+
+• RPG Deck est offert en français et dans plus de 40 autres langues. Changez de langue à tout moment dans les réglages.

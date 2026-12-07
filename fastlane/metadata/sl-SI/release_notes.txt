@@ -1,1 +1,3 @@
 Popravki napak in izboljšave delovanja.
+
+• RPG Deck je na voljo v slovenščini in v več kot 40 drugih jezikih. Jezik lahko kadar koli zamenjaš v Nastavitvah.

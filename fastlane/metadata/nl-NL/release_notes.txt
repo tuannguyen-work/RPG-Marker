@@ -1,1 +1,3 @@
 Bugfixes en prestatieverbeteringen.
+
+• RPG Deck is er in het Nederlands en in meer dan 40 andere talen. Wijzig de taal wanneer je wilt in Instellingen.

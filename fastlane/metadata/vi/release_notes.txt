@@ -1,1 +1,3 @@
 Sửa lỗi và cải thiện hiệu năng.
+
+• RPG Deck có tiếng Việt và hơn 40 ngôn ngữ khác. Bạn có thể đổi ngôn ngữ bất cứ lúc nào trong Cài đặt.

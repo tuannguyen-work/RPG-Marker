@@ -1,1 +1,3 @@
 Hata düzeltmeleri ve performans iyileştirmeleri.
+
+• RPG Deck, Türkçe ve 40'tan fazla başka dilde kullanılabilir. Dili istediğin zaman Ayarlar'dan değiştirebilirsin.

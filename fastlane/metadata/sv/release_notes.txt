@@ -1,1 +1,3 @@
 Buggfixar och prestandaförbättringar.
+
+• RPG Deck finns på svenska och över 40 andra språk. Du kan byta språk när som helst i Inställningar.

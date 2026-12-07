@@ -1,1 +1,3 @@
 Perbaikan bug dan peningkatan performa.
+
+• RPG Deck tersedia dalam bahasa Indonesia dan lebih dari 40 bahasa lainnya. Bahasa bisa diganti kapan saja di Pengaturan.

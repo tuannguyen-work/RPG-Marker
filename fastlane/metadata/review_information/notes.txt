@@ -1,6 +1,6 @@
 Version 1.2.1 is a maintenance update with bug fixes and performance improvements. It adds no new permissions, accounts, purchases or content.
 
-The App Store listing is now localized for more countries and regions. The app's own interface languages are unchanged (English, Japanese, German, Simplified Chinese, Traditional Chinese and French), and each localized description says so.
+This version also adds translations: the app's interface is now available in 47 languages (Settings > Language, or the device language), and the App Store listing is localized for every App Store locale. Arabic, Hebrew and Urdu use a right-to-left layout; the on-screen gamepad keeps the same position in every language. Screenshots are unchanged.
 
 Testing works as before:
 

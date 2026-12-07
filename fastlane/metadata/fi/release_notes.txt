@@ -1,1 +1,3 @@
 Virhekorjauksia ja suorituskyvyn parannuksia.
+
+• RPG Deck toimii suomeksi ja yli 40 muulla kielellä. Kielen voi vaihtaa milloin tahansa Asetuksista.

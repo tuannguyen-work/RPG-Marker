@@ -1,1 +1,3 @@
 Hibajavítások és teljesítménybeli fejlesztések.
+
+• Az RPG Deck magyarul és több mint 40 további nyelven érhető el. A nyelvet bármikor megváltoztathatod a Beállításokban.

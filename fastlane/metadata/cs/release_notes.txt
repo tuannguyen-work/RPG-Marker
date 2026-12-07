@@ -1,1 +1,3 @@
 Opravy chyb a vylepšení výkonu.
+
+• RPG Deck je k dispozici v češtině a ve více než 40 dalších jazycích. Jazyk můžete kdykoli změnit v Nastavení.

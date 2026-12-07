@@ -1,1 +1,3 @@
 Corrección de errores y mejoras de rendimiento.
+
+• RPG Deck está en español y en más de 40 idiomas más. Cambia el idioma cuando quieras en Ajustes.

@@ -1,1 +1,3 @@
 Ispravci grešaka i poboljšanja performansi.
+
+• RPG Deck dostupan je na hrvatskom i na više od 40 drugih jezika. Jezik možeš promijeniti u bilo kojem trenutku u Postavkama.

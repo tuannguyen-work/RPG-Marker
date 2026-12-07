@@ -1,1 +1,3 @@
 Fejlrettelser og forbedringer af ydeevnen.
+
+• RPG Deck findes på dansk og mere end 40 andre sprog. Du kan skifte sprog når som helst i Indstillinger.
