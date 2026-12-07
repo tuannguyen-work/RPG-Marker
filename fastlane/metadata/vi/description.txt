@@ -1,0 +1,37 @@
+RPG Deck biến iPhone của bạn thành máy chơi game cầm tay cho những tựa game nhập vai PC mà bạn đã có sẵn.
+
+Nhập game từ ứng dụng Tệp rồi chơi toàn màn hình theo chiều ngang, với các nút trên màn hình nằm ngay dưới ngón cái.
+
+GAME ĐƯỢC HỖ TRỢ
+Các game Windows làm bằng RPG Maker XP, VX, VX Ace, MV và MZ. Engine được tự động nhận diện khi bạn nhập game.
+
+THƯ VIỆN CỦA BẠN
+• Nhập tệp ZIP hoặc thư mục từ Tệp, iCloud Drive hoặc bảng chia sẻ
+• Ảnh bìa được tạo từ chính màn hình tiêu đề của từng game
+• Tìm kiếm, mục ưa thích, bộ lọc và sắp xếp
+• Thời gian chơi và nút "Tiếp tục" cho game bạn chơi gần nhất
+
+SINH RA CHO MÀN HÌNH CẢM ỨNG
+• Phím điều hướng có hướng chéo, cùng các nút A, B, Menu và Turbo/Chạy
+• Tùy chỉnh kích thước và độ mờ của nút, có thể bật rung
+• Tạm dừng bất cứ lúc nào để đổi tốc độ, ẩn nút hoặc thoát game
+• Chạm để di chuyển trong game MV và MZ
+
+BẢN LƯU LUÔN THEO BẠN
+• Bản lưu được đồng bộ qua iCloud sang các thiết bị khác của bạn
+• Xóa game thì bản lưu vẫn nằm trong iCloud; nhập lại game là có lại ngay
+• Xuất và nhập bản lưu dưới dạng tệp ZIP
+
+BẰNG NGÔN NGỮ CỦA BẠN
+RPG Deck có tiếng Việt và hơn 40 ngôn ngữ khác. Bạn có thể đổi ngôn ngữ bất cứ lúc nào trong Cài đặt.
+
+TRỢ GIÚP KHI BẠN CẦN
+Hướng dẫn có hình minh họa chỉ cho bạn từng bước: thêm game đầu tiên, cách điều khiển, bản lưu và cách khắc phục các sự cố thường gặp.
+
+RIÊNG TƯ VÀ MỞ
+Không tài khoản, không quảng cáo, không theo dõi, không thu thập dữ liệu. RPG Deck là phần mềm tự do theo giấy phép GNU GPL, phiên bản 3 trở lên; toàn bộ mã nguồn có trên trang web của nhà phát triển được liên kết ở trang này.
+
+RPG Deck không kèm theo, không bán và không tải về bất kỳ game nào. Chỉ nhập những game bạn có được một cách hợp pháp. RPG Maker là nhãn hiệu của chủ sở hữu tương ứng; RPG Deck không liên kết với chủ sở hữu đó và không được họ bảo trợ hay chứng nhận.
+
+Điều khoản sử dụng: https://solidstudiogame.com/terms
+Chính sách quyền riêng tư: https://solidstudiogame.com/privacy

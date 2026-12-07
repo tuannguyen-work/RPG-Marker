@@ -1,8 +1,6 @@
-Version 1.1 is a maintenance update with bug fixes and performance improvements. It adds no new permissions, accounts, purchases or content.
+Version 1.2.1 is a maintenance update with bug fixes and performance improvements. It adds no new permissions, accounts, purchases or content.
 
-Bug fixes: importing RPG Maker XP, VX and VX Ace games (they were wrongly rejected); on-screen controls not responding in some games; crashes when starting a new game, continuing a save or opening a second game; no sound with the Ring/Silent switch on; saves of XP/VX/VX Ace games are now included in the backup and iCloud sync.
-
-Performance: lower CPU use while playing; a loading screen with progress while large games start; game speed control (×1 / ×3 / ×5) and quick Save / Load in the pause menu.
+The App Store listing is now localized for more countries and regions. The app's own interface languages are unchanged (English, Japanese, German, Simplified Chinese, Traditional Chinese and French), and each localized description says so.
 
 Testing works as before:
 

@@ -1,0 +1,1 @@
+Zsebkonzol a klasszikus PC-s szerepjátékokhoz. Importáld a saját játékodat, folytasd ott, ahol abbahagytad, és vidd magaddal a mentéseidet minden eszközödre az iClouddal.

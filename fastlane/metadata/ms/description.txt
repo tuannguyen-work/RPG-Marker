@@ -1,0 +1,37 @@
+RPG Deck menjadikan iPhone anda konsol mudah alih untuk permainan main peranan PC yang sudah anda miliki.
+
+Import permainan daripada app Fail dan mainkannya dalam skrin penuh secara landskap, dengan butang pada skrin yang terletak betul-betul di bawah ibu jari anda.
+
+PERMAINAN YANG DISOKONG
+Permainan Windows yang dibuat dengan RPG Maker XP, VX, VX Ace, MV dan MZ. Enjinnya dikesan secara automatik semasa anda mengimport.
+
+PUSTAKA ANDA
+• Import fail ZIP atau folder daripada Fail, iCloud Drive atau Helaian Kongsi
+• Kulit yang dihasilkan daripada skrin tajuk setiap permainan
+• Carian, kegemaran, penapis dan isihan
+• Masa bermain dan butang "Teruskan" untuk permainan terakhir yang anda mainkan
+
+DIBINA UNTUK SKRIN SENTUH
+• Pad arah dengan pepenjuru, serta butang A, B, Menu dan Turbo/Lari
+• Saiz dan kelegapan butang boleh dilaras, getaran pilihan
+• Jeda pada bila-bila masa untuk menukar kelajuan, menyembunyikan butang atau keluar
+• Ketik untuk bergerak dalam permainan MV dan MZ
+
+SIMPANAN YANG MENGIKUT ANDA
+• Fail simpanan diselaraskan melalui iCloud ke peranti anda yang lain
+• Memadamkan permainan tidak memadamkan simpanannya dalam iCloud; import semula dan semuanya kembali
+• Eksport dan import simpanan sebagai fail ZIP
+
+DALAM BAHASA ANDA
+RPG Deck tersedia dalam bahasa Melayu dan lebih daripada 40 bahasa lain. Bahasa boleh ditukar pada bila-bila masa dalam Seting.
+
+BANTUAN APABILA DIPERLUKAN
+Panduan bergambar membimbing anda menambah permainan pertama, memahami kawalan dan simpanan, serta menyelesaikan masalah yang lazim.
+
+PERIBADI DAN TERBUKA
+Tiada akaun, tiada iklan, tiada penjejakan, tiada data dikumpul. RPG Deck ialah perisian bebas di bawah GNU GPL versi 3 atau lebih baharu; kod sumber lengkapnya boleh didapati di laman web pembangun yang dipautkan pada halaman ini.
+
+RPG Deck tidak menyertakan, menjual atau memuat turun sebarang permainan. Import hanya permainan yang anda peroleh secara sah. RPG Maker ialah tanda dagangan pemiliknya masing-masing; RPG Deck tidak bergabung dengan dan tidak disokong oleh pemilik tersebut.
+
+Terma Penggunaan: https://solidstudiogame.com/terms
+Dasar Privasi: https://solidstudiogame.com/privacy

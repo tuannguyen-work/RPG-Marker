@@ -1,0 +1,37 @@
+RPG Deck converteix el teu iPhone en una consola portàtil per als jocs de rol de PC que ja tens.
+
+Importa un joc des de l'app Fitxers i juga-hi a pantalla completa en horitzontal, amb els botons en pantalla just sota els polzes.
+
+JOCS COMPATIBLES
+Jocs de Windows creats amb RPG Maker XP, VX, VX Ace, MV i MZ. El motor es detecta automàticament en importar.
+
+LA TEVA BIBLIOTECA
+• Importa fitxers ZIP o carpetes des de Fitxers, l'iCloud Drive o el menú Compartir
+• Caràtules creades a partir de la pantalla de títol de cada joc
+• Cerca, favorits, filtres i ordenació
+• Temps de joc i «Continua» per a l'últim joc a què has jugat
+
+PENSAT PER A LA PANTALLA TÀCTIL
+• Creueta amb diagonals i botons A, B, Menú i Turbo/Córrer
+• Mida i opacitat dels botons ajustables, vibració opcional
+• Posa en pausa en qualsevol moment per canviar la velocitat, amagar els botons o sortir
+• Toca per moure't als jocs de MV i MZ
+
+PARTIDES QUE T'ACOMPANYEN
+• Les partides desades se sincronitzen amb els teus altres dispositius mitjançant iCloud
+• Si elimines un joc, les seves partides es conserven a iCloud; torna'l a importar i hi tornaran a ser
+• Exporta i importa partides desades com a fitxers ZIP
+
+EN LA TEVA LLENGUA
+RPG Deck està en català i en més de 40 llengües més. Canvia la llengua quan vulguis a Configuració.
+
+AJUDA QUAN LA NECESSITIS
+Una guia il·lustrada t'explica com afegir el teu primer joc, els controls, les partides desades i la solució als problemes més habituals.
+
+PRIVAT I OBERT
+Sense comptes, sense anuncis, sense seguiment i sense recollida de dades. RPG Deck és programari lliure sota la llicència GNU GPL, versió 3 o posterior; el codi font complet està disponible al lloc web del desenvolupador enllaçat en aquesta pàgina.
+
+RPG Deck no inclou, ven ni baixa cap joc. Importa només jocs que hagis obtingut legalment. RPG Maker és una marca comercial del seu propietari respectiu; RPG Deck no hi està afiliat ni en té l'aval.
+
+Condicions d'ús: https://solidstudiogame.com/terms
+Política de privacitat: https://solidstudiogame.com/privacy

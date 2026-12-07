@@ -1,0 +1,37 @@
+O RPG Deck transforma seu iPhone em um console portátil para os RPGs de PC que você já tem.
+
+Importe um jogo pelo app Arquivos e jogue em tela cheia, na horizontal, com botões na tela bem debaixo dos seus polegares.
+
+JOGOS COMPATÍVEIS
+Jogos de Windows feitos com RPG Maker XP, VX, VX Ace, MV e MZ. A engine é detectada automaticamente na importação.
+
+SUA BIBLIOTECA
+• Importe arquivos ZIP ou pastas do app Arquivos, do iCloud Drive ou do menu Compartilhar
+• Capas criadas a partir da tela de título de cada jogo
+• Busca, favoritos, filtros e ordenação
+• Tempo de jogo e “Continuar” para o último jogo que você jogou
+
+FEITO PARA O TOQUE
+• Direcional com diagonais e botões A, B, Menu e Turbo/Correr
+• Tamanho e opacidade dos botões ajustáveis, vibração opcional
+• Pause quando quiser para mudar a velocidade, ocultar os botões ou sair
+• Toque para se mover nos jogos de MV e MZ
+
+SAVES QUE ACOMPANHAM VOCÊ
+• Os jogos salvos são sincronizados com seus outros aparelhos pelo iCloud
+• Ao apagar um jogo, os saves dele continuam no iCloud; importe de novo e eles voltam
+• Exporte e importe saves como arquivos ZIP
+
+NO SEU IDIOMA
+O RPG Deck está em português e em mais de 40 outros idiomas. Troque o idioma quando quiser nos Ajustes.
+
+AJUDA QUANDO VOCÊ PRECISAR
+Um guia ilustrado mostra como adicionar seu primeiro jogo, usar os controles, cuidar dos saves e resolver os problemas mais comuns.
+
+PRIVADO E ABERTO
+Sem contas, sem anúncios, sem rastreamento, sem coleta de dados. O RPG Deck é software livre sob a licença GNU GPL, versão 3 ou posterior; o código-fonte completo está disponível no site do desenvolvedor indicado nesta página.
+
+O RPG Deck não inclui, não vende e não baixa nenhum jogo. Importe apenas jogos que você obteve legalmente. RPG Maker é uma marca registrada de seu respectivo proprietário; o RPG Deck não é afiliado a ele nem endossado por ele.
+
+Termos de Uso: https://solidstudiogame.com/terms
+Política de Privacidade: https://solidstudiogame.com/privacy

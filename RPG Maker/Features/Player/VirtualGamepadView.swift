@@ -64,6 +64,8 @@ struct VirtualGamepadView: View {
         }
         .opacity(coversGame ? opacity * 0.5 : opacity)
         .animation(.easeInOut, value: coversGame)
+        // A gamepad isn't mirrored: the direction pad stays on the left in Arabic, Hebrew and Urdu.
+        .environment(\.layoutDirection, .leftToRight)
     }
 }
 

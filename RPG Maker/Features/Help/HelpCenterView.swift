@@ -202,6 +202,7 @@ private struct ImportArticle: View {
         }
         GuideStep(number: 4, title: "Play", text: "Tap the game's card. It opens full screen in landscape, with on-screen buttons.") {
             PlayDiagram()
+                .environment(\.layoutDirection, .leftToRight) // gamepads are never mirrored
         }
         GuideTip(text: "You can also open a ZIP from Files or Safari: tap **Share**, then choose this app.", systemImage: "square.and.arrow.up")
         GuideTip(text: "7z and RAR files can't be imported yet. Extract them with another app first, then import the folder.")
@@ -228,6 +229,7 @@ private struct ControlsArticle: View {
     var body: some View {
         GuideSection(title: "On-screen buttons") {
             ControlsDiagram()
+                .environment(\.layoutDirection, .leftToRight) // gamepads are never mirrored
                 .frame(maxWidth: .infinity)
                 .padding(.vertical, 6)
             GuideRow(systemImage: "1.circle.fill", title: "Direction pad", text: "Move and pick menu items. Slide your thumb between arrows; corners move diagonally.")

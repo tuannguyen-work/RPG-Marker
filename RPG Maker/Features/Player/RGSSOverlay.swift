@@ -323,6 +323,7 @@ struct RGSSOverlayView: View {
                 ControlsGuideOverlay(turboTitle: "Dash", turboMeaning: "Hold while moving to run.") {
                     hasSeenControlsGuide = true
                 }
+                .environment(\.layoutDirection, .leftToRight) // callouts follow the unmirrored gamepad
             }
         }
         .overlay(alignment: .top) {

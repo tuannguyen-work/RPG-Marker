@@ -46,6 +46,7 @@ struct PlayerView: View {
                 ControlsGuideOverlay(turboTitle: "Turbo", turboMeaning: "Tap to play at 3× speed, tap again for normal.") {
                     hasSeenControlsGuide = true
                 }
+                .environment(\.layoutDirection, .leftToRight) // callouts follow the unmirrored gamepad
             }
 
             if viewModel.isPaused {

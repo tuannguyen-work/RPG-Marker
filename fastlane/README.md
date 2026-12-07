@@ -45,7 +45,7 @@ Build and upload to TestFlight
 [bundle exec] fastlane ios metadata
 ```
 
-Upload App Store text (fastlane/metadata) without a build or screenshots. `version:1.1` targets (or creates) that version
+Upload App Store text for every locale in fastlane/metadata, without a build or screenshots. `version:1.2.1` targets (or creates) that version
 
 ### ios screenshots
 

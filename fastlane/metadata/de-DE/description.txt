@@ -23,7 +23,7 @@ SPIELSTÄNDE, DIE DICH BEGLEITEN
 • Spielstände als ZIP-Dateien exportieren und importieren
 
 IN DEINER SPRACHE
-Deutsch, Englisch, Japanisch, Chinesisch (vereinfacht und traditionell) und Französisch. Die Sprache lässt sich jederzeit in den Einstellungen ändern.
+RPG Deck gibt es auf Deutsch und in über 40 weiteren Sprachen. Die Sprache lässt sich jederzeit in den Einstellungen ändern.
 
 HILFE, WENN DU SIE BRAUCHST
 Eine bebilderte Anleitung zeigt dir, wie du dein erstes Spiel hinzufügst, wie die Steuerung funktioniert, wo deine Spielstände liegen und wie du häufige Probleme löst.

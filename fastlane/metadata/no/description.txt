@@ -1,0 +1,37 @@
+RPG Deck gjør iPhonen din til en håndholdt konsoll for PC-rollespillene du allerede eier.
+
+Importer et spill fra Filer-appen og spill det i fullskjerm i liggende format, med knapper på skjermen rett under tomlene.
+
+STØTTEDE SPILL
+Windows-spill laget med RPG Maker XP, VX, VX Ace, MV og MZ. Motoren gjenkjennes automatisk når du importerer.
+
+BIBLIOTEKET DITT
+• Importer ZIP-filer eller mapper fra Filer, iCloud Drive eller delingsmenyen
+• Omslag laget av hvert spills egen tittelskjerm
+• Søk, favoritter, filtre og sortering
+• Spilletid og «Fortsett» for spillet du spilte sist
+
+LAGET FOR BERØRING
+• Styrekryss med diagonaler og knappene A, B, Meny og Turbo/Løp
+• Justerbar knappestørrelse og gjennomsiktighet, valgfri vibrasjon
+• Sett på pause når som helst for å endre hastighet, skjule knappene eller avslutte
+• Trykk for å gå i MV- og MZ-spill
+
+LAGRINGER SOM FØLGER DEG
+• Lagringer synkroniseres med iCloud til de andre enhetene dine
+• Sletter du et spill, blir lagringene liggende i iCloud; importer det på nytt, så er de tilbake
+• Eksporter og importer lagringer som ZIP-filer
+
+PÅ DITT SPRÅK
+RPG Deck finnes på norsk og mer enn 40 andre språk. Du kan bytte språk når som helst i Innstillinger.
+
+HJELP NÅR DU TRENGER DET
+En illustrert veiledning viser deg hvordan du legger til ditt første spill, bruker kontrollene, håndterer lagringer og løser vanlige problemer.
+
+PRIVAT OG ÅPEN
+Ingen kontoer, ingen reklame, ingen sporing, ingen datainnsamling. RPG Deck er fri programvare under GNU GPL, versjon 3 eller nyere; den fullstendige kildekoden er tilgjengelig fra utviklerens nettsted, som det er lenket til på denne siden.
+
+RPG Deck inneholder, selger eller laster ikke ned noen spill. Importer bare spill du har skaffet deg på lovlig vis. RPG Maker er et varemerke som tilhører sin respektive eier; RPG Deck er ikke tilknyttet eller godkjent av denne.
+
+Vilkår for bruk: https://solidstudiogame.com/terms
+Personvernerklæring: https://solidstudiogame.com/privacy

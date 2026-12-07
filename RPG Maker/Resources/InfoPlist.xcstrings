@@ -1,14 +1,74 @@
 {
   "sourceLanguage" : "en",
   "strings" : {
+    "CFBundleDisplayName" : {
+      "comment" : "Bundle display name",
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "RPG Deck"
+          }
+        }
+      }
+    },
+    "CFBundleName" : {
+      "comment" : "Bundle name",
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "RPG Maker"
+          }
+        }
+      }
+    },
     "NSBluetoothAlwaysUsageDescription" : {
       "comment" : "Bluetooth permission (game controllers)",
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "يستخدم RPG Deck تقنية Bluetooth فقط لتوصيل أذرع التحكم التي تختار إقرانها للعب."
+          }
+        },
+        "bn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "RPG Deck শুধু সেই গেম কন্ট্রোলারগুলো সংযুক্ত করতে Bluetooth ব্যবহার করে, যেগুলো আপনি গেম খেলার জন্য পেয়ার করেন।"
+          }
+        },
+        "ca" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "L’RPG Deck fa servir el Bluetooth només per connectar els comandaments de joc que decideixis enllaçar per jugar."
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "RPG Deck používá Bluetooth jen k připojení herních ovladačů, které se rozhodnete spárovat pro hraní her."
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "RPG Deck bruger kun Bluetooth til at oprette forbindelse til spilcontrollere, som du selv vælger at parre for at spille."
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "RPG Deck verwendet Bluetooth nur, um Gamecontroller zu verbinden, die du zum Spielen koppelst."
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Το RPG Deck χρησιμοποιεί το Bluetooth μόνο για τη σύνδεση χειριστηρίων παιχνιδιών που επιλέγετε να ζεύξετε για να παίξετε."
           }
         },
         "en" : {
@@ -17,16 +77,226 @@
             "value" : "RPG Deck uses Bluetooth only to connect game controllers you choose to pair for playing games."
           }
         },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "RPG Deck usa Bluetooth únicamente para conectar los mandos de juego que decidas enlazar para jugar."
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "RPG Deck usa Bluetooth únicamente para conectar los controles de juego que decidas emparejar para jugar."
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "RPG Deck käyttää Bluetoothia vain yhdistääkseen peliohjaimiin, jotka itse päätät liittää pariksi pelaamista varten."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "RPG Deck utilise le Bluetooth uniquement pour connecter les manettes de jeu que vous choisissez de jumeler pour jouer."
+          }
+        },
         "fr-CA" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "RPG Deck utilise le Bluetooth uniquement pour connecter les manettes de jeu que vous choisissez de jumeler pour jouer."
           }
         },
+        "gu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "RPG Deck માત્ર તે ગેમ કંટ્રોલર કનેક્ટ કરવા Bluetooth વાપરે છે, જેને તમે ગેમ રમવા માટે પેર કરો છો."
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "RPG Deck משתמש ב-Bluetooth רק כדי לחבר בקרי משחק שבחרתם לקשר לצורך משחק."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "RPG Deck केवल उन गेम कंट्रोलर को कनेक्ट करने के लिए Bluetooth का उपयोग करता है जिन्हें आप गेम खेलने के लिए पेयर करते हैं।"
+          }
+        },
+        "hr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "RPG Deck koristi Bluetooth samo za povezivanje kontrolera za igre koje odlučite upariti radi igranja."
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Az RPG Deck kizárólag azoknak a játékvezérlőknek a csatlakoztatásához használja a Bluetootht, amelyeket Ön párosít a játékhoz."
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "RPG Deck menggunakan Bluetooth hanya untuk menghubungkan pengontrol game yang Anda pilih untuk dipasangkan guna bermain game."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "RPG Deck usa il Bluetooth solo per collegare i controller di gioco che scegli di abbinare per giocare."
+          }
+        },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "RPG Deckは、ゲームをプレイするためにペアリングしたゲームコントローラの接続にのみBluetoothを使用します。"
+          }
+        },
+        "kn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ಗೇಮ್‌ಗಳನ್ನು ಆಡಲು ನೀವು ಪೇರ್ ಮಾಡಲು ಆಯ್ಕೆಮಾಡುವ ಗೇಮ್ ಕಂಟ್ರೋಲರ್‌ಗಳನ್ನು ಸಂಪರ್ಕಿಸಲು ಮಾತ್ರ RPG Deck Bluetooth ಬಳಸುತ್ತದೆ."
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "RPG Deck은 게임 플레이를 위해 사용자가 페어링하기로 선택한 게임 컨트롤러를 연결하는 데에만 Bluetooth를 사용합니다."
+          }
+        },
+        "ml" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ഗെയിമുകൾ കളിക്കാൻ നിങ്ങൾ പെയർ ചെയ്യാൻ തിരഞ്ഞെടുക്കുന്ന ഗെയിം കൺട്രോളറുകൾ കണക്റ്റ് ചെയ്യാൻ മാത്രമാണ് RPG Deck Bluetooth ഉപയോഗിക്കുന്നത്."
+          }
+        },
+        "mr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "RPG Deck फक्त तुम्ही गेम खेळण्यासाठी पेअर केलेले गेम कंट्रोलर जोडण्यासाठी Bluetooth वापरते."
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "RPG Deck menggunakan Bluetooth hanya untuk menyambungkan pengawal permainan yang anda pilih untuk dipasangkan bagi bermain permainan."
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "RPG Deck bruker Bluetooth kun til å koble til spillkontrollere du selv velger å sammenkoble for å spille."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "RPG Deck gebruikt Bluetooth alleen om verbinding te maken met gamecontrollers die je zelf koppelt om games te spelen."
+          }
+        },
+        "or" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ଗେମ୍ ଖେଳିବା ପାଇଁ ଆପଣ ପେୟାର୍ କରିବାକୁ ବାଛିଥିବା ଗେମ୍ କଣ୍ଟ୍ରୋଲର୍ ସଂଯୋଗ କରିବାକୁ ହିଁ RPG Deck Bluetooth ବ୍ୟବହାର କରେ।"
+          }
+        },
+        "pa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "RPG Deck Bluetooth ਦੀ ਵਰਤੋਂ ਸਿਰਫ਼ ਉਹਨਾਂ ਗੇਮ ਕੰਟਰੋਲਰਾਂ ਨੂੰ ਕਨੈਕਟ ਕਰਨ ਲਈ ਕਰਦੀ ਹੈ ਜਿਨ੍ਹਾਂ ਨੂੰ ਤੁਸੀਂ ਗੇਮਾਂ ਖੇਡਣ ਲਈ ਪੇਅਰ ਕਰਨਾ ਚੁਣਦੇ ਹੋ।"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "RPG Deck używa Bluetooth wyłącznie do łączenia się z kontrolerami gier, które zdecydujesz się sparować, aby grać."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O RPG Deck usa o Bluetooth apenas para conectar os controles de jogo que você decide emparelhar para jogar."
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O RPG Deck usa o Bluetooth apenas para ligar os comandos de jogo que decidir emparelhar para jogar."
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "RPG Deck folosește Bluetooth doar pentru a conecta controlerele de joc pe care alegeți să le asociați pentru a juca."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "RPG Deck использует Bluetooth только для подключения игровых контроллеров, которые вы сами решили подключить для игры."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "RPG Deck používa Bluetooth iba na pripojenie herných ovládačov, ktoré sa rozhodnete spárovať na hranie hier."
+          }
+        },
+        "sl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "RPG Deck uporablja Bluetooth samo za povezovanje igralnih krmilnikov, ki jih sami seznanite za igranje iger."
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "RPG Deck använder Bluetooth endast för att ansluta till spelkontroller som du själv väljer att parkoppla för att spela."
+          }
+        },
+        "ta" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "நீங்கள் கேம் விளையாட இணைக்கத் தேர்வுசெய்யும் கேம் கன்ட்ரோலர்களை இணைப்பதற்கு மட்டுமே RPG Deck Bluetooth-ஐப் பயன்படுத்துகிறது."
+          }
+        },
+        "te" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "గేమ్‌లు ఆడటానికి మీరు పెయిర్ చేయాలనుకునే గేమ్ కంట్రోలర్‌లను కనెక్ట్ చేయడానికి మాత్రమే RPG Deck Bluetoothను ఉపయోగిస్తుంది."
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "RPG Deck ใช้บลูทูธเพื่อเชื่อมต่อกับคอนโทรลเลอร์เกมที่คุณเลือกจับคู่ไว้สำหรับเล่นเกมเท่านั้น"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "RPG Deck, Bluetooth’u yalnızca oyun oynamak için eşlemeyi seçtiğiniz oyun kumandalarını bağlamak amacıyla kullanır."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "RPG Deck використовує Bluetooth лише для під’єднання ігрових контролерів, які ви самі вирішили під’єднати для гри."
+          }
+        },
+        "ur" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "RPG Deck صرف ان گیم کنٹرولرز کو جوڑنے کے لیے Bluetooth استعمال کرتی ہے جنہیں آپ گیمز کھیلنے کے لیے پیئر کرنا چاہیں۔"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "RPG Deck chỉ dùng Bluetooth để kết nối các tay cầm chơi game mà bạn chọn ghép đôi để chơi trò chơi."
           }
         },
         "zh-Hans" : {

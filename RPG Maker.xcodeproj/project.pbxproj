@@ -96,6 +96,47 @@
 				"zh-Hans",
 				"zh-Hant",
 				"fr-CA",
+				fr,
+				es,
+				"es-419",
+				"pt-BR",
+				"pt-PT",
+				it,
+				nl,
+				ko,
+				ru,
+				uk,
+				pl,
+				tr,
+				ar,
+				he,
+				sv,
+				da,
+				nb,
+				fi,
+				cs,
+				sk,
+				hu,
+				ro,
+				hr,
+				sl,
+				el,
+				ca,
+				vi,
+				th,
+				id,
+				ms,
+				hi,
+				bn,
+				ur,
+				mr,
+				gu,
+				pa,
+				ta,
+				te,
+				kn,
+				ml,
+				or,
 			);
 			mainGroup = 84A53DD53068F93100B2BD4D;
 			minimizedProjectReferenceProxies = 1;
@@ -282,7 +323,7 @@
 					"$(inherited)",
 					"$(SRCROOT)/ThirdParty/Build/$(PLATFORM_NAME)",
 				);
-				MARKETING_VERSION = 1.2.0;
+				MARKETING_VERSION = 1.2.1;
 				OTHER_LDFLAGS = (
 					"$(inherited)",
 					"-lmkxpz-all",
@@ -363,7 +404,7 @@
 					"$(inherited)",
 					"$(SRCROOT)/ThirdParty/Build/$(PLATFORM_NAME)",
 				);
-				MARKETING_VERSION = 1.2.0;
+				MARKETING_VERSION = 1.2.1;
 				OTHER_LDFLAGS = (
 					"$(inherited)",
 					"-lmkxpz-all",

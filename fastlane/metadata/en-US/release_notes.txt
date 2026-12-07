@@ -1,12 +1,1 @@
 Bug fixes and performance improvements.
-
-• Now in Japanese, German, Chinese (Simplified and Traditional) and French, with a language picker in Settings
-• RPG Maker XP, VX and VX Ace games now import and play
-• On-screen controls respond in more games
-• Fixed crashes when starting a new game, continuing a save or opening another game
-• Sound now plays with the Ring/Silent switch on
-• Saves of XP, VX and VX Ace games are now backed up and synced with iCloud
-• Smoother play with lower CPU use
-• A loading screen shows progress while large games start
-• Choose the game speed (×1, ×3, ×5) in the top-right corner
-• Save and load quickly from the pause menu

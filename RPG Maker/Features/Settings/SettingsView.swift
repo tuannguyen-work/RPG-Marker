@@ -68,6 +68,7 @@ struct SettingsView: View {
 
                 Section {
                     ControlsPreview(opacity: controlsOpacity, scale: controlsSize.scale)
+                        .environment(\.layoutDirection, .leftToRight) // as in the game: never mirrored
                         .listRowInsets(EdgeInsets())
                         .listRowBackground(Color.clear)
                 } header: {

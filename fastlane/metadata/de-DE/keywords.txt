@@ -1,1 +1,1 @@
-rpg,jrpg,rollenspiel,retro,pixel,player,klassiker,abenteuer,fantasy,offline,konsole,spielstände
+jrpg,mv,mz,vx,ace,xp,rollenspiel,retro,pixel,klassiker,abenteuer,fantasy,offline,indie,handheld,2d

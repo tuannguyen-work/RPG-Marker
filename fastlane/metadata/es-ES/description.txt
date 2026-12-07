@@ -1,0 +1,37 @@
+RPG Deck convierte tu iPhone en una consola portátil para los juegos de rol de PC que ya tienes.
+
+Importa un juego desde la app Archivos y juega a pantalla completa en horizontal, con los botones en pantalla justo bajo los pulgares.
+
+JUEGOS COMPATIBLES
+Juegos de Windows creados con RPG Maker XP, VX, VX Ace, MV y MZ. El motor se detecta automáticamente al importar.
+
+TU BIBLIOTECA
+• Importa archivos ZIP o carpetas desde Archivos, iCloud Drive o el menú Compartir
+• Carátulas creadas a partir de la pantalla de título de cada juego
+• Búsqueda, favoritos, filtros y ordenación
+• Tiempo de juego y «Continuar» para el último juego al que jugaste
+
+PENSADO PARA LA PANTALLA TÁCTIL
+• Cruceta con diagonales y botones A, B, Menú y Turbo/Correr
+• Tamaño y opacidad de los botones ajustables, vibración opcional
+• Pausa en cualquier momento para cambiar la velocidad, ocultar los botones o salir
+• Toca para moverte en los juegos de MV y MZ
+
+PARTIDAS QUE TE ACOMPAÑAN
+• Las partidas guardadas se sincronizan con tus otros dispositivos mediante iCloud
+• Si eliminas un juego, sus partidas se conservan en iCloud; vuelve a importarlo y ahí estarán
+• Exporta e importa partidas guardadas como archivos ZIP
+
+EN TU IDIOMA
+RPG Deck está en español y en más de 40 idiomas más. Cambia el idioma cuando quieras en Ajustes.
+
+AYUDA CUANDO LA NECESITES
+Una guía ilustrada te explica cómo añadir tu primer juego, los controles, las partidas guardadas y la solución a los problemas más habituales.
+
+PRIVADO Y ABIERTO
+Sin cuentas, sin anuncios, sin rastreo y sin recopilación de datos. RPG Deck es software libre bajo la licencia GNU GPL, versión 3 o posterior; su código fuente completo está disponible en el sitio web del desarrollador enlazado en esta página.
+
+RPG Deck no incluye, vende ni descarga ningún juego. Importa únicamente juegos que hayas obtenido legalmente. RPG Maker es una marca comercial de su respectivo propietario; RPG Deck no está afiliado a él ni cuenta con su respaldo.
+
+Condiciones de uso: https://solidstudiogame.com/terms
+Política de privacidad: https://solidstudiogame.com/privacy

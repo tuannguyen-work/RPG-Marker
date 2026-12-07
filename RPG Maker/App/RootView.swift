@@ -23,6 +23,7 @@ struct RootView: View {
         // A new language rebuilds the screens, so text made outside views is redone too.
         .id(language)
         .environment(\.locale, language.locale)
+        .environment(\.layoutDirection, language.isRightToLeft ? .rightToLeft : .leftToRight)
         .onReceive(NotificationCenter.default.publisher(for: AppLanguage.didChange)) { _ in
             language = AppLanguage.current
         }
@@ -40,6 +41,7 @@ struct RootView: View {
         )) {
             OnboardingView { hasCompletedOnboarding = true }
                 .environment(\.locale, language.locale)
+                .environment(\.layoutDirection, language.isRightToLeft ? .rightToLeft : .leftToRight)
                 .preferredColorScheme(.dark)
         }
     }

@@ -1,0 +1,37 @@
+RPG Deck mengubah iPhone-mu menjadi konsol genggam untuk game role-playing PC yang sudah kamu miliki.
+
+Impor game dari app File, lalu mainkan dalam layar penuh mode lanskap, dengan tombol di layar yang pas di bawah ibu jarimu.
+
+GAME YANG DIDUKUNG
+Game Windows yang dibuat dengan RPG Maker XP, VX, VX Ace, MV, dan MZ. Engine-nya dikenali secara otomatis saat kamu mengimpor.
+
+PERPUSTAKAANMU
+• Impor file ZIP atau folder dari File, iCloud Drive, atau Lembar Bagikan
+• Sampul yang dibuat dari layar judul tiap game
+• Pencarian, favorit, filter, dan pengurutan
+• Waktu bermain dan tombol "Lanjutkan" untuk game yang terakhir kamu mainkan
+
+DIRANCANG UNTUK LAYAR SENTUH
+• Tombol arah dengan diagonal, serta tombol A, B, Menu, dan Turbo/Lari
+• Ukuran dan transparansi tombol bisa diatur, getaran opsional
+• Jeda kapan saja untuk mengubah kecepatan, menyembunyikan tombol, atau keluar
+• Ketuk untuk bergerak di game MV dan MZ
+
+DATA SIMPANAN YANG SELALU IKUT
+• Data simpanan diselaraskan lewat iCloud ke perangkatmu yang lain
+• Menghapus game tidak menghapus data simpanannya di iCloud; impor lagi dan semuanya kembali
+• Ekspor dan impor data simpanan sebagai file ZIP
+
+DALAM BAHASAMU
+RPG Deck tersedia dalam bahasa Indonesia dan lebih dari 40 bahasa lainnya. Bahasa bisa diganti kapan saja di Pengaturan.
+
+BANTUAN SAAT KAMU BUTUH
+Panduan bergambar menuntunmu menambahkan game pertama, memahami kontrol dan data simpanan, serta mengatasi masalah yang umum terjadi.
+
+PRIVAT DAN TERBUKA
+Tanpa akun, tanpa iklan, tanpa pelacakan, tanpa pengumpulan data. RPG Deck adalah perangkat lunak bebas di bawah GNU GPL versi 3 atau yang lebih baru; kode sumber lengkapnya tersedia di situs web pengembang yang ditautkan di halaman ini.
+
+RPG Deck tidak menyertakan, menjual, atau mengunduh game apa pun. Impor hanya game yang kamu peroleh secara legal. RPG Maker adalah merek dagang milik pemiliknya masing-masing; RPG Deck tidak berafiliasi dengan dan tidak didukung oleh pemilik merek tersebut.
+
+Ketentuan Penggunaan: https://solidstudiogame.com/terms
+Kebijakan Privasi: https://solidstudiogame.com/privacy

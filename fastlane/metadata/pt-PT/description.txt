@@ -1,0 +1,37 @@
+O RPG Deck transforma o teu iPhone numa consola portátil para os RPG de PC que já tens.
+
+Importa um jogo a partir da app Ficheiros e joga em ecrã inteiro, na horizontal, com botões no ecrã mesmo por baixo dos polegares.
+
+JOGOS COMPATÍVEIS
+Jogos para Windows criados com RPG Maker XP, VX, VX Ace, MV e MZ. O motor é detetado automaticamente ao importar.
+
+A TUA BIBLIOTECA
+• Importa ficheiros ZIP ou pastas a partir de Ficheiros, da iCloud Drive ou do menu Partilhar
+• Capas criadas a partir do ecrã de título de cada jogo
+• Pesquisa, favoritos, filtros e ordenação
+• Tempo de jogo e «Continuar» para o último jogo que jogaste
+
+FEITO PARA O ECRÃ TÁTIL
+• Botões direcionais com diagonais e botões A, B, Menu e Turbo/Correr
+• Tamanho e opacidade dos botões ajustáveis, vibração opcional
+• Faz pausa em qualquer altura para mudar a velocidade, ocultar os botões ou sair
+• Toca para te deslocares nos jogos MV e MZ
+
+JOGOS GUARDADOS QUE TE ACOMPANHAM
+• Os jogos guardados são sincronizados com os teus outros dispositivos através de iCloud
+• Ao apagar um jogo, os respetivos jogos guardados ficam em iCloud; volta a importá-lo e estão lá outra vez
+• Exporta e importa jogos guardados como ficheiros ZIP
+
+NA TUA LÍNGUA
+O RPG Deck está em português e em mais de 40 outras línguas. Muda a língua em qualquer altura nas Definições.
+
+AJUDA QUANDO PRECISARES
+Um guia ilustrado explica como adicionar o teu primeiro jogo, usar os comandos, gerir os jogos guardados e resolver os problemas mais comuns.
+
+PRIVADO E ABERTO
+Sem contas, sem anúncios, sem seguimento, sem recolha de dados. O RPG Deck é software livre sob a licença GNU GPL, versão 3 ou posterior; o código-fonte completo está disponível no site do programador indicado nesta página.
+
+O RPG Deck não inclui, não vende nem descarrega quaisquer jogos. Importa apenas jogos que tenhas obtido legalmente. RPG Maker é uma marca comercial do respetivo proprietário; o RPG Deck não é afiliado nem aprovado por este.
+
+Termos de utilização: https://solidstudiogame.com/terms
+Política de privacidade: https://solidstudiogame.com/privacy

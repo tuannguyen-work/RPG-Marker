@@ -1,0 +1,37 @@
+RPG Deck pretvara tvoj iPhone u ručnu konzolu za PC igre uloga koje već imaš.
+
+Uvezi igru iz aplikacije Datoteke i igraj je preko cijelog zaslona u položenom prikazu, s tipkama na zaslonu točno pod palčevima.
+
+PODRŽANE IGRE
+Igre za Windows izrađene u alatima RPG Maker XP, VX, VX Ace, MV i MZ. Engine se automatski prepoznaje pri uvozu.
+
+TVOJA BIBLIOTEKA
+• Uvezi ZIP datoteke ili mape iz Datoteka, iCloud Drivea ili izbornika za dijeljenje
+• Naslovnice izrađene od naslovnog zaslona svake igre
+• Pretraživanje, favoriti, filtri i razvrstavanje
+• Vrijeme igranja i „Nastavi” za posljednju igranu igru
+
+STVORENO ZA DODIR
+• Križna tipka s dijagonalama te tipke A, B, Izbornik i Turbo/Trčanje
+• Podesiva veličina i prozirnost tipki, vibracija po želji
+• Pauziraj kad god želiš: promijeni brzinu, sakrij tipke ili izađi iz igre
+• Kretanje dodirom u igrama MV i MZ
+
+SPREMLJENE POZICIJE KOJE TE PRATE
+• Spremljene pozicije sinkroniziraju se putem iClouda s tvojim drugim uređajima
+• Kad obrišeš igru, njezine spremljene pozicije ostaju u iCloudu; uvezi je ponovno i opet su tu
+• Izvezi i uvezi spremljene pozicije kao ZIP datoteke
+
+NA TVOM JEZIKU
+RPG Deck dostupan je na hrvatskom i na više od 40 drugih jezika. Jezik možeš promijeniti u bilo kojem trenutku u Postavkama.
+
+POMOĆ KAD TI ZATREBA
+Ilustrirani vodič provest će te kroz dodavanje prve igre, kontrole, spremanje i rješavanje čestih problema.
+
+PRIVATNO I OTVORENO
+Bez računa, bez oglasa, bez praćenja, bez prikupljanja podataka. RPG Deck je slobodan softver pod licencom GNU GPL, verzija 3 ili novija; cjelovit izvorni kod dostupan je na web-stranici razvojnog programera do koje vodi poveznica na ovoj stranici.
+
+RPG Deck ne sadrži, ne prodaje i ne preuzima nikakve igre. Uvozi samo igre koje su legalno nabavljene. RPG Maker zaštitni je znak svojeg vlasnika; RPG Deck nije povezan s njim niti ima njegovu podršku.
+
+Uvjeti korištenja: https://solidstudiogame.com/terms
+Pravila o privatnosti: https://solidstudiogame.com/privacy

@@ -1,0 +1,37 @@
+RPG Deck zamienia iPhone’a w przenośną konsolę do gier fabularnych z PC, które już masz.
+
+Zaimportuj grę z aplikacji Pliki i graj na pełnym ekranie w poziomie, z przyciskami ekranowymi tuż pod kciukami.
+
+OBSŁUGIWANE GRY
+Gry na Windowsa stworzone w RPG Maker XP, VX, VX Ace, MV i MZ. Silnik jest rozpoznawany automatycznie podczas importu.
+
+TWOJA BIBLIOTEKA
+• Importuj pliki ZIP lub foldery z aplikacji Pliki, iCloud Drive albo arkusza udostępniania
+• Okładki tworzone z ekranu tytułowego każdej gry
+• Wyszukiwanie, ulubione, filtry i sortowanie
+• Czas gry i „Kontynuuj” dla ostatnio uruchomionej gry
+
+STWORZONE POD DOTYK
+• Krzyżak z ruchem po skosie oraz przyciski A, B, Menu i Turbo/Bieg
+• Regulowany rozmiar i przezroczystość przycisków, opcjonalne wibracje
+• Wstrzymaj grę w dowolnej chwili, aby zmienić prędkość, ukryć przyciski lub wyjść
+• Poruszanie się stuknięciem w grach MV i MZ
+
+ZAPISY, KTÓRE SĄ ZAWSZE Z TOBĄ
+• Zapisy synchronizują się przez iCloud z innymi Twoimi urządzeniami
+• Po usunięciu gry jej zapisy zostają w iCloud; zaimportuj ją ponownie, a wrócą
+• Eksportuj i importuj zapisy jako pliki ZIP
+
+W TWOIM JĘZYKU
+RPG Deck jest dostępny po polsku i w ponad 40 innych językach. Język możesz zmienić w dowolnej chwili w Ustawieniach.
+
+POMOC, GDY JEJ POTRZEBUJESZ
+Ilustrowany przewodnik pokazuje krok po kroku, jak dodać pierwszą grę, jak działają sterowanie i zapisy oraz jak rozwiązać typowe problemy.
+
+PRYWATNIE I OTWARCIE
+Bez kont, bez reklam, bez śledzenia, bez zbierania danych. RPG Deck to wolne oprogramowanie na licencji GNU GPL w wersji 3 lub nowszej; pełny kod źródłowy jest dostępny w witrynie dewelopera, do której link znajdziesz na tej stronie.
+
+RPG Deck nie zawiera, nie sprzedaje ani nie pobiera żadnych gier. Importuj wyłącznie gry zdobyte legalnie. RPG Maker jest znakiem towarowym należącym do odpowiedniego właściciela; RPG Deck nie jest z nim powiązany ani przez niego wspierany.
+
+Warunki użytkowania: https://solidstudiogame.com/terms
+Polityka prywatności: https://solidstudiogame.com/privacy

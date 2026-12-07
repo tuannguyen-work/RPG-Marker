@@ -1,0 +1,37 @@
+RPG Deck trasforma il tuo iPhone in una console portatile per i giochi di ruolo per PC che possiedi già.
+
+Importa un gioco dall’app File e gioca a tutto schermo in orizzontale, con i pulsanti sullo schermo proprio sotto i pollici.
+
+GIOCHI SUPPORTATI
+Giochi per Windows creati con RPG Maker XP, VX, VX Ace, MV e MZ. Il motore viene riconosciuto automaticamente durante l’importazione.
+
+LA TUA LIBRERIA
+• Importa file ZIP o cartelle da File, iCloud Drive o dal menu Condividi
+• Copertine create dalla schermata del titolo di ogni gioco
+• Ricerca, preferiti, filtri e ordinamento
+• Tempo di gioco e “Continua” per l’ultimo gioco a cui hai giocato
+
+PENSATO PER IL TOUCH
+• Croce direzionale con diagonali, pulsanti A, B, Menu e Turbo/Corsa
+• Dimensione e opacità dei pulsanti regolabili, vibrazione opzionale
+• Metti in pausa in qualsiasi momento per cambiare velocità, nascondere i pulsanti o uscire
+• Tocca per muoverti nei giochi MV e MZ
+
+SALVATAGGI CHE TI SEGUONO
+• I salvataggi si sincronizzano con gli altri tuoi dispositivi tramite iCloud
+• Se elimini un gioco, i suoi salvataggi restano su iCloud: importalo di nuovo e li ritrovi
+• Esporta e importa i salvataggi come file ZIP
+
+NELLA TUA LINGUA
+RPG Deck è in italiano e in più di 40 altre lingue. Cambia lingua in qualsiasi momento nelle Impostazioni.
+
+AIUTO QUANDO SERVE
+Una guida illustrata ti spiega come aggiungere il primo gioco, come funzionano i comandi e i salvataggi e come risolvere i problemi più comuni.
+
+PRIVATO E APERTO
+Nessun account, nessuna pubblicità, nessun tracciamento, nessun dato raccolto. RPG Deck è software libero distribuito con licenza GNU GPL, versione 3 o successiva; il codice sorgente completo è disponibile sul sito web dello sviluppatore indicato in questa pagina.
+
+RPG Deck non include, non vende e non scarica alcun gioco. Importa solo giochi ottenuti legalmente. RPG Maker è un marchio del rispettivo proprietario; RPG Deck non è affiliato né approvato da quest’ultimo.
+
+Condizioni d’uso: https://solidstudiogame.com/terms
+Informativa sulla privacy: https://solidstudiogame.com/privacy

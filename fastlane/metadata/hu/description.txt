@@ -1,0 +1,37 @@
+Az RPG Deck kézikonzollá változtatja az iPhone-odat azokhoz a PC-s szerepjátékokhoz, amelyek már a tieid.
+
+Importálj egy játékot a Fájlok appból, és játssz vele teljes képernyőn, fekvő módban, a hüvelykujjaid alá helyezett képernyőgombokkal.
+
+TÁMOGATOTT JÁTÉKOK
+RPG Maker XP, VX, VX Ace, MV és MZ motorral készült windowsos játékok. A motort az app importáláskor automatikusan felismeri.
+
+A KÖNYVTÁRAD
+• ZIP-fájlok vagy mappák importálása a Fájlokból, az iCloud Drive-ból vagy a megosztási lapról
+• Borítók az egyes játékok saját címképernyőjéből
+• Keresés, kedvencek, szűrők és rendezés
+• Játékidő és „Folytatás” a legutóbb játszott játékhoz
+
+ÉRINTŐKÉPERNYŐRE TERVEZVE
+• Iránygombok átlós mozgással, A, B, Menü és Turbó/Futás gomb
+• Állítható gombméret és átlátszóság, választható rezgés
+• Bármikor szüneteltetheted a játékot, hogy sebességet válts, elrejtsd a gombokat vagy kilépj
+• Mozgás koppintással az MV és MZ játékokban
+
+MENTÉSEK, AMELYEK VELED TARTANAK
+• A mentések az iCloudon keresztül szinkronizálódnak a többi eszközöddel
+• Ha törölsz egy játékot, a mentései megmaradnak az iCloudban; importáld újra, és ismét ott lesznek
+• Mentések exportálása és importálása ZIP-fájlként
+
+A TE NYELVEDEN
+Az RPG Deck magyarul és több mint 40 további nyelven érhető el. A nyelvet bármikor megváltoztathatod a Beállításokban.
+
+SEGÍTSÉG, AMIKOR KELL
+Képes útmutató vezet végig az első játék hozzáadásán, az irányításon, a mentéseken és a gyakori hibák megoldásán.
+
+PRIVÁT ÉS NYÍLT
+Nincs fiók, nincs reklám, nincs követés, nincs adatgyűjtés. Az RPG Deck szabad szoftver, amely a GNU GPL 3-as vagy újabb verziója alatt érhető el; teljes forráskódja megtalálható a fejlesztő ezen az oldalon hivatkozott webhelyén.
+
+Az RPG Deck nem tartalmaz, nem árul és nem tölt le játékokat. Csak olyan játékot importálj, amelyet jogszerűen szereztél be. Az RPG Maker a jogos tulajdonosának védjegye; az RPG Deck nem áll vele kapcsolatban, és a tulajdonos nem támogatja.
+
+Felhasználási feltételek: https://solidstudiogame.com/terms
+Adatvédelmi irányelvek: https://solidstudiogame.com/privacy

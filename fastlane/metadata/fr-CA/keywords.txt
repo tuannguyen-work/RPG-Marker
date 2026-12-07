@@ -1,1 +1,1 @@
-rpg,jrpg,jeu de rôle,rétro,pixel,lecteur,classique,aventure,fantastique,hors ligne,console,indie
+jrpg,mv,mz,vx,ace,xp,rétro,pixel,lecteur,classique,aventure,fantastique,hors,ligne,indie,portable,2d

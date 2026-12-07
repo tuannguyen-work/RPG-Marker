@@ -1,0 +1,37 @@
+RPG Deck transforme votre iPhone en console portable pour les jeux de rôle PC que vous possédez déjà.
+
+Importez un jeu depuis l’app Fichiers et jouez en plein écran, en mode paysage, avec des boutons à l’écran placés juste sous vos pouces.
+
+JEUX PRIS EN CHARGE
+Les jeux Windows créés avec RPG Maker XP, VX, VX Ace, MV et MZ. Le moteur est détecté automatiquement lors de l’import.
+
+VOTRE BIBLIOTHÈQUE
+• Importez des fichiers ZIP ou des dossiers depuis Fichiers, iCloud Drive ou la feuille de partage
+• Des jaquettes générées à partir de l’écran-titre de chaque jeu
+• Recherche, favoris, filtres et tri
+• Temps de jeu et bouton « Continuer » pour reprendre votre dernière partie
+
+PENSÉ POUR LE TACTILE
+• Croix directionnelle avec diagonales, boutons A, B, Menu et Turbo/Course
+• Taille et opacité des boutons réglables, vibrations en option
+• Mettez en pause à tout moment pour changer la vitesse, masquer les boutons ou quitter
+• Touchez l’écran pour vous déplacer dans les jeux MV et MZ
+
+DES SAUVEGARDES QUI VOUS SUIVENT
+• Vos sauvegardes se synchronisent avec vos autres appareils via iCloud
+• Si vous supprimez un jeu, ses sauvegardes restent dans iCloud : réimportez-le et vous les retrouvez
+• Exportez et importez vos sauvegardes au format ZIP
+
+DANS VOTRE LANGUE
+RPG Deck parle français et plus de 40 autres langues. Changez de langue à tout moment dans les réglages.
+
+DE L’AIDE QUAND IL LE FAUT
+Un guide illustré vous explique comment ajouter votre premier jeu, utiliser les commandes, gérer vos sauvegardes et résoudre les problèmes courants.
+
+PRIVÉ ET OUVERT
+Aucun compte, aucune publicité, aucun suivi, aucune donnée collectée. RPG Deck est un logiciel libre sous licence GNU GPL, version 3 ou ultérieure ; son code source complet est disponible sur le site web du développeur indiqué sur cette page.
+
+RPG Deck n’inclut, ne vend et ne télécharge aucun jeu. N’importez que des jeux que vous avez obtenus légalement. RPG Maker est une marque déposée de son propriétaire respectif ; RPG Deck n’est ni affilié à celui-ci ni approuvé par lui.
+
+Conditions d’utilisation : https://solidstudiogame.com/terms
+Politique de confidentialité : https://solidstudiogame.com/privacy

@@ -1,0 +1,37 @@
+RPG Deck tekee iPhonestasi käsikonsolin PC-roolipeleille, jotka jo omistat.
+
+Tuo peli Tiedostot-apista ja pelaa sitä koko näytöllä vaakasuunnassa. Näytön painikkeet ovat suoraan peukaloidesi alla.
+
+TUETUT PELIT
+Windows-pelit, jotka on tehty RPG Maker XP-, VX-, VX Ace-, MV- tai MZ-versiolla. Pelimoottori tunnistetaan automaattisesti tuonnin yhteydessä.
+
+KIRJASTOSI
+• Tuo ZIP-tiedostoja tai kansioita Tiedostot-apista, iCloud Drivesta tai jakovalikosta
+• Kansikuvat tehdään kunkin pelin omasta aloitusnäytöstä
+• Haku, suosikit, suodattimet ja järjestely
+• Peliaika ja ”Jatka” viimeksi pelaamallesi pelille
+
+TEHTY KOSKETUSNÄYTÖLLE
+• Suuntaohjain vinosuunnilla sekä A-, B-, Valikko- ja Turbo/Juoksu-painikkeet
+• Säädettävä painikkeiden koko ja läpinäkyvyys, valinnainen värinä
+• Keskeytä peli milloin tahansa: muuta nopeutta, piilota painikkeet tai lopeta
+• Liiku napauttamalla MV- ja MZ-peleissä
+
+TALLENNUKSET KULKEVAT MUKANASI
+• Tallennukset synkronoituvat iCloudin kautta muihin laitteisiisi
+• Kun poistat pelin, sen tallennukset säilyvät iCloudissa; tuo peli uudelleen, niin ne palaavat
+• Vie ja tuo tallennuksia ZIP-tiedostoina
+
+OMALLA KIELELLÄSI
+RPG Deck toimii suomeksi ja yli 40 muulla kielellä. Kielen voi vaihtaa milloin tahansa Asetuksista.
+
+APUA, KUN TARVITSET SITÄ
+Kuvitettu opas neuvoo ensimmäisen pelin lisäämisessä, ohjaimissa ja tallennuksissa sekä auttaa ratkaisemaan yleisimmät ongelmat.
+
+YKSITYINEN JA AVOIN
+Ei tilejä, ei mainoksia, ei seurantaa, ei tietojen keräämistä. RPG Deck on vapaa ohjelmisto, joka on lisensoitu GNU GPL:n versiolla 3 tai uudemmalla; koko lähdekoodi on saatavilla kehittäjän verkkosivustolta, johon on linkki tällä sivulla.
+
+RPG Deck ei sisällä, myy eikä lataa pelejä. Tuo vain pelejä, jotka olet hankkinut laillisesti. RPG Maker on omistajansa tavaramerkki; RPG Deck ei ole sidoksissa tavaramerkin omistajaan eikä tämän tukema tai hyväksymä.
+
+Käyttöehdot: https://solidstudiogame.com/terms
+Tietosuojakäytäntö: https://solidstudiogame.com/privacy

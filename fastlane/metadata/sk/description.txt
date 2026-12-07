@@ -1,0 +1,37 @@
+RPG Deck premení váš iPhone na vreckovú konzolu pre PC hry na hrdinov, ktoré už vlastníte.
+
+Importujte hru z aplikácie Súbory a hrajte ju na celej obrazovke na šírku, s tlačidlami na displeji priamo pod palcami.
+
+PODPOROVANÉ HRY
+Hry pre Windows vytvorené v RPG Maker XP, VX, VX Ace, MV a MZ. Engine sa pri importe rozpozná automaticky.
+
+VAŠA KNIŽNICA
+• Import súborov ZIP alebo priečinkov zo Súborov, z iCloud Drivu alebo z ponuky zdieľania
+• Obaly vytvorené z titulnej obrazovky každej hry
+• Vyhľadávanie, obľúbené, filtre a zoradenie
+• Odohraný čas a „Pokračovať“ pri naposledy hranej hre
+
+STVORENÉ PRE DOTYK
+• Smerový kríž s diagonálami, tlačidlá A, B, Menu a Turbo/Beh
+• Nastaviteľná veľkosť a priehľadnosť tlačidiel, voliteľné vibrácie
+• Hru môžete kedykoľvek pozastaviť a zmeniť rýchlosť, skryť tlačidlá alebo ju ukončiť
+• Pohyb klepnutím v hrách MV a MZ
+
+ULOŽENÉ POZÍCIE VŽDY S VAMI
+• Uložené pozície sa cez iCloud synchronizujú s vašimi ďalšími zariadeniami
+• Po vymazaní hry zostanú jej uložené pozície v iCloude; importujte ju znova a sú späť
+• Export a import uložených pozícií ako súborov ZIP
+
+VO VAŠOM JAZYKU
+RPG Deck je k dispozícii v slovenčine a vo viac ako 40 ďalších jazykoch. Jazyk môžete kedykoľvek zmeniť v Nastaveniach.
+
+POMOC, KEĎ JU POTREBUJETE
+Ilustrovaný sprievodca vás prevedie pridaním prvej hry, ovládaním, ukladaním aj riešením bežných problémov.
+
+SÚKROMNÉ A OTVORENÉ
+Žiadne účty, žiadne reklamy, žiadne sledovanie, žiadny zber dát. RPG Deck je slobodný softvér pod licenciou GNU GPL verzie 3 alebo novšej; kompletný zdrojový kód je k dispozícii na webe vývojára, na ktorý vedie odkaz z tejto stránky.
+
+RPG Deck neobsahuje, nepredáva ani nesťahuje žiadne hry. Importujte iba hry, ktoré ste získali legálne. RPG Maker je ochranná známka príslušného vlastníka; RPG Deck s ním nie je nijako spojený ani ním nie je podporovaný.
+
+Podmienky používania: https://solidstudiogame.com/terms
+Zásady ochrany súkromia: https://solidstudiogame.com/privacy

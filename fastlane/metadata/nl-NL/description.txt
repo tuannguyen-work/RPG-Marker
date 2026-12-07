@@ -1,0 +1,37 @@
+RPG Deck maakt van je iPhone een handheld console voor de pc-rollenspellen die je al hebt.
+
+Importeer een game vanuit de Bestanden-app en speel schermvullend in liggende weergave, met knoppen op het scherm precies onder je duimen.
+
+ONDERSTEUNDE GAMES
+Windows-games die zijn gemaakt met RPG Maker XP, VX, VX Ace, MV en MZ. De engine wordt bij het importeren automatisch herkend.
+
+JOUW BIBLIOTHEEK
+• Importeer ZIP-bestanden of mappen vanuit Bestanden, iCloud Drive of het deelmenu
+• Covers op basis van het titelscherm van elke game
+• Zoeken, favorieten, filters en sorteren
+• Speeltijd en 'Ga verder' voor de game die je het laatst hebt gespeeld
+
+GEMAAKT VOOR TOUCH
+• Richtingsknoppen met diagonalen en de knoppen A, B, Menu en Turbo/Rennen
+• Instelbare knopgrootte en doorzichtigheid, optionele trilling
+• Pauzeer wanneer je wilt om de snelheid aan te passen, de knoppen te verbergen of te stoppen
+• Tik om te lopen in MV- en MZ-games
+
+SAVES DIE MET JE MEEGAAN
+• Saves worden via iCloud gesynchroniseerd met je andere apparaten
+• Als je een game verwijdert, blijven de saves in iCloud staan; importeer de game opnieuw en ze zijn er weer
+• Exporteer en importeer saves als ZIP-bestanden
+
+IN JOUW TAAL
+RPG Deck is er in het Nederlands en in meer dan 40 andere talen. Wijzig de taal wanneer je wilt in Instellingen.
+
+HULP WANNEER JE DIE NODIG HEBT
+Een geïllustreerde handleiding legt uit hoe je je eerste game toevoegt, hoe de besturing en saves werken en hoe je veelvoorkomende problemen oplost.
+
+PRIVÉ EN OPEN
+Geen accounts, geen reclame, geen tracking, geen gegevensverzameling. RPG Deck is vrije software onder de GNU GPL, versie 3 of later; de volledige broncode is beschikbaar via de website van de ontwikkelaar die op deze pagina is gelinkt.
+
+RPG Deck bevat, verkoopt en downloadt geen games. Importeer alleen games die je legaal hebt verkregen. RPG Maker is een handelsmerk van de betreffende eigenaar; RPG Deck is daar niet aan gelieerd en wordt er niet door onderschreven.
+
+Gebruiksvoorwaarden: https://solidstudiogame.com/terms
+Privacybeleid: https://solidstudiogame.com/privacy
