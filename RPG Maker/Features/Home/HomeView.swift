@@ -180,9 +180,11 @@ struct HomeView: View {
             let arguments = ProcessInfo.processInfo.arguments
             isSettingsPresented = arguments.contains("-showSettings")
             if arguments.contains("-showDetail") { detailGame = viewModel.continueGame ?? viewModel.projects.first }
-            // `-importAndPlay <path to a ZIP>`: import a game from the Mac (simulator) and start it.
+            // `-importAndPlay <path to a ZIP>`: import a game from the Mac (simulator), or from the app's
+            // Documents folder when the path is relative (a device), and start it.
             if let index = arguments.firstIndex(of: "-importAndPlay"), arguments.indices.contains(index + 1) {
-                let url = URL(filePath: arguments[index + 1])
+                let path = arguments[index + 1]
+                let url = path.hasPrefix("/") ? URL(filePath: path) : URL.documentsDirectory.appending(path: path)
                 let name = url.deletingPathExtension().lastPathComponent
                 var game = viewModel.projects.first { $0.name == name }
                 if game == nil { game = await viewModel.importGame(from: url) }

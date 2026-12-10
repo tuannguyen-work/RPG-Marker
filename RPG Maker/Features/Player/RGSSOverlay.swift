@@ -11,8 +11,10 @@ import SwiftUI
 @Observable
 final class RGSSSession {
     let title: String
+    private let gameID: UUID
     private(set) var isPaused = false
-    var showsControls = true
+    /// Off for games played by touch: this game's choice in the pause menu.
+    private(set) var showsControls: Bool
     /// True until the game shows its first frame. Large games (e.g. Pokémon Essentials) take up to
     /// a minute to prepare their scripts, with nothing on screen meanwhile.
     private(set) var isLoading = true
@@ -33,8 +35,16 @@ final class RGSSSession {
     var lastGameAction: (action: Int32, result: Int32)?
     #endif
 
-    init(title: String) {
+    init(title: String, gameID: UUID) {
         self.title = title
+        self.gameID = gameID
+        showsControls = ControlsVisibility.isVisible(for: gameID)
+    }
+
+    /// From the pause menu: remembered for this game.
+    func toggleControls() {
+        showsControls.toggle()
+        ControlsVisibility.set(showsControls, for: gameID)
     }
 
     func updateLoading(progress: Double, finished: Bool) {
@@ -276,6 +286,12 @@ struct RGSSOverlayView: View {
 
     var body: some View {
         ZStack {
+            if !session.isLoading && !session.isPaused {
+                // Under the controls: touches that miss them go to the game, as its mouse.
+                GameTouchSurface()
+                    .ignoresSafeArea()
+            }
+
             if session.isLoading && !session.isPaused {
                 RGSSLoadingView(title: session.title, progress: session.loadingProgress)
                     .transition(.opacity)
@@ -387,7 +403,7 @@ struct RGSSOverlayView: View {
                 }
 
                 Button {
-                    session.showsControls.toggle()
+                    session.toggleControls()
                 } label: {
                     Text(session.showsControls ? "Hide Controls" : "Show Controls").frame(maxWidth: .infinity)
                 }

@@ -50,7 +50,7 @@ struct RGSSPlayerView: View {
         try? await repository.save(played)
         saves.restore()
 
-        let session = RGSSSession(title: game.name)
+        let session = RGSSSession(title: game.name, gameID: game.id)
         self.session = session
         MKXPSetLoadingHandler { progress, finished in
             // The bridge calls this on the main queue.
@@ -135,6 +135,62 @@ struct RGSSPlayerView: View {
             MKXPRequestGameAction(RGSSSession.GameAction.load.rawValue)
         }
         defer { quickLoader.cancel() }
+        // `-pointerScript "w:3;t:0.64,0.52;d:0.5,0.38>0.68,0.53"`: once the game has loaded, wait (seconds),
+        // tap or drag at fractions of the screen (across, down), as touches on the game would.
+        let pointerScript = Task {
+            guard let index = arguments.firstIndex(of: "-pointerScript"), arguments.indices.contains(index + 1) else { return }
+            while session.isLoading { try await Task.sleep(for: .milliseconds(200)) }
+            let screen = UIScreen.main.bounds.size
+            let aspect = min(screen.width, screen.height) / max(screen.width, screen.height)
+            func point(_ text: Substring) -> (x: Double, y: Double)? {
+                let parts = text.split(separator: ",").compactMap { Double($0) }
+                return parts.count == 2 ? (parts[0], parts[1] * aspect) : nil
+            }
+            for step in arguments[index + 1].split(separator: ";") {
+                let value = step.dropFirst(2)
+                switch step.prefix(2) {
+                case "w:":
+                    try await Task.sleep(for: .seconds(Double(value) ?? 1))
+                case "t:":
+                    guard let at = point(value) else { continue }
+                    MKXPSetPointer(at.x, at.y, 0)
+                    try await Task.sleep(for: .milliseconds(60))
+                    MKXPSetPointer(at.x, at.y, 1)
+                    try await Task.sleep(for: .milliseconds(90))
+                    MKXPSetPointer(at.x, at.y, 0)
+                case "d:":
+                    let ends = value.split(separator: ">")
+                    guard ends.count == 2, let from = point(ends[0]), let to = point(ends[1]) else { continue }
+                    MKXPSetPointer(from.x, from.y, 0)
+                    try await Task.sleep(for: .milliseconds(60))
+                    for step in 0...20 {
+                        let t = Double(step) / 20
+                        MKXPSetPointer(from.x + (to.x - from.x) * t, from.y + (to.y - from.y) * t, 1)
+                        try await Task.sleep(for: .milliseconds(25))
+                    }
+                    MKXPSetPointer(to.x, to.y, 0)
+                default:
+                    continue
+                }
+                print("[POINTER] \(step)")
+            }
+        }
+        defer { pointerScript.cancel() }
+        // `-logFPS`: print the frames shown each second ("[FPS] 60") once the game has loaded.
+        let frameCounter = Task {
+            guard arguments.contains("-logFPS") else { return }
+            while session.isLoading { try await Task.sleep(for: .milliseconds(200)) }
+            _ = MKXPTakeFrameCount()
+            var last = ContinuousClock.now
+            while true {
+                try await Task.sleep(for: .seconds(1))
+                let now = ContinuousClock.now
+                let seconds = Double((now - last).components.attoseconds) / 1e18 + Double((now - last).components.seconds)
+                last = now
+                print("[FPS] \(Int((Double(MKXPTakeFrameCount()) / seconds).rounded()))")
+            }
+        }
+        defer { frameCounter.cancel() }
         // `-fastForward`: turn on ×3 once the game has loaded.
         let fastForward = Task {
             guard arguments.contains("-fastForward") else { return }

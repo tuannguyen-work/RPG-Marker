@@ -36,6 +36,11 @@ void MKXPSetLoadingHandler(void (^handler)(double progress, bool finished));
 /// Presses or releases a key, as an SDL scancode (e.g. 40 = Return).
 void MKXPSetKey(int scancode, bool pressed);
 
+/// Moves the game's mouse pointer to (`x`, `y`), both measured in widths of the game window (x from
+/// 0 to 1, y from 0 to height / width), and sets its buttons (bit 0 = left, bit 1 = right).
+/// Touches on the game are passed on this way, for games played with the mouse.
+void MKXPSetPointer(double x, double y, int buttons);
+
 /// Fast-forward: the game runs `speed` times faster (1 = normal). Reset to 1 for every game.
 void MKXPSetSpeed(int speed);
 
@@ -45,6 +50,9 @@ void MKXPSetSpeed(int speed);
 /// this (result 1).
 void MKXPRequestGameAction(int action);
 void MKXPSetGameActionHandler(void (^handler)(int action, int result));
+
+/// Frames the game has shown since the last call (to measure its frame rate).
+int MKXPTakeFrameCount(void);
 
 /// Halts the game and its audio, or resumes them.
 void MKXPSetPaused(bool paused);

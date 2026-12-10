@@ -28,6 +28,9 @@ int SDL_PushEvent(SDL_Event *event);
 // Input injection from the RPGPlayer fork (src/eventthread.cpp): works for quick taps too.
 void mkxpz_set_library_injected_key_state(int scancode, int pressed);
 void mkxpz_reset_library_injected_key_state(void);
+// The mouse pointer (ThirdParty/mkxp-ios/patches: src/eventthread.cpp).
+void mkxpz_set_library_pointer_state(double widthsX, double widthsY, int buttons);
+void mkxpz_reset_library_pointer_state(void);
 // Fast-forward (ThirdParty/mkxp-ios/patches: src/display/graphics.cpp).
 void mkxpz_set_speed(int speed);
 // Quick save / load requests (ThirdParty/mkxp-ios/patches: ios/binding-mri-ios.cpp).
@@ -93,8 +96,11 @@ void mkxpz_host_game_action_result(int action, int result) {
     if (handler) dispatch_async(dispatch_get_main_queue(), ^{ handler(action, result); });
 }
 
-/// Called after every frame; only the first one of a game matters.
+static std::atomic<int> framesPresented{0};
+
+/// Called after every frame: the first one of a game ends its loading screen.
 void mkxpz_host_frame_presented(void) {
+    framesPresented.fetch_add(1, std::memory_order_relaxed);
     if (!firstFramePresented.exchange(true)) reportLoading(1, true);
 }
 }
@@ -146,6 +152,7 @@ static int runGame(const char *gameRoot) {
     char *argv[] = { name, NULL };
 
     mkxpz_reset_library_injected_key_state();
+    mkxpz_reset_library_pointer_state();
     firstFramePresented = false;
     mkxpz_set_speed(1);
     // SDL creates its window in the app's window scene (ThirdParty/mkxp-deps/patches).
@@ -172,6 +179,14 @@ void MKXPStartGame(const char *gameRoot, void (^completion)(int status)) {
 
 void MKXPSetKey(int scancode, bool pressed) {
     mkxpz_set_library_injected_key_state(scancode, pressed ? 1 : 0);
+}
+
+void MKXPSetPointer(double x, double y, int buttons) {
+    mkxpz_set_library_pointer_state(x, y, buttons);
+}
+
+int MKXPTakeFrameCount(void) {
+    return framesPresented.exchange(0);
 }
 
 void MKXPSetSpeed(int speed) {
@@ -206,6 +221,8 @@ void MKXPStartGame(const char *gameRoot, void (^completion)(int status)) { compl
 void MKXPSetOverlayProvider(UIViewController *(^provider)(void)) {}
 void MKXPSetLoadingHandler(void (^handler)(double progress, bool finished)) {}
 void MKXPSetKey(int scancode, bool pressed) {}
+void MKXPSetPointer(double x, double y, int buttons) {}
+int MKXPTakeFrameCount(void) { return 0; }
 void MKXPSetSpeed(int speed) {}
 void MKXPRequestGameAction(int action) {}
 void MKXPSetGameActionHandler(void (^handler)(int action, int result)) {}

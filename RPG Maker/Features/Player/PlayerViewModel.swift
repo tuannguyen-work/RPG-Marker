@@ -18,7 +18,8 @@ final class PlayerViewModel {
     var isPaused = false {
         didSet { session?.setPaused(isPaused) }
     }
-    var showsControls = true
+    /// Off for games played by touch: this game's choice in the pause menu.
+    private(set) var showsControls: Bool
     /// The game's own resolution, reported by the engine after it boots.
     private(set) var gameSize: CGSize?
 
@@ -32,6 +33,13 @@ final class PlayerViewModel {
         self.game = game
         self.directories = directories
         self.repository = repository
+        showsControls = ControlsVisibility.isVisible(for: game.id)
+    }
+
+    /// From the pause menu: remembered for this game.
+    func toggleControls() {
+        showsControls.toggle()
+        ControlsVisibility.set(showsControls, for: game.id)
     }
 
     func start() async {

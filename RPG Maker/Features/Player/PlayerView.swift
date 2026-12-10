@@ -167,7 +167,7 @@ private struct PauseMenu: View {
                         Text(viewModel.speed == 1 ? "Speed ×1" : "Speed ×\(viewModel.speed)").frame(maxWidth: .infinity)
                     }
                     Button {
-                        viewModel.showsControls.toggle()
+                        viewModel.toggleControls()
                     } label: {
                         Text(viewModel.showsControls ? "Hide Controls" : "Show Controls").frame(maxWidth: .infinity)
                     }
