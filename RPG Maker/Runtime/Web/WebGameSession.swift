@@ -68,6 +68,57 @@ final class WebGameSession: NSObject {
         // The content controller retains its handlers; a weak proxy avoids a retain cycle.
         configuration.userContentController.add(WeakMessageHandler(self), name: "qpStorage")
         webView.load(URLRequest(url: GameFileSchemeHandler.entryURL))
+        #if DEBUG
+        // `-webKeys 13,13,40,13`: key codes pressed 3 s apart, from 20 s after the page starts loading
+        // (tests input in the simulator, where the on-screen controls can't be scripted).
+        if let index = ProcessInfo.processInfo.arguments.firstIndex(of: "-webKeys"),
+           ProcessInfo.processInfo.arguments.indices.contains(index + 1) {
+            let codes = ProcessInfo.processInfo.arguments[index + 1].split(separator: ",").compactMap { Int($0) }
+            Task { @MainActor [weak self] in
+                try? await Task.sleep(for: .seconds(20))
+                for code in codes {
+                    guard let self else { return }
+                    _ = try? await self.webView.evaluateJavaScript("window.__qp && window.__qp.key(\(code), true)")
+                    try? await Task.sleep(for: .milliseconds(80))
+                    _ = try? await self.webView.evaluateJavaScript("window.__qp && window.__qp.key(\(code), false)")
+                    print("[WEBKEY] \(code)")
+                    try? await Task.sleep(for: .seconds(3))
+                }
+            }
+        }
+        // `-webProbe`: print where the game is every 5 s (scene, what it waits for, video state).
+        if ProcessInfo.processInfo.arguments.contains("-webProbe") {
+            let probe = """
+            (function () { try {
+              var s = window.SceneManager, g = window.Graphics, v = g && g._video;
+              return JSON.stringify({
+                scene: s && s._scene ? s._scene.constructor.name : null,
+                next: s && s._nextScene ? s._nextScene.constructor.name : null,
+                sceneReady: s && s._scene && s._scene.isReady ? s._scene.isReady() : null,
+                stopped: s ? s._stopped : null,
+                images: window.ImageManager ? ImageManager.isReady() : null,
+                database: window.DataManager ? DataManager.isDatabaseLoaded() : null,
+                font: g && g.isFontLoaded ? g.isFontLoaded('GameFont') : null,
+                frames: g ? g.frameCount : null,
+                video: v ? { src: (v.currentSrc || v.src || '').slice(-28), paused: v.paused, time: v.currentTime, ready: v.readyState,
+                             error: v.error ? v.error.code : null, playing: g.isVideoPlaying ? g.isVideoPlaying() : null } : null,
+                videos: window.PIXI && PIXI.utils && PIXI.utils.BaseTextureCache ? Object.keys(PIXI.utils.BaseTextureCache).map(function (k) {
+                  var b = PIXI.utils.BaseTextureCache[k], e = b && b.source;
+                  return e && e.tagName === 'VIDEO' ? { src: (e.currentSrc || e.src || '').slice(-24), ready: e.readyState, net: e.networkState,
+                    error: e.error ? e.error.code + ' ' + (e.error.message || '') : null, loaded: b.hasLoaded, paused: e.paused, preload: e.preload, w: e.videoWidth } : null;
+                }).filter(Boolean) : null,
+                doc: document.readyState
+              }); } catch (e) { return 'probe failed: ' + e; } })()
+            """
+            Task { @MainActor [weak self] in
+                while let self {
+                    try? await Task.sleep(for: .seconds(5))
+                    let state = try? await self.webView.evaluateJavaScript(probe)
+                    print("[WEBPROBE] \(state as? String ?? "no answer")")
+                }
+            }
+        }
+        #endif
     }
 
     func tearDown() {

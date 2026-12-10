@@ -175,6 +175,50 @@
     post({ op: "screen", width: Graphics.width, height: Graphics.height });
   }, 1000);
 
+  // iOS fetches only a video's metadata until it plays, whatever `preload` says, so "canplay" and
+  // "loadeddata" never come for a video that is waiting to be played. Games wait for exactly
+  // that: MV's own Play Movie, and plugins that preload videos as textures and loop until they are
+  // ready (a black screen forever). Prime each video the way a desktop browser preloads it: play
+  // it muted until it can play, then put it back, unless the game has started it meanwhile.
+  const priming = new WeakMap();
+  const nativePlay = HTMLMediaElement.prototype.play;
+  const finishPriming = (video, rewind) => {
+    const state = priming.get(video);
+    if (!state || state.done) return;
+    state.done = true;
+    video.removeEventListener("canplay", state.onCanPlay);
+    if (rewind) {
+      video.pause();
+      try { video.currentTime = 0; } catch (error) { /* not seekable yet */ }
+    }
+    video.muted = state.wasMuted;
+  };
+  const prime = (video) => {
+    if (priming.has(video) || video.preload === "none" || !video.paused || video.readyState >= 3) return;
+    const state = { wasMuted: video.muted, done: false, onCanPlay: () => finishPriming(video, true) };
+    priming.set(video, state);
+    video.muted = true;
+    video.playsInline = true;
+    video.addEventListener("canplay", state.onCanPlay);
+    const started = nativePlay.call(video);
+    if (started && started.catch) started.catch(() => finishPriming(video, false));
+  };
+  HTMLMediaElement.prototype.play = function () {
+    finishPriming(this, false); // the game plays it itself: hand it over as it is, with its sound
+    return nativePlay.apply(this, arguments);
+  };
+  const nativeCreateElement = Document.prototype.createElement;
+  Document.prototype.createElement = function (name, options) {
+    const element = nativeCreateElement.call(this, name, options);
+    if (String(name).toLowerCase() === "video") {
+      element.addEventListener("loadedmetadata", () => {
+        priming.delete(element); // a new source starts over
+        prime(element);
+      });
+    }
+    return element;
+  };
+
   // Surface script errors and console warnings in the app's log.
   for (const level of ["error", "warn"]) {
     const original = console[level].bind(console);
