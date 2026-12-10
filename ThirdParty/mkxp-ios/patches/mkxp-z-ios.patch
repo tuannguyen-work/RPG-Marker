@@ -194,7 +194,7 @@ index 4bf99c7..01000de 100644
      }
      
 diff --git a/ios/binding-mri-ios.cpp b/ios/binding-mri-ios.cpp
-index 1da3b5c..3599c16 100644
+index 1da3b5c..397891a 100644
 --- a/ios/binding-mri-ios.cpp
 +++ b/ios/binding-mri-ios.cpp
 @@ -41,6 +41,7 @@
@@ -300,7 +300,45 @@ index 1da3b5c..3599c16 100644
          "      __mkxpz_original_alias_method__(new_name, old_name)\n"
          "      self\n"
          "    else\n"
-@@ -3859,8 +3894,87 @@ static std::string applyTargetedSyntaxRecovery(const std::string& script, const
+@@ -3586,6 +3621,37 @@ static std::string fixSpecificScriptErrors(const std::string &script, const char
+         }
+     }
+ 
++    // RGSS1 polyfills that undo Ruby 3. Scripts written for Ruby 1.8.1 (bitmap export and map
++    // renderer scripts, copied into many XP games) give String the byte methods it lacked there,
++    // as aliases of the character ones:
++    //   class String; alias getbyte []; alias setbyte []=; alias bytesize size; end
++    // In Ruby 3 that replaces the real getbyte, setbyte and bytesize for every script: bytes come
++    // back as one-character Strings and sizes count characters. Ruby 3 has all three; skip them.
++    if (result.find("alias") != std::string::npos &&
++        (result.find("getbyte") != std::string::npos || result.find("setbyte") != std::string::npos ||
++         result.find("bytesize") != std::string::npos)) {
++        try {
++            std::regex polyfill(R"((^|\n)([ \t]*)alias(?:_method)?[ \t]+:?(getbyte|setbyte|bytesize)[ \t]*,?[ \t]*:?(\[\]=?|size|length)(?=[ \t]*(\r?\n|#|$)))");
++            result = std::regex_replace(result, polyfill, "$1$2# alias $3 (Ruby 3 has it)");
++        } catch (const std::regex_error& e) {
++            Debug() << "[MKXP-Z] String byte polyfill fix regex error: " << e.what();
++        }
++    }
++
++    // Pokemon Essentials (up to v17) AudioUtilities: getPlayTime finds the length of OGG, WAV and
++    // MP3 files byte by byte, with `file.read(1)[0]` and `rstr[1]`: Integers in Ruby 1.8, but
++    // one-character Strings in Ruby 3 ("undefined method `times' for "\x01":String", raised by
++    // title screens that time their music). getbyte is what that code means, including nil past
++    // the end of the data. Only the script that defines these functions is touched.
++    if (result.find("def getOggPage") != std::string::npos || result.find("def getPlayTime2") != std::string::npos) {
++        try {
++            result = std::regex_replace(result, std::regex(R"(\.read\(([^()\n]*)\)\[(\d+)\])"), ".read($1).getbyte($2)");
++            result = std::regex_replace(result, std::regex(R"(\brstr\[(\d+)\])"), "rstr.getbyte($1)");
++        } catch (const std::regex_error& e) {
++            Debug() << "[MKXP-Z] getPlayTime byte fix regex error: " << e.what();
++        }
++    }
++
+     return result;
+ }
+ 
+@@ -3859,8 +3925,87 @@ static std::string applyTargetedSyntaxRecovery(const std::string& script, const
  
  #define SCRIPT_SECTION_FMT (rgssVer >= 3 ? "{%04ld}" : "Section%03ld")
  
@@ -388,7 +426,7 @@ index 1da3b5c..3599c16 100644
      const Config &conf = shState->rtData().config;
      const std::string &scriptPack = conf.game.scripts;
      MKXP_DEBUG_LOG("Script pack path: %s\n", scriptPack.c_str());
-@@ -3955,6 +4069,8 @@ static void runRMXPScripts(BacktraceData &btData) {
+@@ -3955,6 +4100,8 @@ static void runRMXPScripts(BacktraceData &btData) {
          std::string processedScript = applyScriptPreprocessing(decodeBuffer.c_str(), RSTRING_PTR(scriptName));
          
          rb_ary_store(script, 3, rb_utf8_str_new_cstr(processedScript.c_str()));
@@ -397,7 +435,7 @@ index 1da3b5c..3599c16 100644
      }
      
      /* Execute preloaded scripts */
-@@ -4231,6 +4347,212 @@ else
+@@ -4231,6 +4378,228 @@ else
    puts "[MKXP-Z] MiniFFI class not defined yet, skipping patch"
  end
  
@@ -408,6 +446,22 @@ index 1da3b5c..3599c16 100644
 +if Object.const_defined?(:FontInstaller) && FontInstaller.respond_to?(:install)
 +  FontInstaller.define_singleton_method(:install) { }
 +  puts "[MKXP-Z] [OK] FontInstaller.install skipped (fonts load from the game's Fonts folder)"
++end
++
++# ---------- Folders opened as files (Windows behaviour) ----------
++# Windows refuses to open a folder as a file (EACCES, "Permission denied"), and scripts written
++# there rescue that. Here the open succeeds and the read fails with EISDIR, which they don't:
++# Pokemon Essentials' pbGetFileChar stops a new game on a map with an empty autotile slot
++# ("Is a directory @ io_fread - Graphics/Autotiles/").
++unless File.singleton_class.method_defined?(:__mkxpz_open_file)
++  class << File
++    alias_method :__mkxpz_open_file, :open
++    def open(path, *args, **options, &block)
++      raise Errno::EACCES, path if path.is_a?(String) && File.directory?(path)
++      __mkxpz_open_file(path, *args, **options, &block)
++    end
++  end
++  puts "[MKXP-Z] [OK] File.open refuses folders as Windows does"
 +end
 +
 +# ---------- Pokemon Essentials StringInput (Ruby 1.8 byte semantics) ----------
@@ -610,7 +664,7 @@ index 1da3b5c..3599c16 100644
  # ---------- NEW: YEA Debug Extension F10-trap neutralizer ----------
  # Yanfly Engine Ace - Debug Extension hooks Scene_Base#update so that pressing
  # F10 opens an in-game eval window via a Ruby `loop do` that only exits on
-@@ -5036,7 +5358,7 @@ static void mriBindingExecute() {
+@@ -5036,7 +5405,7 @@ static void mriBindingExecute() {
          // We use the volatile stack_anchor_start declared at the top of this function.
          MKXP_DEBUG_LOG("About to call ruby_init_stack with stack anchor at %p...\n", 
                  (void*)&stack_anchor_start);
@@ -619,7 +673,7 @@ index 1da3b5c..3599c16 100644
          MKXP_DEBUG_LOG("ruby_init_stack completed");
          
          MKXP_DEBUG_LOG("About to call ruby_init...");
-@@ -5056,9 +5378,13 @@ static void mriBindingExecute() {
+@@ -5056,9 +5425,13 @@ static void mriBindingExecute() {
          MKXP_DEBUG_LOG("Ruby already initialized, skipping init calls");
          // Even when reusing Ruby, we need to ensure the stack is properly anchored
          // This is important for proper GC behavior across game launches
@@ -634,7 +688,7 @@ index 1da3b5c..3599c16 100644
      MKXP_DEBUG_LOG("About to call ruby_options...");
      std::vector<const char*> rubyArgsC{"mkxp-z"};
      rubyArgsC.push_back("-e ");
-@@ -5113,6 +5439,7 @@ static void mriBindingExecute() {
+@@ -5113,6 +5486,7 @@ static void mriBindingExecute() {
          shState->rtData().rqTermAck.set();
          return;
      }
