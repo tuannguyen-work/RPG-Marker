@@ -19,9 +19,11 @@ struct SettingsView: View {
     @AppStorage(PreferenceKey.iCloudSaves) private var iCloudSaves = true
     @AppStorage(PreferenceKey.hasSeenControlsGuide) private var hasSeenControlsGuide = false
     @Environment(\.requestReview) private var requestReview
+    @Environment(\.openURL) private var openURL
 
     @State private var usage: StorageUsage?
     @State private var isClearingCache = false
+    @State private var showsSupportAddress = false
 
     var body: some View {
         NavigationStack {
@@ -50,8 +52,16 @@ struct SettingsView: View {
                         Label("Show Controls Tips Again", systemImage: "hand.tap")
                     }
                     .disabled(!hasSeenControlsGuide)
-                    Link(destination: AppInfo.supportURL) {
+                    Button {
+                        reportProblem()
+                    } label: {
                         Label("Report a Problem", systemImage: "exclamationmark.bubble")
+                    }
+                    .alert("Report a Problem", isPresented: $showsSupportAddress) {
+                        Button("Copy") { UIPasteboard.general.string = AppInfo.supportEmail }
+                        Button("Cancel", role: .cancel) {}
+                    } message: {
+                        Text(verbatim: AppInfo.supportEmail)
                     }
                     Button {
                         requestReview()
@@ -175,6 +185,12 @@ struct SettingsView: View {
             .navigationDestination(isPresented: .constant(ProcessInfo.processInfo.arguments.contains("-showLanguages"))) {
                 LanguagePickerView()
             }
+            .task {
+                guard ProcessInfo.processInfo.arguments.contains("-reportProblem") else { return }
+                try? await Task.sleep(for: .seconds(1))
+                print("REPORT_URL \(AppInfo.supportMailURL.absoluteString)")
+                reportProblem()
+            }
             #endif
             .navigationTitle("Settings")
             .navigationBarTitleDisplayMode(.inline)
@@ -187,6 +203,14 @@ struct SettingsView: View {
         .tint(Theme.Colors.ember)
         .preferredColorScheme(.dark)
         .task { await refreshUsage() }
+    }
+
+    /// Opens the default mail app with the support address and the app's details filled in.
+    private func reportProblem() {
+        openURL(AppInfo.supportMailURL) { accepted in
+            // No mail app set up: show the address so it can be copied.
+            if !accepted { showsSupportAddress = true }
+        }
     }
 
     private func refreshUsage() async {
@@ -376,8 +400,30 @@ enum AppInfo {
         return "\(short) (\(build))"
     }
 
-    /// GPL source code offer: must point at the source of this exact release.
-    static let supportURL = URL(string: "https://github.com/tuannguyen-work/RPG-Marker/issues")!
+    static let supportEmail = "support@solidstudiogame.com"
+
+    /// A new message to support, ending with the details every report needs (the sender sees and can edit them).
+    static var supportMailURL: URL {
+        let system = "\(UIDevice.current.systemName) \(UIDevice.current.systemVersion)"
+        let details = ["\(name) \(version)", "\(system) · \(deviceModel)", "Language: \(AppLanguage.current.resolved.rawValue)"]
+        var components = URLComponents()
+        components.scheme = "mailto"
+        components.path = supportEmail
+        components.queryItems = [
+            URLQueryItem(name: "subject", value: "[\(name)] \(L("Report a Problem"))"),
+            URLQueryItem(name: "body", value: "\r\n\r\n\r\n—\r\n" + details.joined(separator: "\r\n")),
+        ]
+        return components.url ?? URL(string: "mailto:\(supportEmail)")!
+    }
+
+    /// Hardware identifier such as "iPhone12,1", which tells models apart where the marketing name doesn't.
+    private static var deviceModel: String {
+        if let simulated = ProcessInfo.processInfo.environment["SIMULATOR_MODEL_IDENTIFIER"] { return simulated }
+        var info = utsname()
+        uname(&info)
+        return withUnsafeBytes(of: &info.machine) { String(decoding: $0.prefix { $0 != 0 }, as: UTF8.self) }
+    }
+
     static let privacyPolicyURL = URL(string: "https://solidstudiogame.com/privacy")!
     static let termsURL = URL(string: "https://solidstudiogame.com/terms")!
 }
