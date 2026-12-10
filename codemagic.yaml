@@ -70,3 +70,33 @@ workflows:
       app_store_connect:
         auth: integration
         submit_to_testflight: true
+
+  # App Store text (fastlane/metadata: name, subtitle, keywords, description, What's New and the
+  # App Review notes, for every locale) without a build or screenshots. Start it by hand; set
+  # APP_VERSION to target another version than the Xcode project's.
+  store-metadata:
+    name: RPG Deck → App Store text
+    max_build_duration: 30
+    instance_type: mac_mini_m2
+    integrations:
+      app_store_connect: Codemagic CI
+    environment:
+      vars:
+        XCODE_PROJECT: "RPG Maker.xcodeproj"
+    scripts:
+      - name: Upload fastlane/metadata to App Store Connect
+        script: |
+          #!/usr/bin/env bash
+          set -e
+          VERSION="${APP_VERSION:-$(sed -n 's/.*MARKETING_VERSION = \(.*\);/\1/p' "$XCODE_PROJECT/project.pbxproj" | head -1)}"
+          echo "App Store version $VERSION"
+          # The integration's API key, as the file fastlane's lanes expect (fastlane/.env on a Mac).
+          KEY_FILE="$(mktemp -d)/AuthKey.p8"
+          printf '%s' "$APP_STORE_CONNECT_PRIVATE_KEY" > "$KEY_FILE"
+          export ASC_KEY_ID="$APP_STORE_CONNECT_KEY_IDENTIFIER"
+          export ASC_ISSUER_ID="$APP_STORE_CONNECT_ISSUER_ID"
+          export ASC_KEY_PATH="$KEY_FILE"
+          export LC_ALL=en_US.UTF-8 LANG=en_US.UTF-8 FASTLANE_SKIP_UPDATE_CHECK=1
+          bundle install --quiet
+          bundle exec fastlane metadata version:"$VERSION"
+          rm -f "$KEY_FILE"
