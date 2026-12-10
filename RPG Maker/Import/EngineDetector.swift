@@ -83,7 +83,7 @@ nonisolated enum EngineDetector {
             return nonEmpty(title)
         case .xp, .vx, .vxAce:
             guard let ini = children["game.ini"], let data = try? Data(contentsOf: ini),
-                  let text = String(data: data, encoding: .utf8) ?? String(data: data, encoding: .shiftJIS) else { return nil }
+                  let text = LegacyText.decode(data) else { return nil }
             for line in text.components(separatedBy: .newlines) {
                 let parts = line.split(separator: "=", maxSplits: 1)
                 if parts.count == 2, parts[0].trimmingCharacters(in: .whitespaces).lowercased() == "title" {
