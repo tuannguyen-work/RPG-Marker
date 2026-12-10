@@ -10,8 +10,9 @@ import Foundation
 
 /// Minimal read-only ZIP reader: stored and deflate entries, ZIP64, streamed to disk.
 ///
-/// Written in-house instead of pulling a dependency because RPG Maker games from Japan are often
-/// zipped on Windows with Shift-JIS file names and no UTF-8 flag, which most ZIP libraries mangle.
+/// Written in-house instead of pulling a dependency because RPG Maker games are often zipped on
+/// Windows with file names in the local code page (Shift-JIS in Japan, GBK in China) and no UTF-8
+/// flag, which most ZIP libraries mangle.
 nonisolated struct ZipArchive {
     struct Entry {
         /// Sanitized relative path, "/"-separated, never containing "..".
@@ -135,6 +136,7 @@ nonisolated struct ZipArchive {
         let directory = try handle.read(upToCount: Int(directorySize)) ?? Data()
         guard directory.count == directorySize else { throw Error.corrupt }
 
+        let codePage = nameCodePage(in: directory)
         var entries: [Entry] = []
         entries.reserveCapacity(Int(min(entryCount, 100_000)))
         var position = 0
@@ -171,7 +173,7 @@ nonisolated struct ZipArchive {
             }
 
             let rawName = decodeName(directory.subdata(in: directory.startIndex + nameStart ..< directory.startIndex + extraStart),
-                                     isUTF8: flags & (1 << 11) != 0)
+                                     isUTF8: flags & (1 << 11) != 0, codePage: codePage)
             if let path = sanitize(rawName) {
                 entries.append(Entry(
                     path: path,
@@ -193,10 +195,45 @@ nonisolated struct ZipArchive {
     private static let cp437 = String.Encoding(rawValue: CFStringConvertEncodingToNSStringEncoding(
         CFStringEncoding(CFStringEncodings.dosLatinUS.rawValue)))
 
-    /// UTF-8 when flagged or valid, then Shift-JIS (Japanese Windows), then the ZIP default CP437.
-    static func decodeName(_ data: Data, isUTF8: Bool) -> String {
+    private static let cp850 = String.Encoding(rawValue: CFStringConvertEncodingToNSStringEncoding(
+        CFStringEncoding(CFStringEncodings.dosLatin1.rawValue)))
+
+    /// The code page of the names that aren't UTF-8, judged from all of them together: one short
+    /// name alone doesn't tell Chinese from Japanese.
+    static func nameCodePage(in directory: Data) -> String.Encoding? {
+        var names = Data()
+        var highBytes = 0, bytes = 0
+        var position = 0
+        while position + 46 <= directory.count, uint32(directory, position) == 0x0201_4B50 {
+            let flags = uint16(directory, position + 8)
+            let nameLength = Int(uint16(directory, position + 28))
+            let next = position + 46 + nameLength + Int(uint16(directory, position + 30)) + Int(uint16(directory, position + 32))
+            guard next <= directory.count else { break }
+            let name = directory.subdata(in: directory.startIndex + position + 46 ..< directory.startIndex + position + 46 + nameLength)
+            if flags & (1 << 11) == 0, name.contains(where: { $0 >= 0x80 }), String(data: name, encoding: .utf8) == nil {
+                names.append(name)
+                names.append(0x0A)
+                for part in name.split(separator: 0x2F) where part.contains(where: { $0 >= 0x80 }) {
+                    highBytes += part.filter { $0 >= 0x80 }.count
+                    bytes += part.count
+                }
+            }
+            position = next
+        }
+        guard !names.isEmpty else { return nil }
+        // Western Windows writes names in the DOS code page: a few accented letters inside plain
+        // words ("Créditos.txt"). East Asian names are mostly high bytes.
+        if highBytes * 100 < bytes * 35, let western = String(data: names, encoding: cp850),
+           western.unicodeScalars.allSatisfy({ $0.isASCII || ((0xC0...0x24F).contains($0.value) && $0.properties.isAlphabetic) }) {
+            return cp850
+        }
+        return LegacyText.encoding(of: names)
+    }
+
+    /// UTF-8 when flagged or valid, then the archive's code page (Windows), then the ZIP default CP437.
+    static func decodeName(_ data: Data, isUTF8: Bool, codePage: String.Encoding? = .shiftJIS) -> String {
         if let name = String(data: data, encoding: .utf8) { return name }
-        if !isUTF8, let name = String(data: data, encoding: .shiftJIS) { return name }
+        if !isUTF8, let codePage, let name = String(data: data, encoding: codePage) { return name }
         return String(data: data, encoding: cp437) ?? String(decoding: data, as: UTF8.self)
     }
 
