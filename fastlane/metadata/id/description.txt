@@ -16,6 +16,7 @@ DIRANCANG UNTUK LAYAR SENTUH
 • Ukuran dan transparansi tombol bisa diatur, getaran opsional
 • Jeda kapan saja untuk mengubah kecepatan, menyembunyikan tombol, atau keluar
 • Ketuk untuk bergerak di game MV dan MZ
+• Sentuh langsung gamenya di game XP, VX, dan VX Ace yang dikendalikan mouse: ketuk, seret, ketuk dua jari
 
 DATA SIMPANAN YANG SELALU IKUT
 • Data simpanan diselaraskan lewat iCloud ke perangkatmu yang lain

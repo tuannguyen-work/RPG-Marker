@@ -1,3 +1,9 @@
-Fehlerbehebungen und Leistungsverbesserungen.
+Per Touch spielen – und mehr Spiele starten jetzt.
 
-• RPG Deck gibt es auf Deutsch und in über 40 weiteren Sprachen. Die Sprache lässt sich jederzeit in den Einstellungen ändern.
+• In mausgesteuerten Spielen für XP, VX und VX Ace direkt ins Spiel tippen: Tippen zum Klicken, Halten und Ziehen, Tippen mit zwei Fingern für den Rechtsklick
+• „Tasten ausblenden“ im Pausenmenü wird jetzt für jedes Spiel gespeichert
+• Spiele mit Intro-Videos bleiben nicht mehr bei einem schwarzen Bildschirm hängen
+• Mehr ältere XP-Spiele starten und laufen
+• Spiele, die unter einem chinesischen, koreanischen oder europäischen Windows gezippt wurden, werden jetzt mit intakten Dateien importiert
+• Spieltitel auf Chinesisch und Koreanisch werden in der Bibliothek richtig angezeigt
+• „Problem melden“ öffnet jetzt eine E-Mail an unser Support-Team

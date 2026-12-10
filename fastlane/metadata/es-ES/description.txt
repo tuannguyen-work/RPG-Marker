@@ -16,6 +16,7 @@ PENSADO PARA LA PANTALLA TÁCTIL
 • Tamaño y opacidad de los botones ajustables, vibración opcional
 • Pausa en cualquier momento para cambiar la velocidad, ocultar los botones o salir
 • Toca para moverte en los juegos de MV y MZ
+• Toca directamente el juego en los juegos de XP, VX y VX Ace que se manejan con ratón: toca, arrastra, toca con dos dedos
 
 PARTIDAS QUE TE ACOMPAÑAN
 • Las partidas guardadas se sincronizan con tus otros dispositivos mediante iCloud

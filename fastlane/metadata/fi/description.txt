@@ -16,6 +16,7 @@ TEHTY KOSKETUSNÄYTÖLLE
 • Säädettävä painikkeiden koko ja läpinäkyvyys, valinnainen värinä
 • Keskeytä peli milloin tahansa: muuta nopeutta, piilota painikkeet tai lopeta
 • Liiku napauttamalla MV- ja MZ-peleissä
+• Kosketa itse peliä hiirellä ohjattavissa XP-, VX- ja VX Ace -peleissä: napautus, vetäminen, kahden sormen napautus
 
 TALLENNUKSET KULKEVAT MUKANASI
 • Tallennukset synkronoituvat iCloudin kautta muihin laitteisiisi

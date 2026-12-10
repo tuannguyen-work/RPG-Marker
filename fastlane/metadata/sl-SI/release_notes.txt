@@ -1,3 +1,9 @@
-Popravki napak in izboljšave delovanja.
+Igraj z dotikom, zdaj pa se zažene tudi več iger.
 
-• RPG Deck je na voljo v slovenščini in v več kot 40 drugih jezikih. Jezik lahko kadar koli zamenjaš v Nastavitvah.
+• Dotakni se same igre v igrah XP, VX in VX Ace, narejenih za miško: tapni za klik, pridrži in povleci, tapni z dvema prstoma za desni klik
+• Možnost „Skrij gumbe“ v meniju za premor se zdaj zapomni za vsako igro posebej
+• Igre z uvodnimi videoposnetki se ne ustavijo več na črnem zaslonu
+• Več starejših iger XP se zažene in deluje
+• Igre, stisnjene v ZIP v kitajskem, korejskem ali evropskem sistemu Windows, se zdaj uvozijo z nepoškodovanimi datotekami
+• Naslovi iger v kitajščini in korejščini so v knjižnici prikazani pravilno
+• „Prijavi težavo“ zdaj odpre e-poštno sporočilo naši ekipi za podporo

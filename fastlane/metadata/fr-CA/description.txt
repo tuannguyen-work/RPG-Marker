@@ -16,6 +16,7 @@ CONÇU POUR LE TACTILE
 • Taille et opacité des boutons réglables, vibration en option
 • Vitesse du jeu ×1, ×3 ou ×5, sauvegarde et chargement rapides depuis le menu pause
 • Touchez pour vous déplacer dans les jeux MV et MZ
+• Touchez directement le jeu dans les jeux XP, VX et VX Ace qui se jouent à la souris : toucher, faire glisser, toucher avec deux doigts
 
 DES SAUVEGARDES QUI VOUS SUIVENT
 • Les sauvegardes se synchronisent avec vos autres appareils grâce à iCloud

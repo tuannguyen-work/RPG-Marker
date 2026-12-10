@@ -16,6 +16,7 @@ STVORENO ZA DODIR
 • Podesiva veličina i prozirnost tipki, vibracija po želji
 • Pauziraj kad god želiš: promijeni brzinu, sakrij tipke ili izađi iz igre
 • Kretanje dodirom u igrama MV i MZ
+• Dodiruj samu igru u igrama XP, VX i VX Ace kojima se upravlja mišem: dodir, povlačenje, dodir s dva prsta
 
 SPREMLJENE POZICIJE KOJE TE PRATE
 • Spremljene pozicije sinkroniziraju se putem iClouda s tvojim drugim uređajima

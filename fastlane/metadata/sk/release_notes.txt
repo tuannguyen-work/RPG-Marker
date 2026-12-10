@@ -1,3 +1,9 @@
-Opravy chýb a vylepšenia výkonu.
+Hrajte dotykom, a navyše sa teraz spustí viac hier.
 
-• RPG Deck je k dispozícii v slovenčine a vo viac ako 40 ďalších jazykoch. Jazyk môžete kedykoľvek zmeniť v Nastaveniach.
+• Dotýkajte sa priamo hry v hrách XP, VX a VX Ace vytvorených pre myš: klepnutím kliknete, podržaním a ťahaním presúvate, klepnutím dvoma prstami kliknete pravým tlačidlom
+• Voľba „Skryť tlačidlá“ v menu pauzy sa teraz pamätá pre každú hru zvlášť
+• Hry s úvodnými videami sa už nezastavia na čiernej obrazovke
+• Viac starších hier XP sa spustí a dá sa hrať
+• Hry zabalené do súboru ZIP v čínskom, kórejskom alebo európskom systéme Windows sa teraz importujú s neporušenými súbormi
+• Názvy hier v čínštine a kórejčine sa v knižnici zobrazujú správne
+• „Nahlásiť problém“ teraz otvorí e-mail nášmu tímu podpory

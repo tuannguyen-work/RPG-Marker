@@ -1,3 +1,9 @@
-Correções de erros e melhorias de desempenho.
+Joga com toques no ecrã, e agora arrancam mais jogos.
 
-• O RPG Deck está em português e em mais de 40 outras línguas. Muda a língua em qualquer altura nas Definições.
+• Toca diretamente no jogo nos jogos XP, VX e VX Ace feitos para rato: toca para clicar, mantém premido e arrasta, toca com dois dedos para clicar com o botão direito
+• A opção «Ocultar controlos» do menu de pausa fica agora memorizada para cada jogo
+• Os jogos com vídeos de introdução já não ficam parados num ecrã preto
+• Mais jogos XP antigos arrancam e funcionam
+• Os jogos comprimidos em ZIP num Windows em chinês, em coreano ou numa língua europeia são agora importados com os ficheiros intactos
+• Os títulos de jogos em chinês e coreano aparecem corretamente na biblioteca
+• «Comunicar um problema» abre agora um e-mail para a nossa equipa de suporte

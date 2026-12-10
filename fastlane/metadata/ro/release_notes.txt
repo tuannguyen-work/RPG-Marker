@@ -1,3 +1,9 @@
-Remedieri de erori și îmbunătățiri de performanță.
+Joacă prin atingere, iar acum pornesc mai multe jocuri.
 
-• RPG Deck este disponibil în română și în peste 40 de alte limbi. Poți schimba limba oricând din Configurări.
+• Atinge direct jocul în jocurile XP, VX și VX Ace făcute pentru mouse: apasă pentru clic, ține apăsat și trage, apasă cu două degete pentru clic dreapta
+• Opțiunea „Ascundeți butoanele” din meniul de pauză este acum reținută pentru fiecare joc
+• Jocurile cu videoclipuri introductive nu se mai opresc la un ecran negru
+• Mai multe jocuri XP mai vechi pornesc și pot fi jucate
+• Jocurile arhivate pe un Windows chinezesc, coreean sau european se importă acum cu fișierele intacte
+• Titlurile jocurilor în chineză și coreeană apar corect în bibliotecă
+• „Semnalați o problemă” deschide acum un e-mail către echipa noastră de asistență

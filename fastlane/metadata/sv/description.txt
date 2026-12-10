@@ -16,6 +16,7 @@ GJORD FÖR PEKSKÄRM
 • Justerbar knappstorlek och genomskinlighet, valfri vibration
 • Pausa när som helst för att ändra hastighet, gömma knapparna eller avsluta
 • Tryck för att gå i MV- och MZ-spel
+• Rör vid själva spelet i musstyrda XP-, VX- och VX Ace-spel: tryck, dra, tryck med två fingrar
 
 SPARFILER SOM FÖLJER MED DIG
 • Sparfiler synkas med iCloud till dina andra enheter

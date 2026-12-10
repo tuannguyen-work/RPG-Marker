@@ -16,6 +16,7 @@ MADE FOR TOUCH
 • Adjustable button size and opacity, optional vibration
 • Pause any time to change speed, hide the buttons or quit
 • Tap-to-move in MV and MZ games
+• Touch the game itself in mouse-driven XP, VX and VX Ace games: tap, drag, two-finger tap
 
 SAVES THAT FOLLOW YOU
 • Saves sync with iCloud to your other devices

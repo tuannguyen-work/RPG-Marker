@@ -16,6 +16,7 @@ SINH RA CHO MÀN HÌNH CẢM ỨNG
 • Tùy chỉnh kích thước và độ mờ của nút, có thể bật rung
 • Tạm dừng bất cứ lúc nào để đổi tốc độ, ẩn nút hoặc thoát game
 • Chạm để di chuyển trong game MV và MZ
+• Chạm trực tiếp lên màn hình trong game XP, VX và VX Ace điều khiển bằng chuột: chạm, kéo, chạm hai ngón tay
 
 BẢN LƯU LUÔN THEO BẠN
 • Bản lưu được đồng bộ qua iCloud sang các thiết bị khác của bạn

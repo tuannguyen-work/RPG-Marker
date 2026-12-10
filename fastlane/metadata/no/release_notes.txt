@@ -1,3 +1,9 @@
-Feilrettinger og ytelsesforbedringer.
+Styr spillet med fingrene, og flere spill starter nå.
 
-• RPG Deck finnes på norsk og mer enn 40 andre språk. Du kan bytte språk når som helst i Innstillinger.
+• Berør selve spillet i XP-, VX- og VX Ace-spill laget for mus: trykk for å klikke, hold inne og dra, trykk med to fingre for å høyreklikke
+• «Skjul knapper» i pausemenyen huskes nå for hvert spill
+• Spill med introvideoer stopper ikke lenger på en svart skjerm
+• Flere eldre XP-spill starter og kan spilles
+• Spill som er zippet på kinesisk, koreansk eller europeisk Windows, importeres nå med filene intakte
+• Spilltitler på kinesisk og koreansk vises riktig i biblioteket
+• «Rapporter et problem» åpner nå en e-post til supportteamet vårt

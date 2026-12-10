@@ -16,6 +16,7 @@ PENSAT PER A LA PANTALLA TÀCTIL
 • Mida i opacitat dels botons ajustables, vibració opcional
 • Posa en pausa en qualsevol moment per canviar la velocitat, amagar els botons o sortir
 • Toca per moure't als jocs de MV i MZ
+• Toca directament el joc als jocs d'XP, VX i VX Ace que es controlen amb el ratolí: toca, arrossega, toca amb dos dits
 
 PARTIDES QUE T'ACOMPANYEN
 • Les partides desades se sincronitzen amb els teus altres dispositius mitjançant iCloud

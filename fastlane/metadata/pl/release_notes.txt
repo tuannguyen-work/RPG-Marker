@@ -1,3 +1,9 @@
-Poprawki błędów i ulepszenia wydajności.
+Graj dotykiem, a do tego uruchamia się teraz więcej gier.
 
-• RPG Deck jest dostępny po polsku i w ponad 40 innych językach. Język możesz zmienić w dowolnej chwili w Ustawieniach.
+• Dotykaj samej gry w grach XP, VX i VX Ace stworzonych pod mysz: stuknij, aby kliknąć, przytrzymaj i przeciągnij, stuknij dwoma palcami, aby kliknąć prawym przyciskiem
+• Opcja „Ukryj przyciski” w menu pauzy jest teraz zapamiętywana osobno dla każdej gry
+• Gry z filmami wprowadzającymi nie zatrzymują się już na czarnym ekranie
+• Więcej starszych gier XP uruchamia się i działa
+• Gry spakowane do pliku ZIP w chińskiej, koreańskiej lub europejskiej wersji Windows są teraz importowane z nienaruszonymi plikami
+• Tytuły gier po chińsku i koreańsku wyświetlają się poprawnie w bibliotece
+• „Zgłoś problem” otwiera teraz wiadomość e-mail do naszego zespołu wsparcia

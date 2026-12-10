@@ -16,6 +16,7 @@ DIBINA UNTUK SKRIN SENTUH
 • Saiz dan kelegapan butang boleh dilaras, getaran pilihan
 • Jeda pada bila-bila masa untuk menukar kelajuan, menyembunyikan butang atau keluar
 • Ketik untuk bergerak dalam permainan MV dan MZ
+• Sentuh terus skrin dalam permainan XP, VX dan VX Ace yang dikawal tetikus: ketik, seret, ketik dua jari
 
 SIMPANAN YANG MENGIKUT ANDA
 • Fail simpanan diselaraskan melalui iCloud ke peranti anda yang lain

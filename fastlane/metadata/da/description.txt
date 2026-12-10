@@ -16,6 +16,7 @@ LAVET TIL TOUCH
 • Justerbar knapstørrelse og gennemsigtighed, valgfri vibration
 • Sæt på pause når som helst for at ændre hastighed, skjule knapperne eller afslutte
 • Tryk for at gå i MV- og MZ-spil
+• Rør ved selve spillet i musestyrede XP-, VX- og VX Ace-spil: tryk, træk, tryk med to fingre
 
 GEMTE SPIL, DER FØLGER DIG
 • Gemte spil synkroniseres med iCloud til dine andre enheder

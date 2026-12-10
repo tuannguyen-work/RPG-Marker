@@ -1,3 +1,9 @@
-Correcció d'errors i millores de rendiment.
+Juga tocant la pantalla, i ara s'inicien més jocs.
 
-• RPG Deck està en català i en més de 40 llengües més. Canvia la llengua quan vulguis a Configuració.
+• Toca directament el joc als jocs d'XP, VX i VX Ace pensats per al ratolí: toca per fer clic, mantén premut i arrossega, toca amb dos dits per fer clic amb el botó dret
+• L'opció «Amaga els controls» del menú de pausa ara es recorda per a cada joc
+• Els jocs amb vídeos d'introducció ja no es queden en una pantalla negra
+• S'inicien i funcionen més jocs antics d'XP
+• Els jocs comprimits en ZIP en un Windows en xinès, en coreà o en una llengua europea ara s'importen amb els fitxers intactes
+• Els títols de jocs en xinès i coreà es mostren correctament a la biblioteca
+• «Informa d'un problema» ara obre un correu adreçat al nostre equip de suport

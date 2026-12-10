@@ -1,3 +1,9 @@
-Hata düzeltmeleri ve performans iyileştirmeleri.
+Dokunarak oyna; artık daha fazla oyun açılıyor.
 
-• RPG Deck, Türkçe ve 40'tan fazla başka dilde kullanılabilir. Dili istediğin zaman Ayarlar'dan değiştirebilirsin.
+• Fare için yapılmış XP, VX ve VX Ace oyunlarında doğrudan oyunun kendisine dokun: tıklamak için dokun, basılı tutup sürükle, sağ tıklamak için iki parmakla dokun
+• Duraklatma menüsündeki "Kontrolleri Gizle" seçimin artık her oyun için ayrı ayrı hatırlanıyor
+• Giriş videosu olan oyunlar artık siyah ekranda takılıp kalmıyor
+• Daha fazla eski XP oyunu açılıyor ve oynanabiliyor
+• Çince, Korece veya Avrupa dillerindeki Windows'ta ZIP olarak sıkıştırılan oyunlar artık dosyaları bozulmadan içe aktarılıyor
+• Çince ve Korece oyun adları kütüphanede doğru görünüyor
+• "Sorun Bildir" artık destek ekibimize gönderilecek bir e-posta açıyor

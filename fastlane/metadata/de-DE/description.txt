@@ -16,6 +16,7 @@ FÜR TOUCH GEMACHT
 • Einstellbare Tastengröße und Deckkraft, Vibration optional
 • Spielgeschwindigkeit ×1, ×3 oder ×5, schnelles Speichern und Laden im Pausenmenü
 • Tippen zum Laufen in MV- und MZ-Spielen
+• Direkt ins Spiel tippen in mausgesteuerten Spielen für XP, VX und VX Ace: Tippen, Ziehen, Tippen mit zwei Fingern
 
 SPIELSTÄNDE, DIE DICH BEGLEITEN
 • Spielstände werden per iCloud mit deinen anderen Geräten synchronisiert

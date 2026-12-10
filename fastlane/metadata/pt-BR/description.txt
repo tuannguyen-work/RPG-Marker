@@ -16,6 +16,7 @@ FEITO PARA O TOQUE
 • Tamanho e opacidade dos botões ajustáveis, vibração opcional
 • Pause quando quiser para mudar a velocidade, ocultar os botões ou sair
 • Toque para se mover nos jogos de MV e MZ
+• Toque diretamente no jogo nos jogos de XP, VX e VX Ace controlados por mouse: toque, arraste, toque com dois dedos
 
 SAVES QUE ACOMPANHAM VOCÊ
 • Os jogos salvos são sincronizados com seus outros aparelhos pelo iCloud

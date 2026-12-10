@@ -16,6 +16,7 @@ STVOŘENO PRO DOTYK
 • Nastavitelná velikost a průhlednost tlačítek, volitelné vibrace
 • Hru můžete kdykoli pozastavit a změnit rychlost, skrýt tlačítka nebo ji ukončit
 • Pohyb klepnutím ve hrách MV a MZ
+• Ve hrách XP, VX a VX Ace ovládaných myší se dotýkáte přímo hry: klepnutí, tažení, klepnutí dvěma prsty
 
 ULOŽENÉ POZICE VŽDY S VÁMI
 • Uložené pozice se přes iCloud synchronizují s vašimi dalšími zařízeními

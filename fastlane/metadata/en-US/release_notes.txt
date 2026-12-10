@@ -1,3 +1,9 @@
-Bug fixes and performance improvements.
+Play by touch, and more games now start.
 
-• RPG Deck speaks English and more than 40 other languages. Change the language any time in Settings.
+• Touch the game itself in XP, VX and VX Ace games made for the mouse: tap to click, hold and drag, tap with two fingers to right-click
+• "Hide Controls" in the pause menu is now remembered for each game
+• Games with intro videos no longer stop at a black screen
+• More older XP games start and play
+• Games zipped on Chinese, Korean or European Windows now import with their files intact
+• Game titles in Chinese and Korean show correctly in the library
+• Report a Problem now opens an email to our support team

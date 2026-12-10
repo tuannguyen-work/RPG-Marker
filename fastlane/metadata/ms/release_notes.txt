@@ -1,3 +1,9 @@
-Pembetulan pepijat dan peningkatan prestasi.
+Main dengan sentuhan, dan lebih banyak permainan kini boleh dimulakan.
 
-• RPG Deck tersedia dalam bahasa Melayu dan lebih daripada 40 bahasa lain. Bahasa boleh ditukar pada bila-bila masa dalam Seting.
+• Sentuh terus skrin dalam permainan XP, VX dan VX Ace yang dibuat untuk tetikus: ketik untuk klik, tahan dan seret, ketik dengan dua jari untuk klik kanan
+• "Sembunyikan Kawalan" dalam menu jeda kini diingati untuk setiap permainan
+• Permainan dengan video pengenalan tidak lagi terhenti pada skrin hitam
+• Lebih banyak permainan XP lama boleh dimulakan dan dimainkan
+• Permainan yang dizip pada Windows berbahasa Cina, Korea atau Eropah kini diimport dengan fail yang utuh
+• Tajuk permainan dalam bahasa Cina dan Korea dipaparkan dengan betul dalam pustaka
+• "Laporkan Masalah" kini membuka e-mel kepada pasukan sokongan kami

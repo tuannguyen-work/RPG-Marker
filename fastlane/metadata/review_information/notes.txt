@@ -1,6 +1,9 @@
-Version 1.2.1 is a maintenance update with bug fixes and performance improvements. It adds no new permissions, accounts, purchases or content.
+Version 1.2.2 is a maintenance update. It adds no new permissions, accounts, purchases or content.
 
-This version also adds translations: the app's interface is now available in 47 languages (Settings > Language, or the device language), and the App Store listing is localized for every App Store locale. Arabic, Hebrew and Urdu use a right-to-left layout; the on-screen gamepad keeps the same position in every language. Screenshots are unchanged.
+What changed:
+- Touching the game screen is passed to RPG Maker XP, VX and VX Ace games as their mouse pointer (tap, drag), for games that were designed for the mouse. The on-screen buttons work as before.
+- Compatibility fixes: more older games start, games with intro videos no longer stop at a black screen, and ZIP archives made on Chinese, Korean or Western European Windows import with correct file names.
+- "Report a Problem" in Settings now opens a new message to our support address in the user's mail app. It is prefilled with the app version, iOS version and device model, which the user sees and can edit; the app sends nothing by itself.
 
 Testing works as before:
 

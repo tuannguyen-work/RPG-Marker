@@ -1,3 +1,9 @@
-Sửa lỗi và cải thiện hiệu năng.
+Chơi bằng thao tác chạm, và giờ có thêm nhiều game chạy được.
 
-• RPG Deck có tiếng Việt và hơn 40 ngôn ngữ khác. Bạn có thể đổi ngôn ngữ bất cứ lúc nào trong Cài đặt.
+• Chạm trực tiếp lên màn hình trong các game XP, VX và VX Ace được làm để chơi bằng chuột: chạm để nhấp chuột, giữ rồi kéo, chạm bằng hai ngón tay để nhấp chuột phải
+• "Ẩn các nút" trong menu tạm dừng giờ được ghi nhớ riêng cho từng game
+• Game có video mở đầu không còn dừng ở màn hình đen
+• Thêm nhiều game XP đời cũ khởi động và chơi được
+• Game được nén ZIP trên Windows tiếng Trung, tiếng Hàn hoặc các ngôn ngữ châu Âu giờ được nhập với các tệp còn nguyên vẹn
+• Tên game tiếng Trung và tiếng Hàn hiển thị đúng trong thư viện
+• "Báo cáo sự cố" giờ mở email gửi đến nhóm hỗ trợ của chúng tôi

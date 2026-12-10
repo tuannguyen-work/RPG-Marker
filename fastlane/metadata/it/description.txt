@@ -16,6 +16,7 @@ PENSATO PER IL TOUCH
 • Dimensione e opacità dei pulsanti regolabili, vibrazione opzionale
 • Metti in pausa in qualsiasi momento per cambiare velocità, nascondere i pulsanti o uscire
 • Tocca per muoverti nei giochi MV e MZ
+• Tocca direttamente il gioco nei giochi XP, VX e VX Ace controllati con il mouse: tocca, trascina, tocca con due dita
 
 SALVATAGGI CHE TI SEGUONO
 • I salvataggi si sincronizzano con gli altri tuoi dispositivi tramite iCloud

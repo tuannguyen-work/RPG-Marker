@@ -16,6 +16,7 @@ GEMAAKT VOOR TOUCH
 • Instelbare knopgrootte en doorzichtigheid, optionele trilling
 • Pauzeer wanneer je wilt om de snelheid aan te passen, de knoppen te verbergen of te stoppen
 • Tik om te lopen in MV- en MZ-games
+• Raak de game zelf aan in XP-, VX- en VX Ace-games met muisbesturing: tikken, slepen, tikken met twee vingers
 
 SAVES DIE MET JE MEEGAAN
 • Saves worden via iCloud gesynchroniseerd met je andere apparaten

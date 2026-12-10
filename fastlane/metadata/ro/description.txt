@@ -16,6 +16,7 @@ CREAT PENTRU ECRANUL TACTIL
 • Dimensiune și opacitate reglabile ale butoanelor, vibrații opționale
 • Pune pauză oricând pentru a schimba viteza, a ascunde butoanele sau a ieși
 • Atinge pentru a te deplasa în jocurile MV și MZ
+• Atinge direct jocul în jocurile XP, VX și VX Ace controlate cu mouse-ul: apasă, trage, apasă cu două degete
 
 SALVĂRI CARE TE ÎNSOȚESC
 • Salvările se sincronizează prin iCloud cu celelalte dispozitive ale tale

@@ -16,6 +16,7 @@ A KÖNYVTÁRAD
 • Állítható gombméret és átlátszóság, választható rezgés
 • Bármikor szüneteltetheted a játékot, hogy sebességet válts, elrejtsd a gombokat vagy kilépj
 • Mozgás koppintással az MV és MZ játékokban
+• Magának a játéknak az érintése az egérrel irányított XP, VX és VX Ace játékokban: koppintás, húzás, koppintás két ujjal
 
 MENTÉSEK, AMELYEK VELED TARTANAK
 • A mentések az iCloudon keresztül szinkronizálódnak a többi eszközöddel

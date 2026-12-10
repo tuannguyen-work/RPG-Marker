@@ -16,6 +16,7 @@ NAREJENO ZA DOTIK
 • Nastavljiva velikost in prosojnost gumbov, vibriranje po želji
 • Kadar koli začasno ustavi igro: spremeni hitrost, skrij gumbe ali končaj
 • Premikanje z dotikom v igrah MV in MZ
+• Dotakni se same igre v igrah XP, VX in VX Ace za miško: tap, vlečenje, tap z dvema prstoma
 
 SHRANJENE IGRE, KI GREDO S TABO
 • Shranjene igre se prek iClouda sinhronizirajo s tvojimi drugimi napravami

@@ -16,6 +16,7 @@ STWORZONE POD DOTYK
 • Regulowany rozmiar i przezroczystość przycisków, opcjonalne wibracje
 • Wstrzymaj grę w dowolnej chwili, aby zmienić prędkość, ukryć przyciski lub wyjść
 • Poruszanie się stuknięciem w grach MV i MZ
+• Dotykaj samej gry w grach XP, VX i VX Ace sterowanych myszą: stuknięcie, przeciągnięcie, stuknięcie dwoma palcami
 
 ZAPISY, KTÓRE SĄ ZAWSZE Z TOBĄ
 • Zapisy synchronizują się przez iCloud z innymi Twoimi urządzeniami

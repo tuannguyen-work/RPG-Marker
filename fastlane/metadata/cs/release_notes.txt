@@ -1,3 +1,9 @@
-Opravy chyb a vylepšení výkonu.
+Hrajte dotykem, a navíc se teď spustí více her.
 
-• RPG Deck je k dispozici v češtině a ve více než 40 dalších jazycích. Jazyk můžete kdykoli změnit v Nastavení.
+• Dotýkejte se přímo hry ve hrách XP, VX a VX Ace vytvořených pro myš: klepnutím kliknete, podržením a tažením přetahujete, klepnutím dvěma prsty kliknete pravým tlačítkem
+• Volba „Skrýt tlačítka“ v nabídce pauzy se teď pamatuje pro každou hru zvlášť
+• Hry s úvodními videi se už nezastaví na černé obrazovce
+• Více starších her XP se spustí a dá se hrát
+• Hry zabalené do souboru ZIP v čínských, korejských nebo evropských Windows se teď importují s neporušenými soubory
+• Názvy her v čínštině a korejštině se v knihovně zobrazují správně
+• „Nahlásit problém“ teď otevře e-mail našemu týmu podpory

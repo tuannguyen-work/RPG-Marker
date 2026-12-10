@@ -16,6 +16,7 @@ DOKUNMATİK İÇİN TASARLANDI
 • Ayarlanabilir düğme boyutu ve saydamlığı, isteğe bağlı titreşim
 • İstediğin an duraklat: hızı değiştir, düğmeleri gizle veya oyundan çık
 • MV ve MZ oyunlarında dokunarak hareket
+• Fareyle oynanan XP, VX ve VX Ace oyunlarında doğrudan oyuna dokunarak kontrol: dokunma, sürükleme, iki parmakla dokunma
 
 SENİNLE GELEN KAYITLAR
 • Kayıtlar iCloud ile diğer aygıtlarınla eşzamanlanır

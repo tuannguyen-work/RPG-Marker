@@ -1,3 +1,9 @@
-Ispravci grešaka i poboljšanja performansi.
+Igraj dodirom, a sada se pokreće i više igara.
 
-• RPG Deck dostupan je na hrvatskom i na više od 40 drugih jezika. Jezik možeš promijeniti u bilo kojem trenutku u Postavkama.
+• Dodiruj samu igru u igrama XP, VX i VX Ace napravljenima za miš: dodirni za klik, drži i povuci, dodirni s dva prsta za desni klik
+• Opcija „Sakrij tipke” u izborniku pauze sada se pamti za svaku igru zasebno
+• Igre s uvodnim videozapisima više ne staju na crnom zaslonu
+• Više starijih igara XP pokreće se i može se igrati
+• Igre zapakirane u ZIP na kineskom, korejskom ili europskom Windowsu sada se uvoze s neoštećenim datotekama
+• Naslovi igara na kineskom i korejskom ispravno se prikazuju u biblioteci
+• „Prijavi problem” sada otvara e-poruku našem timu za podršku

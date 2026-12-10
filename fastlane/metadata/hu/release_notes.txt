@@ -1,3 +1,9 @@
-Hibajavítások és teljesítménybeli fejlesztések.
+Játssz érintéssel, és mostantól több játék is elindul.
 
-• Az RPG Deck magyarul és több mint 40 további nyelven érhető el. A nyelvet bármikor megváltoztathatod a Beállításokban.
+• Érintsd meg magát a játékot az egérhez készült XP, VX és VX Ace játékokban: koppints a kattintáshoz, tartsd lenyomva és húzd, koppints két ujjal a jobb gombos kattintáshoz
+• A szünetmenü „Gombok elrejtése” beállítását az app mostantól játékonként megjegyzi
+• A bevezető videót tartalmazó játékok már nem akadnak el fekete képernyőn
+• Több régebbi XP játék elindul és játszható
+• A kínai, koreai vagy európai Windowson ZIP-be csomagolt játékok fájljai mostantól épségben importálódnak
+• A kínai és koreai játékcímek helyesen jelennek meg a könyvtárban
+• A „Probléma jelentése” mostantól e-mailt nyit a támogatási csapatunknak

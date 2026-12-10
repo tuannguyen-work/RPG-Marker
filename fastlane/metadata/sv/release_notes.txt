@@ -1,3 +1,9 @@
-Buggfixar och prestandaförbättringar.
+Spela med pekstyrning, och fler spel startar nu.
 
-• RPG Deck finns på svenska och över 40 andra språk. Du kan byta språk när som helst i Inställningar.
+• Rör vid själva spelet i XP-, VX- och VX Ace-spel gjorda för mus: tryck för att klicka, håll ned och dra, tryck med två fingrar för att högerklicka
+• ”Göm knappar” i pausmenyn sparas nu för varje spel
+• Spel med introvideor fastnar inte längre på en svart skärm
+• Fler äldre XP-spel startar och går att spela
+• Spel som zippats i kinesiskt, koreanskt eller europeiskt Windows importeras nu med filerna intakta
+• Speltitlar på kinesiska och koreanska visas korrekt i biblioteket
+• ”Rapportera ett problem” öppnar nu ett mejl till vårt supportteam

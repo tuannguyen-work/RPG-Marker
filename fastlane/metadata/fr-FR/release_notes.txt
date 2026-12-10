@@ -1,3 +1,9 @@
-Corrections de bugs et améliorations des performances.
+Jouez en touchant l’écran, et davantage de jeux se lancent désormais.
 
-• RPG Deck parle français et plus de 40 autres langues. Changez de langue à tout moment dans les réglages.
+• Touchez directement le jeu dans les jeux XP, VX et VX Ace conçus pour la souris : touchez pour cliquer, maintenez et faites glisser, touchez à deux doigts pour un clic droit
+• L’option « Masquer les commandes » du menu pause est désormais mémorisée pour chaque jeu
+• Les jeux avec des vidéos d’introduction ne restent plus bloqués sur un écran noir
+• Davantage d’anciens jeux XP se lancent et fonctionnent
+• Les jeux compressés en ZIP sous un Windows chinois, coréen ou européen s’importent désormais avec leurs fichiers intacts
+• Les titres de jeux en chinois et en coréen s’affichent correctement dans la bibliothèque
+• « Signaler un problème » ouvre désormais un e-mail adressé à notre équipe d’assistance
