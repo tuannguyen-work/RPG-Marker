@@ -1,4 +1,4 @@
-RPG Deck tekee iPhonestasi käsikonsolin PC-roolipeleille, jotka jo omistat.
+RPG Marker tekee iPhonestasi käsikonsolin PC-roolipeleille, jotka jo omistat.
 
 Tuo peli Tiedostot-apista ja pelaa sitä koko näytöllä vaakasuunnassa. Näytön painikkeet ovat suoraan peukaloidesi alla.
 
@@ -24,15 +24,15 @@ TALLENNUKSET KULKEVAT MUKANASI
 • Vie ja tuo tallennuksia ZIP-tiedostoina
 
 OMALLA KIELELLÄSI
-RPG Deck toimii suomeksi ja yli 40 muulla kielellä. Kielen voi vaihtaa milloin tahansa Asetuksista.
+RPG Marker toimii suomeksi ja yli 40 muulla kielellä. Kielen voi vaihtaa milloin tahansa Asetuksista.
 
 APUA, KUN TARVITSET SITÄ
 Kuvitettu opas neuvoo ensimmäisen pelin lisäämisessä, ohjaimissa ja tallennuksissa sekä auttaa ratkaisemaan yleisimmät ongelmat.
 
 YKSITYINEN JA AVOIN
-Ei tilejä, ei mainoksia, ei seurantaa, ei tietojen keräämistä. RPG Deck on vapaa ohjelmisto, joka on lisensoitu GNU GPL:n versiolla 3 tai uudemmalla; koko lähdekoodi on saatavilla kehittäjän verkkosivustolta, johon on linkki tällä sivulla.
+Ei tilejä, ei mainoksia, ei seurantaa, ei tietojen keräämistä. RPG Marker on vapaa ohjelmisto, joka on lisensoitu GNU GPL:n versiolla 3 tai uudemmalla; koko lähdekoodi on saatavilla kehittäjän verkkosivustolta, johon on linkki tällä sivulla.
 
-RPG Deck ei sisällä, myy eikä lataa pelejä. Tuo vain pelejä, jotka olet hankkinut laillisesti. RPG Maker on omistajansa tavaramerkki; RPG Deck ei ole sidoksissa tavaramerkin omistajaan eikä tämän tukema tai hyväksymä.
+RPG Marker ei sisällä, myy eikä lataa pelejä. Tuo vain pelejä, jotka olet hankkinut laillisesti. RPG Maker on omistajansa tavaramerkki; RPG Marker ei ole sidoksissa tavaramerkin omistajaan eikä tämän tukema tai hyväksymä.
 
 Käyttöehdot: https://solidstudiogame.com/terms
 Tietosuojakäytäntö: https://solidstudiogame.com/privacy

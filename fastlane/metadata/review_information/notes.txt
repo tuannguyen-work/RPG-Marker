@@ -1,30 +1,16 @@
 Hello App Review team,
 
-Thank you for taking the time to review RPG Deck. Version 1.2.2 is a maintenance update: it adds no new permissions, accounts, purchases or content.
+RPG Marker is a player for role-playing games the user already owns. It includes, sells and downloads no games, and it has no accounts, purchases or ads.
 
-What changed in this version:
-- Touching the game screen is now passed to RPG Maker XP, VX and VX Ace games as their mouse pointer (tap, drag), for games that were designed for the mouse. The on-screen buttons work as before.
-- Compatibility fixes: more older games start, games with intro videos no longer stop at a black screen, and ZIP archives made on Chinese, Korean or Western European Windows import with correct file names.
-- "Report a Problem" in Settings now opens a new message to our support address in the user's mail app. It is prefilled with the app version, iOS version and device model, which the user sees and can edit; the app sends nothing by itself.
+New in version 1.2.3: games made with RPG Maker 2000 and 2003, more archive formats (7z, RAR, TAR, ISO), and a few tools in the pause menu and in a game's details: snapshots of saves, cheats, extra buttons and translation. Translation is off by default. It runs on the device, or with the user's own Anthropic API key if they enter one in Settings.
 
-How to test (the same steps as before):
+How to test:
+1. Save the attached "RPG Marker Demo.zip" to the Files app on the test device.
+2. Open RPG Marker, tap + at the top right and choose the ZIP.
+3. Tap the game's card. It opens in landscape with on-screen buttons.
+4. Press A on "New Game". Walk with the direction pad and press A to talk. The pause button is at the top left.
 
-RPG Deck is a player for role-playing games the user already owns. It does not include, sell or download any games, and it has no accounts or in-app purchases.
+The demo is a small game we made ourselves for this purpose.
 
-To try it, please use the attached "RPG Deck Demo.zip". It is a small game we made for this purpose: it runs on the open-source RPG Maker MV core scripts (MIT license), and its art, sounds, maps and text are our own, released under CC0. The license texts are inside the ZIP (LICENSES.txt).
-
-1. Save the attached ZIP to the Files app on the test device (for example via AirDrop, or by opening the attachment on the device and choosing Save to Files).
-2. Open RPG Deck and tap + at the top right (or "Import Game" on the empty library), then choose the ZIP.
-3. When the import finishes, tap the game's card. It opens in landscape with on-screen buttons.
-4. On the title screen press A on "New Game". Walk with the direction pad and press A to talk to the guide, read the sign, open the chest or save at the crystal. The pause button is at the top left.
-
-A ZIP can also be opened from Files or Safari with Share → RPG Deck. The in-app Guide (? button) shows these steps with illustrations.
-
-Saves sync through the app's iCloud Drive container when the device is signed in to iCloud; this can be turned off in Settings.
-
-Game code runs only inside the app: MV/MZ games (HTML5/JavaScript) in WKWebView, XP/VX/VX Ace games in the bundled open-source mkxp-z runtime (Ruby). The app is open source under GPL-3.0-or-later.
-
-Thank you very much for your time. If anything is unclear or you need another test file, please let us know and we will reply right away.
-
-Kind regards,
-The RPG Deck team
+Thank you for your time.
+The RPG Marker team

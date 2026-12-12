@@ -32,8 +32,8 @@ for locale in locales:
         length = len(text.get(field, "").encode("utf-16-le")) // 2
         if length > limit:
             errors.append(f"{locale.name}: {field} is {length} characters (limit {limit})")
-    if not text.get("name", "RPG Deck").startswith("RPG Deck"):
-        errors.append(f"{locale.name}: name doesn't start with RPG Deck")
+    if not text.get("name", "RPG Marker").startswith("RPG Marker"):
+        errors.append(f"{locale.name}: name doesn't start with RPG Marker")
     keywords = text.get("keywords", "")
     if re.search(r",\s|\s,|,,|^,|,$", keywords):
         errors.append(f"{locale.name}: keywords have a space next to a comma or an empty entry")

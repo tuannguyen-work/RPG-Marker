@@ -1,4 +1,4 @@
-RPG Deck forvandler din iPhone til en håndholdt konsol til de pc-rollespil, du allerede ejer.
+RPG Marker forvandler din iPhone til en håndholdt konsol til de pc-rollespil, du allerede ejer.
 
 Importer et spil fra appen Arkiver, og spil det i fuld skærm i liggende format med knapper på skærmen lige under tommelfingrene.
 
@@ -24,15 +24,15 @@ GEMTE SPIL, DER FØLGER DIG
 • Eksporter og importer gemte spil som ZIP-filer
 
 PÅ DIT SPROG
-RPG Deck findes på dansk og mere end 40 andre sprog. Du kan skifte sprog når som helst i Indstillinger.
+RPG Marker findes på dansk og mere end 40 andre sprog. Du kan skifte sprog når som helst i Indstillinger.
 
 HJÆLP, NÅR DU HAR BRUG FOR DET
 En illustreret guide viser dig, hvordan du tilføjer dit første spil, bruger knapperne, håndterer gemte spil og løser almindelige problemer.
 
 PRIVAT OG ÅBEN
-Ingen konti, ingen reklamer, ingen sporing, ingen indsamling af data. RPG Deck er fri software under GNU GPL, version 3 eller nyere; den komplette kildekode er tilgængelig på udviklerens websted, som der linkes til på denne side.
+Ingen konti, ingen reklamer, ingen sporing, ingen indsamling af data. RPG Marker er fri software under GNU GPL, version 3 eller nyere; den komplette kildekode er tilgængelig på udviklerens websted, som der linkes til på denne side.
 
-RPG Deck indeholder, sælger eller downloader ingen spil. Importer kun spil, du har anskaffet lovligt. RPG Maker er et varemærke tilhørende dets respektive ejer; RPG Deck er ikke tilknyttet eller godkendt af denne.
+RPG Marker indeholder, sælger eller downloader ingen spil. Importer kun spil, du har anskaffet lovligt. RPG Maker er et varemærke tilhørende dets respektive ejer; RPG Marker er ikke tilknyttet eller godkendt af denne.
 
 Vilkår for brug: https://solidstudiogame.com/terms
 Privatlivspolitik: https://solidstudiogame.com/privacy

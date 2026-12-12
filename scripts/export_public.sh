@@ -41,7 +41,7 @@ done
 cd "$DEST"
 git init -q -b main
 git add -A
-git commit -q -m "RPG Deck $VERSION source (from $REVISION)"
+git commit -q -m "RPG Marker $VERSION source (from $REVISION)"
 echo "Exported $(git ls-files | wc -l | tr -d ' ') files to $DEST"
 
 if [ -n "$REMOTE" ]; then

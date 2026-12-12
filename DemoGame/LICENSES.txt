@@ -1,13 +1,13 @@
-RPG Deck Demo — licenses
+RPG Marker Demo — licenses
 ========================
 
-This demo was made for testing the RPG Deck app (App Review, screenshots).
+This demo was made for testing the RPG Marker app (App Review, screenshots).
 It may be copied, shared and sold, as long as the notices below are kept.
 
 Game content (maps, events, text, graphics including the title screen illustration, sounds):
   CC0 1.0 Universal (public domain dedication)
   https://creativecommons.org/publicdomain/zero/1.0/
-  Made by the RPG-Marker / RPG Deck authors. No RPG Maker RTP assets are used.
+  Made by the RPG Marker authors. No RPG Maker RTP assets are used.
 
 Engine: RPG Maker MV corescript v1.6.1 (community-1.3b), https://github.com/rpgtkoolmv/corescript
   MIT License, Copyright (c) 2015 KADOKAWA CORPORATION./YOJI OJIMA

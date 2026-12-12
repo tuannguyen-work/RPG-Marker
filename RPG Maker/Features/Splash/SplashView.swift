@@ -24,7 +24,7 @@ struct SplashView: View {
     @State private var progress = 0.0
     @State private var isLeaving = false
 
-    private static let wordmark = Array("RPG DECK")
+    private static let wordmark = Array("RPG MARKER")
     /// Same point size as the launch screen image (LaunchLogo is 120 pt).
     private let logoSize: CGFloat = 120
 

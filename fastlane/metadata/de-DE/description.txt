@@ -1,4 +1,4 @@
-RPG Deck macht dein iPhone zur Handheld-Konsole für die PC-Rollenspiele, die du bereits besitzt.
+RPG Marker macht dein iPhone zur Handheld-Konsole für die PC-Rollenspiele, die du bereits besitzt.
 
 Importiere ein Spiel aus der Dateien-App und spiele es im Querformat im Vollbild, mit Bildschirmtasten direkt unter deinen Daumen.
 
@@ -24,15 +24,15 @@ SPIELSTÄNDE, DIE DICH BEGLEITEN
 • Spielstände als ZIP-Dateien exportieren und importieren
 
 IN DEINER SPRACHE
-RPG Deck gibt es auf Deutsch und in über 40 weiteren Sprachen. Die Sprache lässt sich jederzeit in den Einstellungen ändern.
+RPG Marker gibt es auf Deutsch und in über 40 weiteren Sprachen. Die Sprache lässt sich jederzeit in den Einstellungen ändern.
 
 HILFE, WENN DU SIE BRAUCHST
 Eine bebilderte Anleitung zeigt dir, wie du dein erstes Spiel hinzufügst, wie die Steuerung funktioniert, wo deine Spielstände liegen und wie du häufige Probleme löst.
 
 PRIVAT UND OFFEN
-Keine Konten, keine Werbung, kein Tracking, keine Datenerhebung. RPG Deck ist freie Software unter der GNU GPL, Version 3 oder neuer; der vollständige Quellcode ist auf der auf dieser Seite verlinkten Website des Entwicklers erhältlich.
+Keine Konten, keine Werbung, kein Tracking, keine Datenerhebung. RPG Marker ist freie Software unter der GNU GPL, Version 3 oder neuer; der vollständige Quellcode ist auf der auf dieser Seite verlinkten Website des Entwicklers erhältlich.
 
-RPG Deck enthält, verkauft oder lädt keine Spiele herunter. Importiere nur Spiele, die du legal erworben hast. RPG Maker ist eine Marke des jeweiligen Inhabers; RPG Deck ist weder mit ihm verbunden noch von ihm unterstützt.
+RPG Marker enthält, verkauft oder lädt keine Spiele herunter. Importiere nur Spiele, die du legal erworben hast. RPG Maker ist eine Marke des jeweiligen Inhabers; RPG Marker ist weder mit ihm verbunden noch von ihm unterstützt.
 
 Nutzungsbedingungen: https://solidstudiogame.com/terms
 Datenschutzrichtlinie: https://solidstudiogame.com/privacy

@@ -1,4 +1,4 @@
-RPG Deck, iPhone'unu zaten sahip olduğun PC rol yapma oyunları için bir el konsoluna dönüştürür.
+RPG Marker, iPhone'unu zaten sahip olduğun PC rol yapma oyunları için bir el konsoluna dönüştürür.
 
 Dosyalar uygulamasından bir oyunu içe aktar ve yatay konumda tam ekran oyna; ekran düğmeleri tam başparmaklarının altında.
 
@@ -24,15 +24,15 @@ SENİNLE GELEN KAYITLAR
 • Kayıtları ZIP dosyası olarak dışa ve içe aktar
 
 SENİN DİLİNDE
-RPG Deck, Türkçe ve 40'tan fazla başka dilde kullanılabilir. Dili istediğin zaman Ayarlar'dan değiştirebilirsin.
+RPG Marker, Türkçe ve 40'tan fazla başka dilde kullanılabilir. Dili istediğin zaman Ayarlar'dan değiştirebilirsin.
 
 İHTİYACIN OLDUĞUNDA YARDIM
 Resimli bir kılavuz; ilk oyununu eklemeyi, kontrolleri, kayıtları ve sık karşılaşılan sorunların çözümlerini adım adım anlatır.
 
 GİZLİ VE AÇIK
-Hesap yok, reklam yok, izleme yok, veri toplama yok. RPG Deck, GNU GPL sürüm 3 veya sonrası ile lisanslanmış özgür bir yazılımdır; kaynak kodunun tamamına bu sayfada bağlantısı verilen geliştirici web sitesinden ulaşabilirsin.
+Hesap yok, reklam yok, izleme yok, veri toplama yok. RPG Marker, GNU GPL sürüm 3 veya sonrası ile lisanslanmış özgür bir yazılımdır; kaynak kodunun tamamına bu sayfada bağlantısı verilen geliştirici web sitesinden ulaşabilirsin.
 
-RPG Deck hiçbir oyun içermez, satmaz ve indirmez. Yalnızca yasal yollarla edindiğin oyunları içe aktar. RPG Maker, ilgili sahibinin ticari markasıdır; RPG Deck'in bu marka sahibiyle bir bağlantısı yoktur ve onun tarafından onaylanmamıştır.
+RPG Marker hiçbir oyun içermez, satmaz ve indirmez. Yalnızca yasal yollarla edindiğin oyunları içe aktar. RPG Maker, ilgili sahibinin ticari markasıdır; RPG Marker'in bu marka sahibiyle bir bağlantısı yoktur ve onun tarafından onaylanmamıştır.
 
 Kullanım Koşulları: https://solidstudiogame.com/terms
 Gizlilik Politikası: https://solidstudiogame.com/privacy

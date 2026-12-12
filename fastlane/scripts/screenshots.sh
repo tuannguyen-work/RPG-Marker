@@ -14,7 +14,7 @@ DERIVED="$ROOT/fastlane/build/ScreenshotsDerivedData"
 DEVICE_NAME="iPhone 17 Pro Max"
 BUNDLE_ID="com.solid.questplayer"
 
-DEMO_ZIP="$ROOT/DemoGame/build/RPG Deck Demo.zip"
+DEMO_ZIP="$ROOT/DemoGame/build/RPG Marker Demo.zip"
 [ -f "$DEMO_ZIP" ] || python3 "$ROOT/DemoGame/build_demo.py"
 
 UDID=$(xcrun simctl list devices available | grep -m1 "$DEVICE_NAME (" | sed -E 's/.*\(([0-9A-F-]{36})\).*/\1/')

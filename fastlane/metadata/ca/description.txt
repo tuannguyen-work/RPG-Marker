@@ -1,4 +1,4 @@
-RPG Deck converteix el teu iPhone en una consola portàtil per als jocs de rol de PC que ja tens.
+RPG Marker converteix el teu iPhone en una consola portàtil per als jocs de rol de PC que ja tens.
 
 Importa un joc des de l'app Fitxers i juga-hi a pantalla completa en horitzontal, amb els botons en pantalla just sota els polzes.
 
@@ -24,15 +24,15 @@ PARTIDES QUE T'ACOMPANYEN
 • Exporta i importa partides desades com a fitxers ZIP
 
 EN LA TEVA LLENGUA
-RPG Deck està en català i en més de 40 llengües més. Canvia la llengua quan vulguis a Configuració.
+RPG Marker està en català i en més de 40 llengües més. Canvia la llengua quan vulguis a Configuració.
 
 AJUDA QUAN LA NECESSITIS
 Una guia il·lustrada t'explica com afegir el teu primer joc, els controls, les partides desades i la solució als problemes més habituals.
 
 PRIVAT I OBERT
-Sense comptes, sense anuncis, sense seguiment i sense recollida de dades. RPG Deck és programari lliure sota la llicència GNU GPL, versió 3 o posterior; el codi font complet està disponible al lloc web del desenvolupador enllaçat en aquesta pàgina.
+Sense comptes, sense anuncis, sense seguiment i sense recollida de dades. RPG Marker és programari lliure sota la llicència GNU GPL, versió 3 o posterior; el codi font complet està disponible al lloc web del desenvolupador enllaçat en aquesta pàgina.
 
-RPG Deck no inclou, ven ni baixa cap joc. Importa només jocs que hagis obtingut legalment. RPG Maker és una marca comercial del seu propietari respectiu; RPG Deck no hi està afiliat ni en té l'aval.
+RPG Marker no inclou, ven ni baixa cap joc. Importa només jocs que hagis obtingut legalment. RPG Maker és una marca comercial del seu propietari respectiu; RPG Marker no hi està afiliat ni en té l'aval.
 
 Condicions d'ús: https://solidstudiogame.com/terms
 Política de privacitat: https://solidstudiogame.com/privacy

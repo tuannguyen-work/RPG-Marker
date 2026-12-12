@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: CC0-1.0
-"""Builds "RPG Deck Demo", a small game to attach for App Review and to use in screenshots. It is
+"""Builds "RPG Marker Demo", a small game to attach for App Review and to use in screenshots. It is
 not bundled with the app.
 
 Everything in it may be redistributed, commercially too:
@@ -10,7 +10,7 @@ Everything in it may be redistributed, commercially too:
 No RPG Maker RTP (default graphics or audio) is used.
 
 Usage: python3 DemoGame/build_demo.py
-Output: DemoGame/build/RPG Deck Demo/ and DemoGame/build/RPG Deck Demo.zip.
+Output: DemoGame/build/RPG Marker Demo/ and DemoGame/build/RPG Marker Demo.zip.
 Needs Pillow and ffmpeg (for the sound effects).
 """
 
@@ -26,8 +26,8 @@ from PIL import Image, ImageDraw
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 RUNTIME = os.path.join(HERE, "runtime")
-GAME = os.path.join(HERE, "build", "RPG Deck Demo")
-ZIP_OUT = os.path.join(HERE, "build", "RPG Deck Demo.zip")
+GAME = os.path.join(HERE, "build", "RPG Marker Demo")
+ZIP_OUT = os.path.join(HERE, "build", "RPG Marker Demo.zip")
 TITLE_ART = os.path.join(HERE, "title_art.png")
 
 TILE = 48
@@ -443,7 +443,7 @@ def build_map(names):
                 data.append(1536 + ground[y][x] if layer == 0 else 0)
 
     guide_talk = text(
-        "Welcome to the RPG Deck demo!",
+        "Welcome to the RPG Marker demo!",
         "Walk with the direction pad. Press A to talk,",
         "check things and confirm. B goes back.",
     ) + text(
@@ -469,8 +469,8 @@ def build_map(names):
         ]),
         event(4, "Sign", 8, 9, [
             page({"name": "$!DemoSign"}, text(
-                "RPG Deck Demo",
-                "Made for the RPG Deck app. Free to share:",
+                "RPG Marker Demo",
+                "Made for the RPG Marker app. Free to share:",
                 "see LICENSES.txt in the game folder.",
             )),
         ]),
@@ -576,7 +576,7 @@ def data_files(names, passable):
         "battleBgm": audio(), "battleback1Name": "", "battleback2Name": "", "battlerHue": 0, "battlerName": "",
         "currencyUnit": "G", "defeatMe": audio(), "editMapId": 1,
         "elements": ["", "Physical"], "equipTypes": ["", "Weapon", "Shield", "Head", "Body", "Accessory"],
-        "gameTitle": "RPG Deck Demo", "gameoverMe": audio(), "locale": "en_US", "magicSkills": [],
+        "gameTitle": "RPG Marker Demo", "gameoverMe": audio(), "locale": "en_US", "magicSkills": [],
         "menuCommands": [True, False, False, True, True, True],
         "optDisplayTp": False, "optDrawTitle": True, "optExtraExp": False, "optFloorDeath": False,
         "optFollowers": False, "optSideView": False, "optSlipDeath": False, "optTransparent": False,
@@ -612,12 +612,12 @@ def copy_runtime():
     with open(os.path.join(GAME, "fonts", "gamefont.css"), "w") as file:
         file.write('@font-face {\n    font-family: GameFont;\n    src: url("PixelifySans.ttf");\n}\n')
     with open(os.path.join(RUNTIME, "index.html")) as file:
-        html = file.read().replace("<title></title>", "<title>RPG Deck Demo</title>")
+        html = file.read().replace("<title></title>", "<title>RPG Marker Demo</title>")
     with open(os.path.join(GAME, "index.html"), "w") as file:
         file.write(html)
     shutil.copy(os.path.join(HERE, "LICENSES.txt"), os.path.join(GAME, "LICENSES.txt"))
     with open(os.path.join(GAME, "package.json"), "w") as file:
-        json.dump({"name": "rpg-deck-demo", "main": "index.html", "window": {"title": "RPG Deck Demo", "width": 816, "height": 624}}, file, indent=2)
+        json.dump({"name": "rpg-marker-demo", "main": "index.html", "window": {"title": "RPG Marker Demo", "width": 816, "height": 624}}, file, indent=2)
 
 
 def main():

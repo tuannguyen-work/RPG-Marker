@@ -1,4 +1,4 @@
-O RPG Deck transforma o teu iPhone numa consola portátil para os RPG de PC que já tens.
+O RPG Marker transforma o teu iPhone numa consola portátil para os RPG de PC que já tens.
 
 Importa um jogo a partir da app Ficheiros e joga em ecrã inteiro, na horizontal, com botões no ecrã mesmo por baixo dos polegares.
 
@@ -24,15 +24,15 @@ JOGOS GUARDADOS QUE TE ACOMPANHAM
 • Exporta e importa jogos guardados como ficheiros ZIP
 
 NA TUA LÍNGUA
-O RPG Deck está em português e em mais de 40 outras línguas. Muda a língua em qualquer altura nas Definições.
+O RPG Marker está em português e em mais de 40 outras línguas. Muda a língua em qualquer altura nas Definições.
 
 AJUDA QUANDO PRECISARES
 Um guia ilustrado explica como adicionar o teu primeiro jogo, usar os comandos, gerir os jogos guardados e resolver os problemas mais comuns.
 
 PRIVADO E ABERTO
-Sem contas, sem anúncios, sem seguimento, sem recolha de dados. O RPG Deck é software livre sob a licença GNU GPL, versão 3 ou posterior; o código-fonte completo está disponível no site do programador indicado nesta página.
+Sem contas, sem anúncios, sem seguimento, sem recolha de dados. O RPG Marker é software livre sob a licença GNU GPL, versão 3 ou posterior; o código-fonte completo está disponível no site do programador indicado nesta página.
 
-O RPG Deck não inclui, não vende nem descarrega quaisquer jogos. Importa apenas jogos que tenhas obtido legalmente. RPG Maker é uma marca comercial do respetivo proprietário; o RPG Deck não é afiliado nem aprovado por este.
+O RPG Marker não inclui, não vende nem descarrega quaisquer jogos. Importa apenas jogos que tenhas obtido legalmente. RPG Maker é uma marca comercial do respetivo proprietário; o RPG Marker não é afiliado nem aprovado por este.
 
 Termos de utilização: https://solidstudiogame.com/terms
 Política de privacidade: https://solidstudiogame.com/privacy

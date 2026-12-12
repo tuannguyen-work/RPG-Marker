@@ -10,7 +10,7 @@ import Foundation
 /// The app's interface language: the system's, or one chosen in Settings.
 ///
 /// The choice is stored where iOS keeps the per-app language (the app's `AppleLanguages`), so it
-/// matches Settings › RPG Deck › Language and system screens follow it from the next launch.
+/// matches Settings › RPG Marker › Language and system screens follow it from the next launch.
 /// SwiftUI text switches right away through the `locale` environment (see RootView), and text
 /// made outside views goes through `L(_:)`.
 nonisolated enum AppLanguage: String, CaseIterable, Identifiable, Sendable {

@@ -1,4 +1,4 @@
-RPG Deck menjadikan iPhone anda konsol mudah alih untuk permainan main peranan PC yang sudah anda miliki.
+RPG Marker menjadikan iPhone anda konsol mudah alih untuk permainan main peranan PC yang sudah anda miliki.
 
 Import permainan daripada app Fail dan mainkannya dalam skrin penuh secara landskap, dengan butang pada skrin yang terletak betul-betul di bawah ibu jari anda.
 
@@ -24,15 +24,15 @@ SIMPANAN YANG MENGIKUT ANDA
 • Eksport dan import simpanan sebagai fail ZIP
 
 DALAM BAHASA ANDA
-RPG Deck tersedia dalam bahasa Melayu dan lebih daripada 40 bahasa lain. Bahasa boleh ditukar pada bila-bila masa dalam Seting.
+RPG Marker tersedia dalam bahasa Melayu dan lebih daripada 40 bahasa lain. Bahasa boleh ditukar pada bila-bila masa dalam Seting.
 
 BANTUAN APABILA DIPERLUKAN
 Panduan bergambar membimbing anda menambah permainan pertama, memahami kawalan dan simpanan, serta menyelesaikan masalah yang lazim.
 
 PERIBADI DAN TERBUKA
-Tiada akaun, tiada iklan, tiada penjejakan, tiada data dikumpul. RPG Deck ialah perisian bebas di bawah GNU GPL versi 3 atau lebih baharu; kod sumber lengkapnya boleh didapati di laman web pembangun yang dipautkan pada halaman ini.
+Tiada akaun, tiada iklan, tiada penjejakan, tiada data dikumpul. RPG Marker ialah perisian bebas di bawah GNU GPL versi 3 atau lebih baharu; kod sumber lengkapnya boleh didapati di laman web pembangun yang dipautkan pada halaman ini.
 
-RPG Deck tidak menyertakan, menjual atau memuat turun sebarang permainan. Import hanya permainan yang anda peroleh secara sah. RPG Maker ialah tanda dagangan pemiliknya masing-masing; RPG Deck tidak bergabung dengan dan tidak disokong oleh pemilik tersebut.
+RPG Marker tidak menyertakan, menjual atau memuat turun sebarang permainan. Import hanya permainan yang anda peroleh secara sah. RPG Maker ialah tanda dagangan pemiliknya masing-masing; RPG Marker tidak bergabung dengan dan tidak disokong oleh pemilik tersebut.
 
 Terma Penggunaan: https://solidstudiogame.com/terms
 Dasar Privasi: https://solidstudiogame.com/privacy

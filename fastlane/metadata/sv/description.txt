@@ -1,4 +1,4 @@
-RPG Deck förvandlar din iPhone till en bärbar konsol för de PC-rollspel du redan äger.
+RPG Marker förvandlar din iPhone till en bärbar konsol för de PC-rollspel du redan äger.
 
 Importera ett spel från appen Filer och spela det i helskärm i liggande läge, med knappar på skärmen precis under tummarna.
 
@@ -24,15 +24,15 @@ SPARFILER SOM FÖLJER MED DIG
 • Exportera och importera sparfiler som ZIP-filer
 
 PÅ DITT SPRÅK
-RPG Deck finns på svenska och över 40 andra språk. Du kan byta språk när som helst i Inställningar.
+RPG Marker finns på svenska och över 40 andra språk. Du kan byta språk när som helst i Inställningar.
 
 HJÄLP NÄR DU BEHÖVER DEN
 En illustrerad guide visar hur du lägger till ditt första spel, hur kontrollerna och sparfilerna fungerar och hur du löser vanliga problem.
 
 PRIVAT OCH ÖPPEN
-Inga konton, ingen reklam, ingen spårning, ingen datainsamling. RPG Deck är fri programvara under GNU GPL, version 3 eller senare; den fullständiga källkoden finns på utvecklarens webbplats som länkas från den här sidan.
+Inga konton, ingen reklam, ingen spårning, ingen datainsamling. RPG Marker är fri programvara under GNU GPL, version 3 eller senare; den fullständiga källkoden finns på utvecklarens webbplats som länkas från den här sidan.
 
-RPG Deck innehåller, säljer eller hämtar inga spel. Importera bara spel som du har skaffat på laglig väg. RPG Maker är ett varumärke som tillhör sin respektive ägare; RPG Deck är inte anslutet till eller godkänt av denne.
+RPG Marker innehåller, säljer eller hämtar inga spel. Importera bara spel som du har skaffat på laglig väg. RPG Maker är ett varumärke som tillhör sin respektive ägare; RPG Marker är inte anslutet till eller godkänt av denne.
 
 Användarvillkor: https://solidstudiogame.com/terms
 Integritetspolicy: https://solidstudiogame.com/privacy

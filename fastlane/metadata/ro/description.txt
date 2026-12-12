@@ -1,4 +1,4 @@
-RPG Deck îți transformă iPhone-ul într-o consolă portabilă pentru jocurile de rol de PC pe care le deții deja.
+RPG Marker îți transformă iPhone-ul într-o consolă portabilă pentru jocurile de rol de PC pe care le deții deja.
 
 Importă un joc din aplicația Fișiere și joacă-l pe tot ecranul, în mod peisaj, cu butoane pe ecran așezate chiar sub degetele mari.
 
@@ -24,15 +24,15 @@ SALVĂRI CARE TE ÎNSOȚESC
 • Exportă și importă salvări ca fișiere ZIP
 
 ÎN LIMBA TA
-RPG Deck este disponibil în română și în peste 40 de alte limbi. Poți schimba limba oricând din Configurări.
+RPG Marker este disponibil în română și în peste 40 de alte limbi. Poți schimba limba oricând din Configurări.
 
 AJUTOR CÂND AI NEVOIE
 Un ghid ilustrat îți arată cum adaugi primul joc, cum funcționează comenzile și salvările și cum rezolvi problemele frecvente.
 
 PRIVAT ȘI DESCHIS
-Fără conturi, fără reclame, fără urmărire, fără colectare de date. RPG Deck este software liber sub licența GNU GPL, versiunea 3 sau ulterioară; codul sursă complet este disponibil pe site-ul dezvoltatorului, la care găsești un link pe această pagină.
+Fără conturi, fără reclame, fără urmărire, fără colectare de date. RPG Marker este software liber sub licența GNU GPL, versiunea 3 sau ulterioară; codul sursă complet este disponibil pe site-ul dezvoltatorului, la care găsești un link pe această pagină.
 
-RPG Deck nu include, nu vinde și nu descarcă jocuri. Importă doar jocuri pe care le-ai obținut legal. RPG Maker este o marcă comercială a proprietarului său; RPG Deck nu este afiliat cu acesta și nu este susținut de acesta.
+RPG Marker nu include, nu vinde și nu descarcă jocuri. Importă doar jocuri pe care le-ai obținut legal. RPG Maker este o marcă comercială a proprietarului său; RPG Marker nu este afiliat cu acesta și nu este susținut de acesta.
 
 Condiții de utilizare: https://solidstudiogame.com/terms
 Politica de confidențialitate: https://solidstudiogame.com/privacy

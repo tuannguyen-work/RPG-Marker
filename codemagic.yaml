@@ -1,9 +1,9 @@
-# RPG Deck → TestFlight on Codemagic (set up like HiGuitar's).
+# RPG Marker → TestFlight on Codemagic (set up like HiGuitar's).
 #
 # One-time setup in Codemagic: add this repository as an app, and make sure the team has
 #   - the App Store Connect API key integration named "Codemagic CI"
 #   - the environment group "ios_signing" with CERTIFICATE_PRIVATE_KEY
-# Then start the "RPG Deck → TestFlight" workflow by hand.
+# Then start the "RPG Marker → TestFlight" workflow by hand.
 #
 # The XP/VX/VX Ace runtime (mkxp-z) comes prebuilt from ThirdParty/Prebuilt, so a build takes
 # about 10 minutes. Only if ThirdParty/ changed without refreshing it (scripts/update_prebuilt_mkxp.sh)
@@ -11,7 +11,7 @@
 
 workflows:
   ios-testflight:
-    name: RPG Deck → TestFlight
+    name: RPG Marker → TestFlight
     max_build_duration: 120
     instance_type: mac_mini_m2
     integrations:
@@ -80,7 +80,7 @@ workflows:
   # APP_VERSION to target another version than the Xcode project's, or CHECK_ONLY=1 to only test
   # the key and list the app's versions.
   store-metadata:
-    name: RPG Deck → App Store text
+    name: RPG Marker → App Store text
     max_build_duration: 30
     instance_type: mac_mini_m2
     integrations:

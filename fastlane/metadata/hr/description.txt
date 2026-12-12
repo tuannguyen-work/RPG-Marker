@@ -1,4 +1,4 @@
-RPG Deck pretvara tvoj iPhone u ručnu konzolu za PC igre uloga koje već imaš.
+RPG Marker pretvara tvoj iPhone u ručnu konzolu za PC igre uloga koje već imaš.
 
 Uvezi igru iz aplikacije Datoteke i igraj je preko cijelog zaslona u položenom prikazu, s tipkama na zaslonu točno pod palčevima.
 
@@ -24,15 +24,15 @@ SPREMLJENE POZICIJE KOJE TE PRATE
 • Izvezi i uvezi spremljene pozicije kao ZIP datoteke
 
 NA TVOM JEZIKU
-RPG Deck dostupan je na hrvatskom i na više od 40 drugih jezika. Jezik možeš promijeniti u bilo kojem trenutku u Postavkama.
+RPG Marker dostupan je na hrvatskom i na više od 40 drugih jezika. Jezik možeš promijeniti u bilo kojem trenutku u Postavkama.
 
 POMOĆ KAD TI ZATREBA
 Ilustrirani vodič provest će te kroz dodavanje prve igre, kontrole, spremanje i rješavanje čestih problema.
 
 PRIVATNO I OTVORENO
-Bez računa, bez oglasa, bez praćenja, bez prikupljanja podataka. RPG Deck je slobodan softver pod licencom GNU GPL, verzija 3 ili novija; cjelovit izvorni kod dostupan je na web-stranici razvojnog programera do koje vodi poveznica na ovoj stranici.
+Bez računa, bez oglasa, bez praćenja, bez prikupljanja podataka. RPG Marker je slobodan softver pod licencom GNU GPL, verzija 3 ili novija; cjelovit izvorni kod dostupan je na web-stranici razvojnog programera do koje vodi poveznica na ovoj stranici.
 
-RPG Deck ne sadrži, ne prodaje i ne preuzima nikakve igre. Uvozi samo igre koje su legalno nabavljene. RPG Maker zaštitni je znak svojeg vlasnika; RPG Deck nije povezan s njim niti ima njegovu podršku.
+RPG Marker ne sadrži, ne prodaje i ne preuzima nikakve igre. Uvozi samo igre koje su legalno nabavljene. RPG Maker zaštitni je znak svojeg vlasnika; RPG Marker nije povezan s njim niti ima njegovu podršku.
 
 Uvjeti korištenja: https://solidstudiogame.com/terms
 Pravila o privatnosti: https://solidstudiogame.com/privacy

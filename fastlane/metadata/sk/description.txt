@@ -1,4 +1,4 @@
-RPG Deck premení váš iPhone na vreckovú konzolu pre PC hry na hrdinov, ktoré už vlastníte.
+RPG Marker premení váš iPhone na vreckovú konzolu pre PC hry na hrdinov, ktoré už vlastníte.
 
 Importujte hru z aplikácie Súbory a hrajte ju na celej obrazovke na šírku, s tlačidlami na displeji priamo pod palcami.
 
@@ -24,15 +24,15 @@ ULOŽENÉ POZÍCIE VŽDY S VAMI
 • Export a import uložených pozícií ako súborov ZIP
 
 VO VAŠOM JAZYKU
-RPG Deck je k dispozícii v slovenčine a vo viac ako 40 ďalších jazykoch. Jazyk môžete kedykoľvek zmeniť v Nastaveniach.
+RPG Marker je k dispozícii v slovenčine a vo viac ako 40 ďalších jazykoch. Jazyk môžete kedykoľvek zmeniť v Nastaveniach.
 
 POMOC, KEĎ JU POTREBUJETE
 Ilustrovaný sprievodca vás prevedie pridaním prvej hry, ovládaním, ukladaním aj riešením bežných problémov.
 
 SÚKROMNÉ A OTVORENÉ
-Žiadne účty, žiadne reklamy, žiadne sledovanie, žiadny zber dát. RPG Deck je slobodný softvér pod licenciou GNU GPL verzie 3 alebo novšej; kompletný zdrojový kód je k dispozícii na webe vývojára, na ktorý vedie odkaz z tejto stránky.
+Žiadne účty, žiadne reklamy, žiadne sledovanie, žiadny zber dát. RPG Marker je slobodný softvér pod licenciou GNU GPL verzie 3 alebo novšej; kompletný zdrojový kód je k dispozícii na webe vývojára, na ktorý vedie odkaz z tejto stránky.
 
-RPG Deck neobsahuje, nepredáva ani nesťahuje žiadne hry. Importujte iba hry, ktoré ste získali legálne. RPG Maker je ochranná známka príslušného vlastníka; RPG Deck s ním nie je nijako spojený ani ním nie je podporovaný.
+RPG Marker neobsahuje, nepredáva ani nesťahuje žiadne hry. Importujte iba hry, ktoré ste získali legálne. RPG Maker je ochranná známka príslušného vlastníka; RPG Marker s ním nie je nijako spojený ani ním nie je podporovaný.
 
 Podmienky používania: https://solidstudiogame.com/terms
 Zásady ochrany súkromia: https://solidstudiogame.com/privacy

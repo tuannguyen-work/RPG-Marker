@@ -1,6 +1,6 @@
-# RPG Deck
+# RPG Marker
 
-RPG Deck is an iOS player for games made with RPG Maker. Import a game you own from
+RPG Marker is an iOS player for games made with RPG Maker. Import a game you own from
 the Files app and play it with on-screen controls.
 
 > This app does not include, sell, host or distribute any games. All games must be legally obtained by the user. RPG Maker is a trademark of its respective
@@ -96,7 +96,7 @@ used for derived apps without permission.
 
 ## Demo game
 
-`python3 DemoGame/build_demo.py` (needs Pillow and ffmpeg) builds `DemoGame/build/RPG Deck Demo.zip`,
+`python3 DemoGame/build_demo.py` (needs Pillow and ffmpeg) builds `DemoGame/build/RPG Marker Demo.zip`,
 a small game that can be attached for App Review and is used for the in-game screenshot. It is not
 bundled with the app. It is made from the RPG Maker MV corescript (MIT, vendored in
 `DemoGame/runtime`), the Pixelify Sans font (OFL) and art, sounds and data made by the script (CC0). No RPG Maker RTP assets are used. See

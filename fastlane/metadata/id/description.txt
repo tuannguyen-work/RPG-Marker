@@ -1,4 +1,4 @@
-RPG Deck mengubah iPhone-mu menjadi konsol genggam untuk game role-playing PC yang sudah kamu miliki.
+RPG Marker mengubah iPhone-mu menjadi konsol genggam untuk game role-playing PC yang sudah kamu miliki.
 
 Impor game dari app File, lalu mainkan dalam layar penuh mode lanskap, dengan tombol di layar yang pas di bawah ibu jarimu.
 
@@ -24,15 +24,15 @@ DATA SIMPANAN YANG SELALU IKUT
 • Ekspor dan impor data simpanan sebagai file ZIP
 
 DALAM BAHASAMU
-RPG Deck tersedia dalam bahasa Indonesia dan lebih dari 40 bahasa lainnya. Bahasa bisa diganti kapan saja di Pengaturan.
+RPG Marker tersedia dalam bahasa Indonesia dan lebih dari 40 bahasa lainnya. Bahasa bisa diganti kapan saja di Pengaturan.
 
 BANTUAN SAAT KAMU BUTUH
 Panduan bergambar menuntunmu menambahkan game pertama, memahami kontrol dan data simpanan, serta mengatasi masalah yang umum terjadi.
 
 PRIVAT DAN TERBUKA
-Tanpa akun, tanpa iklan, tanpa pelacakan, tanpa pengumpulan data. RPG Deck adalah perangkat lunak bebas di bawah GNU GPL versi 3 atau yang lebih baru; kode sumber lengkapnya tersedia di situs web pengembang yang ditautkan di halaman ini.
+Tanpa akun, tanpa iklan, tanpa pelacakan, tanpa pengumpulan data. RPG Marker adalah perangkat lunak bebas di bawah GNU GPL versi 3 atau yang lebih baru; kode sumber lengkapnya tersedia di situs web pengembang yang ditautkan di halaman ini.
 
-RPG Deck tidak menyertakan, menjual, atau mengunduh game apa pun. Impor hanya game yang kamu peroleh secara legal. RPG Maker adalah merek dagang milik pemiliknya masing-masing; RPG Deck tidak berafiliasi dengan dan tidak didukung oleh pemilik merek tersebut.
+RPG Marker tidak menyertakan, menjual, atau mengunduh game apa pun. Impor hanya game yang kamu peroleh secara legal. RPG Maker adalah merek dagang milik pemiliknya masing-masing; RPG Marker tidak berafiliasi dengan dan tidak didukung oleh pemilik merek tersebut.
 
 Ketentuan Penggunaan: https://solidstudiogame.com/terms
 Kebijakan Privasi: https://solidstudiogame.com/privacy

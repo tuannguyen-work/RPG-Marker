@@ -1,4 +1,4 @@
-RPG Deck maakt van je iPhone een handheld console voor de pc-rollenspellen die je al hebt.
+RPG Marker maakt van je iPhone een handheld console voor de pc-rollenspellen die je al hebt.
 
 Importeer een game vanuit de Bestanden-app en speel schermvullend in liggende weergave, met knoppen op het scherm precies onder je duimen.
 
@@ -24,15 +24,15 @@ SAVES DIE MET JE MEEGAAN
 • Exporteer en importeer saves als ZIP-bestanden
 
 IN JOUW TAAL
-RPG Deck is er in het Nederlands en in meer dan 40 andere talen. Wijzig de taal wanneer je wilt in Instellingen.
+RPG Marker is er in het Nederlands en in meer dan 40 andere talen. Wijzig de taal wanneer je wilt in Instellingen.
 
 HULP WANNEER JE DIE NODIG HEBT
 Een geïllustreerde handleiding legt uit hoe je je eerste game toevoegt, hoe de besturing en saves werken en hoe je veelvoorkomende problemen oplost.
 
 PRIVÉ EN OPEN
-Geen accounts, geen reclame, geen tracking, geen gegevensverzameling. RPG Deck is vrije software onder de GNU GPL, versie 3 of later; de volledige broncode is beschikbaar via de website van de ontwikkelaar die op deze pagina is gelinkt.
+Geen accounts, geen reclame, geen tracking, geen gegevensverzameling. RPG Marker is vrije software onder de GNU GPL, versie 3 of later; de volledige broncode is beschikbaar via de website van de ontwikkelaar die op deze pagina is gelinkt.
 
-RPG Deck bevat, verkoopt en downloadt geen games. Importeer alleen games die je legaal hebt verkregen. RPG Maker is een handelsmerk van de betreffende eigenaar; RPG Deck is daar niet aan gelieerd en wordt er niet door onderschreven.
+RPG Marker bevat, verkoopt en downloadt geen games. Importeer alleen games die je legaal hebt verkregen. RPG Maker is een handelsmerk van de betreffende eigenaar; RPG Marker is daar niet aan gelieerd en wordt er niet door onderschreven.
 
 Gebruiksvoorwaarden: https://solidstudiogame.com/terms
 Privacybeleid: https://solidstudiogame.com/privacy

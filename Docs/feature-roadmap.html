@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>RPG Deck: lộ trình tính năng</title>
+<title>RPG Marker: lộ trình tính năng</title>
 <style>
   :root {
     --bg: #f6f5f1; --card: #ffffff; --ink: #1d1c1a; --muted: #6b675f; --line: #e2dfd7;
@@ -43,7 +43,7 @@
 </head>
 <body>
 <main>
-  <h1>RPG Deck: lộ trình tính năng sau phân tích ZScripter</h1>
+  <h1>RPG Marker: lộ trình tính năng sau phân tích ZScripter</h1>
   <p class="meta">Cập nhật: <span id="updated">12/12/2026</span></p>
   <nav>
     <a href="#nhom-a">Nhóm A</a><a href="#con-lai">Việc còn lại</a><a href="#nhat-ky">Nhật ký chơi thử</a><a href="#nhom-b">Nhóm B</a>
@@ -51,8 +51,8 @@
   </nav>
 
   <h2 id="tom-tat">Tóm tắt</h2>
-  <p>RPG Deck tích hợp 7 tính năng nhóm A trước; nhóm B và nhóm C để sau. Danh sách rút ra từ việc đối chiếu mã nguồn
-     RPG Deck 1.2.2 với mô tả và ghi chú phiên bản của ZScripter 2026.4.0 trên App Store, đọc ngày 11/12/2026.</p>
+  <p>RPG Marker tích hợp 7 tính năng nhóm A trước; nhóm B và nhóm C để sau. Danh sách rút ra từ việc đối chiếu mã nguồn
+     RPG Marker 1.2.2 với mô tả và ghi chú phiên bản của ZScripter 2026.4.0 trên App Store, đọc ngày 11/12/2026.</p>
   <p>ZScripter chưa được cài hay chạy thử. Mọi thông tin về ứng dụng đó là lời tự mô tả của nhà phát triển.</p>
   <p>Mỗi tính năng nhóm A chỉ được coi là xong sau khi chơi thử bằng 2 đến 3 game trên máy ảo hoặc iPhone.</p>
 
@@ -117,14 +117,14 @@
     <tr><td>12/12/2026</td><td>Ngôn ngữ</td><td></td><td>86 chuỗi mới của nhóm A đã dịch sang 46 ngôn ngữ và gộp vào app (tổng 349 chuỗi); 18 chuỗi không còn dùng đã gỡ. Đã xem bằng tiếng Việt: menu tạm dừng, trang Cheats và trang chi tiết game hiện đúng, chữ vừa khung. Các ngôn ngữ khác chưa được người bản xứ đọc lại; tiếng Odia là bản kém chắc nhất.</td></tr>
     <tr><td>12/12/2026</td><td>A2</td><td>Đoán bảng mã</td><td>Thử trên dữ liệu mẫu của 7 ngôn ngữ: Nhật 932, Trung giản thể 936, Trung phồn thể 950, Hàn 949, Nga 1251, Đức 1252 đều nhận đúng; tiếng Anh để mặc định.</td></tr>
     <tr><td>11/12/2026</td><td>Bản dựng</td><td></td><td>Bản Release cho máy thật dựng và liên kết được với cả ba thư viện (mkxp-z, libarchive, EasyRPG); thư viện dựng sẵn cho CI đã cập nhật và khớp nguồn. Chưa cài lên iPhone.</td></tr>
-    <tr><td>11/12/2026</td><td>A4</td><td>RPG Deck Demo (MV) với máy chủ giả Claude</td><td>Máy ảo: app gửi đúng yêu cầu (model claude-opus-5-5, định dạng JSON, có dự phòng khi bị từ chối) và đọc được trả lời; tên game trên màn hình Load đã đổi theo bản dịch trả về.</td></tr>
+    <tr><td>11/12/2026</td><td>A4</td><td>RPG Marker Demo (MV) với máy chủ giả Claude</td><td>Máy ảo: app gửi đúng yêu cầu (model claude-opus-5-5, định dạng JSON, có dự phòng khi bị từ chối) và đọc được trả lời; tên game trên màn hình Load đã đổi theo bản dịch trả về.</td></tr>
     <tr><td>11/12/2026</td><td>A4</td><td>The Adventure of a new life (MV), Brutal Oni Demo (XP), The Last Boarding Call (VX Ace) với bộ dịch giả lập</td><td>Máy ảo: phụ đề hiện ở đầu màn hình cho lời thoại của MV và XP; mở lại game MV thì menu tiêu đề được vẽ thẳng bằng bản dịch đã nhớ; cả ba game đều lưu được bản dịch theo ngôn ngữ đích.</td></tr>
     <tr><td>11/12/2026</td><td>A6</td><td>A Brief Tale (MV)</td><td>Máy ảo: cộng 5.000 vàng, đọc lại trong game đúng 5.000; liệt kê được 20 biến và 20 công tắc kèm tên.</td></tr>
     <tr><td>11/12/2026</td><td>A6</td><td>Brutal Oni Demo (XP), The Last Boarding Call (VX Ace)</td><td>Máy ảo: XP liệt kê 7 vật phẩm, 50 biến, 100 công tắc; đặt "Stairs key" lên 4 và đọc lại đúng 4. VX Ace liệt kê 100 biến, 100 công tắc; đặt biến 1 thành 9 và đọc lại đúng 9.</td></tr>
     <tr><td>11/12/2026</td><td>A6</td><td>Phantom Negative (2000)</td><td>Máy ảo: liệt kê 41 vật phẩm và các công tắc; đặt Potion lên 3 và biến 1 thành 42, đọc lại đúng. Trang Cheats và danh sách vật phẩm hiện đúng.</td></tr>
     <tr><td>11/12/2026</td><td>A5</td><td>The Last Boarding Call (VX Ace), Phantom Negative (2000), A Brief Tale (MV)</td><td>Máy ảo: thêm 8 nút phím hiện thành hai hàng không đè lên thanh tốc độ; lựa chọn còn nguyên khi mở lại game; bàn phím ảo và trang chọn nút hiện đúng trên cả ba bộ chạy. Phím gửi từ bàn phím Mac không tới được game trong máy ảo nên phần bàn phím rời chưa kết luận được.</td></tr>
     <tr><td>11/12/2026</td><td>A7</td><td>Khôi phục snapshot (Phantom Negative)</td><td>Máy ảo: thêm một save mới hơn rồi khôi phục snapshot cũ; save mới bị gỡ ở cả kho save lẫn thư mục game, và có sẵn một snapshot "Before a restore" chứa đủ hai save để hoàn tác. Danh sách snapshot trong trang chi tiết hiện đúng ảnh và giờ.</td></tr>
-    <tr><td>11/12/2026</td><td>A7</td><td>RPG Deck Demo (MV)</td><td>Máy ảo: lưu vào file 1 rồi chụp snapshot; có 2 file save và ảnh màn hình game.</td></tr>
+    <tr><td>11/12/2026</td><td>A7</td><td>RPG Marker Demo (MV)</td><td>Máy ảo: lưu vào file 1 rồi chụp snapshot; có 2 file save và ảnh màn hình game.</td></tr>
     <tr><td>11/12/2026</td><td>A7</td><td>Brutal Oni Demo (XP)</td><td>Máy ảo: chụp snapshot từ menu tạm dừng; có file save và ảnh màn hình game.</td></tr>
     <tr><td>11/12/2026</td><td>A7</td><td>Phantom Negative (2000)</td><td>Máy ảo: chụp snapshot từ menu tạm dừng; ảnh thu nhỏ đúng màn hình game, không dính các nút của app. Game chưa có save thì app báo "Save in the game first".</td></tr>
     <tr><td>11/12/2026</td><td>A2</td><td>Chuyển qua lại giữa hai bộ chạy</td><td>Máy ảo: chơi Phantom Negative (EasyRPG) rồi The Last Boarding Call (mkxp-z) trong cùng một lần mở app, và ngược lại; cả hai chiều đều vào game và thoát về thư viện bình thường.</td></tr>
@@ -139,7 +139,7 @@
     <tr><td>11/12/2026</td><td>A3</td><td>The Adventure of a new life (MV)</td><td>Máy ảo: bản vá bọc trong thư mục "Fix v2" với tên viết hoa khác (DATA/system.JSON) thay đúng file cũ, thêm được plugin mới, không sinh thư mục trùng. Bản vá không liên quan bị từ chối kèm thông báo.</td></tr>
     <tr><td>11/12/2026</td><td>A1</td><td>Akumu Oni EN.exe (XP), gói EXE của RPG Maker</td><td>Máy ảo: nhập thẳng từ file EXE tự giải nén, nhận đúng engine XP.</td></tr>
     <tr><td>11/12/2026</td><td>A1</td><td>Kiểm tra định dạng bằng dòng lệnh</td><td>Game mẫu đóng gói 7z (LZMA2, PPMd, BZip2, solid), tar.gz, tar.bz2, tar.xz, ISO, ZIP nén LZMA: nội dung giải nén trùng khớp bản gốc. Mẫu RAR4, RAR5, RAR nhiều phần, LHA và CAB tên tiếng Nhật của libarchive: đọc đúng. 7z và RAR mã hoá: báo "chưa hỗ trợ". ZIP nén Deflate64: không đọc được, báo hỏng.</td></tr>
-    <tr><td>11/12/2026</td><td>A1</td><td>RPG Deck Demo (MV), ZIP mã hoá AES</td><td>Máy ảo: hiện hộp nhập mật khẩu, nhập sai thì hỏi lại, nhập đúng thì game vào thư viện.</td></tr>
+    <tr><td>11/12/2026</td><td>A1</td><td>RPG Marker Demo (MV), ZIP mã hoá AES</td><td>Máy ảo: hiện hộp nhập mật khẩu, nhập sai thì hỏi lại, nhập đúng thì game vào thư viện.</td></tr>
     <tr><td>11/12/2026</td><td>A1</td><td>The Genesis Order demo (MV), 7z chia 4 phần</td><td>Máy ảo: chỉ chọn phần 2, app tự gom đủ 4 phần, nhập xong vào được New Game.</td></tr>
     <tr><td>11/12/2026</td><td>A1</td><td>格斗纹章 (VX), 7z tên tiếng Trung</td><td>Máy ảo: nhập xong lên màn hình tiêu đề, tên file tiếng Trung giữ đúng.</td></tr>
     <tr><td>11/12/2026</td><td>A1</td><td>The Adventure of a new life (MV), 7z solid tải từ itch.io</td><td>Máy ảo: nhập xong, vào game tới đoạn hội thoại có lựa chọn.</td></tr>
@@ -161,7 +161,7 @@
   </table></div>
 
   <h2 id="nhom-c">Nhóm C: engine ngoài RPG Maker</h2>
-  <p>Nhóm này mở rộng RPG Deck sang visual novel, chỉ nên làm khi nhóm A và B đã ổn.</p>
+  <p>Nhóm này mở rộng RPG Marker sang visual novel, chỉ nên làm khi nhóm A và B đã ổn.</p>
   <div class="scroll"><table>
     <tr><th>#</th><th>Engine</th><th>Cỡ</th><th>Trạng thái</th><th>Ghi chú</th></tr>
     <tr id="c1"><td class="id">C1</td><td>TyranoScript, HTML5, Twine, WebGAL</td><td class="size">Vừa</td><td><span class="badge todo">Chưa làm</span></td><td>Chạy trên nền web đang dùng cho MV và MZ.</td></tr>
@@ -178,11 +178,11 @@
     <li>Giao diện theo mùa và các trang trí tương tự.</li>
   </ul>
 
-  <h2 id="so-sanh">So sánh với RPG Deck</h2>
-  <p>RPG Deck hơn ở dung lượng (khoảng 56 MB so với 1,29 GB), đồng bộ save qua iCloud và 47 ngôn ngữ giao diện;
+  <h2 id="so-sanh">So sánh với RPG Marker</h2>
+  <p>RPG Marker hơn ở dung lượng (khoảng 56 MB so với 1,29 GB), đồng bộ save qua iCloud và 47 ngôn ngữ giao diện;
      ZScripter hơn ở số engine, định dạng nhập, dịch trong game và công cụ quanh save.</p>
   <div class="scroll"><table>
-    <tr><th>Hạng mục</th><th>RPG Deck 1.2.2</th><th>ZScripter có thêm</th></tr>
+    <tr><th>Hạng mục</th><th>RPG Marker 1.2.2</th><th>ZScripter có thêm</th></tr>
     <tr><td>Engine RPG Maker</td><td>XP, VX, VX Ace, MV, MZ</td><td>2000, 2003</td></tr>
     <tr><td>Engine khác</td><td>Không</td><td>Ren'Py, TyranoScript, HTML5, Twine, WebGAL, KiriKiri, ONScripter, khoảng 25 engine visual novel Nhật</td></tr>
     <tr><td>Nhập game</td><td>ZIP, thư mục, mở từ Tệp hoặc Safari</td><td>7z, RAR, TAR, ISO, LHA, file chia phần, EXE tự giải nén (Inno Setup, NSIS), APK và IPA, chuyển qua Wi-Fi, nhập từ web</td></tr>
@@ -197,7 +197,7 @@
   </table></div>
 
   <h2 id="zscripter">ZScripter</h2>
-  <p>ZScripter là trình chơi visual novel miễn phí, chạy hơn 30 engine và trùng toàn bộ 5 engine RPG Maker của RPG Deck.
+  <p>ZScripter là trình chơi visual novel miễn phí, chạy hơn 30 engine và trùng toàn bộ 5 engine RPG Maker của RPG Marker.
      Nguồn: <a href="https://apps.apple.com/us/app/id6782178844">trang App Store của ZScripter</a>.</p>
   <div class="scroll"><table>
     <tr><th>Thuộc tính</th><th>Giá trị</th></tr>

@@ -1,4 +1,4 @@
-# fastlane lanes for RPG Deck. Run from the repository root: `bundle exec fastlane <lane>`.
+# fastlane lanes for RPG Marker. Run from the repository root: `bundle exec fastlane <lane>`.
 # See fastlane/README.md for the one-time setup.
 
 default_platform(:ios)
