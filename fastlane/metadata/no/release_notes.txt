@@ -1,9 +1,9 @@
-Styr spillet med fingrene, og flere spill starter nå.
+RPG Maker 2000- og 2003-spill, flere måter å importere på og nye verktøy for spillene dine.
 
-• Berør selve spillet i XP-, VX- og VX Ace-spill laget for mus: trykk for å klikke, hold inne og dra, trykk med to fingre for å høyreklikke
-• «Skjul knapper» i pausemenyen huskes nå for hvert spill
-• Spill med introvideoer stopper ikke lenger på en svart skjerm
-• Flere eldre XP-spill starter og kan spilles
-• Spill som er zippet på kinesisk, koreansk eller europeisk Windows, importeres nå med filene intakte
-• Spilltitler på kinesisk og koreansk vises riktig i biblioteket
-• «Rapporter et problem» åpner nå en e-post til supportteamet vårt
+• Spill laget med RPG Maker 2000 og 2003 kan nå spilles
+• Importer 7z-, RAR-, TAR- og ISO-filer, arkiver som er delt opp i flere deler, og ZIP-filer med passord
+• Installer en oversettelsespatch eller en feilretting i et spill du allerede har importert; lagringene dine beholdes
+• Oversettelsestabeller laget med MTool (ManualTransFile.json) viser teksten i spillet på ditt språk
+• Øyeblikksbilder: ta vare på daterte kopier av lagringene dine og gå tilbake til en av dem, fra pausemenyen eller spillets detaljer
+• Juks i pausemenyen: gull, helbredelse, nivåer, gjenstander, variabler og brytere
+• Legg til opptil åtte ekstra taster som knapper for hvert spill, eller hent frem et skjermtastatur

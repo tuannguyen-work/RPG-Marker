@@ -1,9 +1,9 @@
-Pelaa koskettamalla, ja entistä useampi peli käynnistyy nyt.
+RPG Maker 2000- ja 2003-pelit, lisää tuontitapoja ja uusia työkaluja peleillesi.
 
-• Kosketa itse peliä hiirelle tehdyissä XP-, VX- ja VX Ace -peleissä: klikkaa napauttamalla, pidä painettuna ja vedä, kahden sormen napautus toimii hiiren oikeana painikkeena
-• Taukovalikon ”Kätke painikkeet” -valinta muistetaan nyt pelikohtaisesti
-• Introvideolla alkavat pelit eivät enää pysähdy mustaan näyttöön
-• Entistä useampi vanha XP-peli käynnistyy ja toimii
-• Kiinalaisessa, korealaisessa tai eurooppalaisessa Windowsissa ZIP-tiedostoksi pakatut pelit tuodaan nyt niin, että tiedostot säilyvät ehjinä
-• Kiinan- ja koreankieliset pelien nimet näkyvät oikein kirjastossa
-• ”Ilmoita ongelmasta” avaa nyt sähköpostiviestin tukitiimillemme
+• RPG Maker 2000- ja 2003-pelejä voi nyt pelata
+• Tuo 7z-, RAR-, TAR- ja ISO-tiedostoja, osiin jaettuja arkistoja ja salasanalla suojattuja ZIP-tiedostoja
+• Asenna käännöspaikkaus tai korjaus peliin, jonka olet jo tuonut; tallennuksesi säilyvät
+• MTool-ohjelmalla tehdyt käännöstaulukot (ManualTransFile.json) näyttävät pelin tekstin omalla kielelläsi
+• Tilannevedokset: säilytä päivättyjä kopioita tallennuksistasi ja palaa johonkin niistä taukovalikosta tai pelin tiedoista
+• Huijaukset taukovalikossa: kulta, parantaminen, tasot, esineet, muuttujat ja kytkimet
+• Lisää kuhunkin peliin enintään kahdeksan lisänäppäintä painikkeiksi tai avaa näyttönäppäimistö

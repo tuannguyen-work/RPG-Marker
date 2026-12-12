@@ -1,9 +1,9 @@
-Igraj z dotikom, zdaj pa se zažene tudi več iger.
+Igre RPG Maker 2000 in 2003, več načinov uvoza in nova orodja za tvoje igre.
 
-• Dotakni se same igre v igrah XP, VX in VX Ace, narejenih za miško: tapni za klik, pridrži in povleci, tapni z dvema prstoma za desni klik
-• Možnost „Skrij gumbe“ v meniju za premor se zdaj zapomni za vsako igro posebej
-• Igre z uvodnimi videoposnetki se ne ustavijo več na črnem zaslonu
-• Več starejših iger XP se zažene in deluje
-• Igre, stisnjene v ZIP v kitajskem, korejskem ali evropskem sistemu Windows, se zdaj uvozijo z nepoškodovanimi datotekami
-• Naslovi iger v kitajščini in korejščini so v knjižnici prikazani pravilno
-• „Prijavi težavo“ zdaj odpre e-poštno sporočilo naši ekipi za podporo
+• Zdaj lahko igraš tudi igre, narejene z RPG Maker 2000 in 2003
+• Uvozi datoteke 7z, RAR, TAR in ISO, arhive v več delih in datoteke ZIP z geslom
+• Čez že uvoženo igro namesti popravek s prevodom ali popravek napak; tvoje shranjene igre se ohranijo
+• Prevodne tabele, ustvarjene z orodjem MTool (ManualTransFile.json), prikažejo besedilo igre v tvojem jeziku
+• Posnetki stanja: hrani kopije shranjenih iger z datumom in se vrni na eno od njih, iz menija za premor ali iz podrobnosti igre
+• Goljufije v meniju za premor: zlato, zdravljenje, stopnje, predmeti, spremenljivke in stikala
+• Vsaki igri dodaj do osem dodatnih tipk kot gumbe ali odpri tipkovnico na zaslonu

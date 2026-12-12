@@ -1,9 +1,9 @@
-Main dengan sentuhan, dan makin banyak game yang bisa dijalankan.
+Game RPG Maker 2000 dan 2003, lebih banyak cara mengimpor, dan alat baru untuk gamemu.
 
-• Sentuh langsung gamenya di game XP, VX, dan VX Ace yang dibuat untuk mouse: ketuk untuk klik, tahan lalu seret, ketuk dengan dua jari untuk klik kanan
-• "Sembunyikan Kontrol" di menu jeda kini diingat untuk tiap game
-• Game dengan video pembuka tidak lagi berhenti di layar hitam
-• Makin banyak game XP lama yang bisa dijalankan dan dimainkan
-• Game yang dikompres ke ZIP di Windows berbahasa Mandarin, Korea, atau Eropa kini diimpor dengan file yang utuh
-• Judul game berbahasa Mandarin dan Korea tampil dengan benar di perpustakaan
-• "Laporkan Masalah" kini membuka email ke tim dukungan kami
+• Game RPG Maker 2000 dan 2003 kini bisa dimainkan
+• Impor file 7z, RAR, TAR, dan ISO, arsip yang terbagi menjadi beberapa bagian, serta file ZIP dengan kata sandi
+• Terapkan patch terjemahan atau perbaikan ke game yang sudah kamu impor; data simpananmu tetap ada
+• Tabel terjemahan yang dibuat dengan MTool (ManualTransFile.json) menampilkan teks game dalam bahasamu
+• Snapshot: simpan salinan bertanggal dari data simpananmu dan kembali ke salah satunya, lewat menu jeda atau detail game
+• Cheat di menu jeda: emas, penyembuhan, level, item, variabel, dan switch
+• Tambahkan hingga delapan tombol papan ketik sebagai tombol ekstra di layar untuk tiap game, atau tampilkan papan ketik di layar

@@ -1,9 +1,9 @@
-Joga com toques no ecrã, e agora arrancam mais jogos.
+Jogos de RPG Maker 2000 e 2003, mais formas de importar e novas ferramentas para os teus jogos.
 
-• Toca diretamente no jogo nos jogos XP, VX e VX Ace feitos para rato: toca para clicar, mantém premido e arrasta, toca com dois dedos para clicar com o botão direito
-• A opção «Ocultar controlos» do menu de pausa fica agora memorizada para cada jogo
-• Os jogos com vídeos de introdução já não ficam parados num ecrã preto
-• Mais jogos XP antigos arrancam e funcionam
-• Os jogos comprimidos em ZIP num Windows em chinês, em coreano ou numa língua europeia são agora importados com os ficheiros intactos
-• Os títulos de jogos em chinês e coreano aparecem corretamente na biblioteca
-• «Comunicar um problema» abre agora um e-mail para a nossa equipa de suporte
+• Os jogos de RPG Maker 2000 e 2003 já funcionam
+• Importa ficheiros 7z, RAR, TAR e ISO, arquivos divididos em partes e ficheiros ZIP com palavra-passe
+• Aplica um patch de tradução ou uma correção a um jogo que já importaste; os teus jogos guardados mantêm-se
+• As tabelas de tradução criadas com o MTool (ManualTransFile.json) mostram o texto do jogo na tua língua
+• Instantâneos: mantém cópias datadas dos teus jogos guardados e volta a uma delas, a partir do menu de pausa ou dos detalhes do jogo
+• Batotas no menu de pausa: ouro, cura, níveis, itens, variáveis e switches
+• Adiciona até oito teclas extra como botões para cada jogo, ou abre um teclado no ecrã

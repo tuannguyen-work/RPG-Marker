@@ -1,9 +1,9 @@
-Per Touch spielen – und mehr Spiele starten jetzt.
+Spiele für RPG Maker 2000 und 2003, mehr Importmöglichkeiten und neue Werkzeuge für deine Spiele.
 
-• In mausgesteuerten Spielen für XP, VX und VX Ace direkt ins Spiel tippen: Tippen zum Klicken, Halten und Ziehen, Tippen mit zwei Fingern für den Rechtsklick
-• „Tasten ausblenden“ im Pausenmenü wird jetzt für jedes Spiel gespeichert
-• Spiele mit Intro-Videos bleiben nicht mehr bei einem schwarzen Bildschirm hängen
-• Mehr ältere XP-Spiele starten und laufen
-• Spiele, die unter einem chinesischen, koreanischen oder europäischen Windows gezippt wurden, werden jetzt mit intakten Dateien importiert
-• Spieltitel auf Chinesisch und Koreanisch werden in der Bibliothek richtig angezeigt
-• „Problem melden“ öffnet jetzt eine E-Mail an unser Support-Team
+• Mit RPG Maker 2000 und 2003 erstellte Spiele laufen jetzt
+• 7z-, RAR-, TAR- und ISO-Dateien, mehrteilige Archive und ZIP-Dateien mit Passwort importieren
+• Einen Übersetzungspatch oder eine Fehlerbehebung auf ein bereits importiertes Spiel anwenden; deine Spielstände bleiben erhalten
+• Mit MTool erstellte Übersetzungstabellen (ManualTransFile.json) zeigen den Text eines Spiels in deiner Sprache an
+• Schnappschüsse: Kopien deiner Spielstände mit Datum aufbewahren und zu einer davon zurückkehren, über das Pausenmenü oder die Details des Spiels
+• Cheats im Pausenmenü: Gold, Heilung, Level, Gegenstände, Variablen und Schalter
+• Bis zu acht zusätzliche Tastaturtasten pro Spiel als Bildschirmtasten hinzufügen oder eine Bildschirmtastatur einblenden

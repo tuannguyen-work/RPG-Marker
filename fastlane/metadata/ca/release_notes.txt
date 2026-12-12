@@ -1,9 +1,9 @@
-Juga tocant la pantalla, i ara s'inicien més jocs.
+Jocs d'RPG Maker 2000 i 2003, més maneres d'importar i eines noves per als teus jocs.
 
-• Toca directament el joc als jocs d'XP, VX i VX Ace pensats per al ratolí: toca per fer clic, mantén premut i arrossega, toca amb dos dits per fer clic amb el botó dret
-• L'opció «Amaga els controls» del menú de pausa ara es recorda per a cada joc
-• Els jocs amb vídeos d'introducció ja no es queden en una pantalla negra
-• S'inicien i funcionen més jocs antics d'XP
-• Els jocs comprimits en ZIP en un Windows en xinès, en coreà o en una llengua europea ara s'importen amb els fitxers intactes
-• Els títols de jocs en xinès i coreà es mostren correctament a la biblioteca
-• «Informa d'un problema» ara obre un correu adreçat al nostre equip de suport
+• Ara pots jugar als jocs d'RPG Maker 2000 i 2003
+• Importa fitxers 7z, RAR, TAR i ISO, arxius dividits en parts i fitxers ZIP amb contrasenya
+• Aplica un pedaç de traducció o una correcció a un joc que ja hagis importat; les teves partides desades es conserven
+• Les taules de traducció creades amb MTool (ManualTransFile.json) mostren el text del joc en la teva llengua
+• Instantànies: guarda còpies amb data de les teves partides desades i recupera'n una, des del menú de pausa o des dels detalls del joc
+• Trucs al menú de pausa: or, curació, nivells, objectes, variables i interruptors
+• Afegeix fins a vuit tecles addicionals com a botons per a cada joc, o mostra un teclat en pantalla

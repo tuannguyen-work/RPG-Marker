@@ -1,9 +1,9 @@
-Játssz érintéssel, és mostantól több játék is elindul.
+RPG Maker 2000 és 2003 játékok, több importálási lehetőség és új eszközök a játékaidhoz.
 
-• Érintsd meg magát a játékot az egérhez készült XP, VX és VX Ace játékokban: koppints a kattintáshoz, tartsd lenyomva és húzd, koppints két ujjal a jobb gombos kattintáshoz
-• A szünetmenü „Gombok elrejtése” beállítását az app mostantól játékonként megjegyzi
-• A bevezető videót tartalmazó játékok már nem akadnak el fekete képernyőn
-• Több régebbi XP játék elindul és játszható
-• A kínai, koreai vagy európai Windowson ZIP-be csomagolt játékok fájljai mostantól épségben importálódnak
-• A kínai és koreai játékcímek helyesen jelennek meg a könyvtárban
-• A „Probléma jelentése” mostantól e-mailt nyit a támogatási csapatunknak
+• Mostantól az RPG Maker 2000 és 2003 játékok is játszhatók
+• Importálj 7z-, RAR-, TAR- és ISO-fájlokat, többrészes archívumokat és jelszóval védett ZIP-fájlokat
+• Telepíts fordítási patchet vagy javítást egy már importált játékra; a mentéseid megmaradnak
+• Az MTool programmal készült fordítási táblák (ManualTransFile.json) a te nyelveden jelenítik meg a játék szövegét
+• Pillanatképek a szünetmenüben és a játék részleteinél: őrizz meg dátumozott másolatokat a mentéseidről, és térj vissza bármelyikhez
+• Csalások a szünetmenüben: arany, gyógyítás, szintek, tárgyak, változók és kapcsolók
+• Adj hozzá játékonként legfeljebb nyolc további billentyűt gombként, vagy hívd elő a képernyő-billentyűzetet

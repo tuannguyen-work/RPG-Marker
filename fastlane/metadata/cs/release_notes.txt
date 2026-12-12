@@ -1,9 +1,9 @@
-Hrajte dotykem, a navíc se teď spustí více her.
+Hry z RPG Maker 2000 a 2003, další způsoby importu a nové nástroje pro vaše hry.
 
-• Dotýkejte se přímo hry ve hrách XP, VX a VX Ace vytvořených pro myš: klepnutím kliknete, podržením a tažením přetahujete, klepnutím dvěma prsty kliknete pravým tlačítkem
-• Volba „Skrýt tlačítka“ v nabídce pauzy se teď pamatuje pro každou hru zvlášť
-• Hry s úvodními videi se už nezastaví na černé obrazovce
-• Více starších her XP se spustí a dá se hrát
-• Hry zabalené do souboru ZIP v čínských, korejských nebo evropských Windows se teď importují s neporušenými soubory
-• Názvy her v čínštině a korejštině se v knihovně zobrazují správně
-• „Nahlásit problém“ teď otevře e-mail našemu týmu podpory
+• Teď se dají hrát i hry vytvořené v RPG Maker 2000 a 2003
+• Importujte soubory 7z, RAR, TAR a ISO, archivy rozdělené na části i soubory ZIP chráněné heslem
+• Použijte patch s překladem nebo opravu na hru, kterou už máte importovanou; vaše uložené pozice zůstanou zachovány
+• Překladové tabulky vytvořené nástrojem MTool (ManualTransFile.json) zobrazí texty hry ve vašem jazyce
+• Snímky: uchovávejte si kopie uložených pozic s datem a vraťte se k některé z nich – z nabídky pauzy nebo z podrobností hry
+• Cheaty v nabídce pauzy: zlato, léčení, úrovně, předměty, proměnné a přepínače
+• Ke každé hře si přidejte až osm dalších kláves jako tlačítka nebo si zobrazte klávesnici na displeji

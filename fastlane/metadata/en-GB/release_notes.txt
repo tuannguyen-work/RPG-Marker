@@ -1,9 +1,9 @@
-Play by touch, and more games now start.
+RPG Maker 2000 and 2003 games, more ways to import, and new tools for your games.
 
-• Touch the game itself in XP, VX and VX Ace games made for the mouse: tap to click, hold and drag, tap with two fingers to right-click
-• "Hide Controls" in the pause menu is now remembered for each game
-• Games with intro videos no longer stop at a black screen
-• More older XP games start and play
-• Games zipped on Chinese, Korean or European Windows now import with their files intact
-• Game titles in Chinese and Korean show correctly in the library
-• Report a Problem now opens an email to our support team
+• RPG Maker 2000 and 2003 games now play
+• Import 7z, RAR, TAR and ISO files, archives split into parts, and ZIP files with a password
+• Apply a translation patch or a fix to a game you have already imported; your saves are kept
+• Translation tables made with MTool (ManualTransFile.json) show a game's text in your language
+• Snapshots: keep dated copies of your saves and go back to one, from the pause menu or the game's details
+• Cheats in the pause menu: gold, healing, levels, items, variables and switches
+• Add up to eight extra keys as buttons for each game, or bring up an on-screen keyboard

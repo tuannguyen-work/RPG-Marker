@@ -1,9 +1,9 @@
-Chơi bằng thao tác chạm, và giờ có thêm nhiều game chạy được.
+Chơi được game RPG Maker 2000 và 2003, thêm nhiều cách nhập game, và công cụ mới cho game của bạn.
 
-• Chạm trực tiếp lên màn hình trong các game XP, VX và VX Ace được làm để chơi bằng chuột: chạm để nhấp chuột, giữ rồi kéo, chạm bằng hai ngón tay để nhấp chuột phải
-• "Ẩn các nút" trong menu tạm dừng giờ được ghi nhớ riêng cho từng game
-• Game có video mở đầu không còn dừng ở màn hình đen
-• Thêm nhiều game XP đời cũ khởi động và chơi được
-• Game được nén ZIP trên Windows tiếng Trung, tiếng Hàn hoặc các ngôn ngữ châu Âu giờ được nhập với các tệp còn nguyên vẹn
-• Tên game tiếng Trung và tiếng Hàn hiển thị đúng trong thư viện
-• "Báo cáo sự cố" giờ mở email gửi đến nhóm hỗ trợ của chúng tôi
+• Game RPG Maker 2000 và 2003 giờ đã chơi được
+• Nhập tệp 7z, RAR, TAR và ISO, tệp nén chia nhiều phần, và tệp ZIP có mật khẩu
+• Áp dụng bản vá ngôn ngữ hoặc bản sửa lỗi lên game đã nhập; bản lưu của bạn được giữ nguyên
+• Bảng dịch tạo bằng MTool (ManualTransFile.json) hiển thị chữ trong game bằng ngôn ngữ của bạn
+• Bản chụp: giữ các bản sao có ngày giờ của bản lưu và quay lại một bản bất kỳ, từ menu tạm dừng hoặc trang chi tiết game
+• Cheat trong menu tạm dừng: vàng, hồi phục, cấp độ, vật phẩm, biến và công tắc
+• Thêm tối đa tám phím làm nút riêng cho từng game, hoặc mở bàn phím trên màn hình

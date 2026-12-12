@@ -1,9 +1,9 @@
-Jouez en touchant l’écran, et davantage de jeux se lancent désormais.
+Les jeux RPG Maker 2000 et 2003, davantage de façons d’importer et de nouveaux outils pour vos jeux.
 
-• Touchez directement le jeu dans les jeux XP, VX et VX Ace conçus pour la souris : touchez pour cliquer, maintenez et faites glisser, touchez à deux doigts pour un clic droit
-• L’option « Masquer les commandes » du menu pause est désormais mémorisée pour chaque jeu
-• Les jeux avec des vidéos d’introduction ne restent plus bloqués sur un écran noir
-• Davantage d’anciens jeux XP se lancent et fonctionnent
-• Les jeux compressés en ZIP sous un Windows chinois, coréen ou européen s’importent désormais avec leurs fichiers intacts
-• Les titres de jeux en chinois et en coréen s’affichent correctement dans la bibliothèque
-• « Signaler un problème » ouvre désormais un e-mail adressé à notre équipe d’assistance
+• Les jeux RPG Maker 2000 et 2003 sont désormais jouables
+• Importez des fichiers 7z, RAR, TAR et ISO, des archives en plusieurs parties et des fichiers ZIP protégés par mot de passe
+• Appliquez un patch de traduction ou un correctif à un jeu déjà importé ; vos sauvegardes sont conservées
+• Les tables de traduction créées avec MTool (ManualTransFile.json) affichent le texte du jeu dans votre langue
+• Instantanés : conservez des copies datées de vos sauvegardes et revenez à l’une d’elles, depuis le menu pause ou les détails du jeu
+• Triche dans le menu pause : or, soins, niveaux, objets, variables et interrupteurs
+• Ajoutez jusqu’à huit touches supplémentaires sous forme de boutons pour chaque jeu, ou affichez un clavier à l’écran

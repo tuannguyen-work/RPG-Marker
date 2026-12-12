@@ -1,9 +1,9 @@
-Speel door het scherm aan te raken, en er starten nu meer games.
+RPG Maker 2000- en 2003-games, meer manieren om te importeren en nieuwe tools voor je games.
 
-• Raak de game zelf aan in XP-, VX- en VX Ace-games die voor de muis zijn gemaakt: tik om te klikken, houd ingedrukt en sleep, tik met twee vingers om te rechtsklikken
-• 'Verberg knoppen' in het pauzemenu wordt nu per game onthouden
-• Games met introvideo's blijven niet meer hangen op een zwart scherm
-• Meer oudere XP-games starten en zijn speelbaar
-• Games die zijn gezipt op een Chinese, Koreaanse of Europese versie van Windows, worden nu met intacte bestanden geïmporteerd
-• Gametitels in het Chinees en Koreaans worden correct weergegeven in de bibliotheek
-• 'Meld een probleem' opent nu een e-mail aan ons supportteam
+• RPG Maker 2000- en 2003-games zijn nu speelbaar
+• Importeer 7z-, RAR-, TAR- en ISO-bestanden, in delen gesplitste archieven en ZIP-bestanden met een wachtwoord
+• Pas een vertaalpatch of een fix toe op een game die je al hebt geïmporteerd; je saves blijven behouden
+• Vertaaltabellen die met MTool zijn gemaakt (ManualTransFile.json) tonen de tekst van een game in jouw taal
+• Snapshots: bewaar kopieën van je saves met datum en ga terug naar een ervan, via het pauzemenu of de details van de game
+• Cheats in het pauzemenu: goud, genezing, levels, voorwerpen, variabelen en schakelaars
+• Voeg per game tot acht extra toetsen toe als knoppen, of toon een toetsenbord op het scherm

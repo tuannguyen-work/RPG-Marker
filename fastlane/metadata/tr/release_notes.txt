@@ -1,9 +1,9 @@
-Dokunarak oyna; artık daha fazla oyun açılıyor.
+RPG Maker 2000 ve 2003 oyunları, daha fazla içe aktarma yolu ve oyunların için yeni araçlar.
 
-• Fare için yapılmış XP, VX ve VX Ace oyunlarında doğrudan oyunun kendisine dokun: tıklamak için dokun, basılı tutup sürükle, sağ tıklamak için iki parmakla dokun
-• Duraklatma menüsündeki "Kontrolleri Gizle" seçimin artık her oyun için ayrı ayrı hatırlanıyor
-• Giriş videosu olan oyunlar artık siyah ekranda takılıp kalmıyor
-• Daha fazla eski XP oyunu açılıyor ve oynanabiliyor
-• Çince, Korece veya Avrupa dillerindeki Windows'ta ZIP olarak sıkıştırılan oyunlar artık dosyaları bozulmadan içe aktarılıyor
-• Çince ve Korece oyun adları kütüphanede doğru görünüyor
-• "Sorun Bildir" artık destek ekibimize gönderilecek bir e-posta açıyor
+• RPG Maker 2000 ve 2003 oyunları artık oynanabiliyor
+• 7z, RAR, TAR ve ISO dosyalarını, parçalara bölünmüş arşivleri ve parolalı ZIP dosyalarını içe aktar
+• Daha önce içe aktardığın bir oyuna çeviri yaması veya düzeltme uygula; kayıtların korunur
+• MTool ile oluşturulan çeviri tabloları (ManualTransFile.json) oyunun metnini senin dilinde gösterir
+• Anlık Görüntüler: duraklatma menüsünden veya oyunun ayrıntılarından kayıtlarının tarihli kopyalarını sakla ve istediğine geri dön
+• Duraklatma menüsünde hileler: altın, iyileştirme, seviyeler, eşyalar, değişkenler ve anahtarlar
+• Her oyuna düğme olarak en fazla sekiz ekstra tuş ekle veya ekran klavyesini aç

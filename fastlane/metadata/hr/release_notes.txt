@@ -1,9 +1,9 @@
-Igraj dodirom, a sada se pokreće i više igara.
+Igre RPG Maker 2000 i 2003, više načina uvoza i novi alati za tvoje igre.
 
-• Dodiruj samu igru u igrama XP, VX i VX Ace napravljenima za miš: dodirni za klik, drži i povuci, dodirni s dva prsta za desni klik
-• Opcija „Sakrij tipke” u izborniku pauze sada se pamti za svaku igru zasebno
-• Igre s uvodnim videozapisima više ne staju na crnom zaslonu
-• Više starijih igara XP pokreće se i može se igrati
-• Igre zapakirane u ZIP na kineskom, korejskom ili europskom Windowsu sada se uvoze s neoštećenim datotekama
-• Naslovi igara na kineskom i korejskom ispravno se prikazuju u biblioteci
-• „Prijavi problem” sada otvara e-poruku našem timu za podršku
+• Igre izrađene u alatima RPG Maker 2000 i 2003 sada se mogu igrati
+• Uvezi 7z, RAR, TAR i ISO datoteke, arhive podijeljene na dijelove i ZIP datoteke s lozinkom
+• Primijeni zakrpu s prijevodom ili ispravak na već uvezenu igru; tvoje spremljene pozicije ostaju sačuvane
+• Tablice prijevoda izrađene alatom MTool (ManualTransFile.json) prikazuju tekst igre na tvom jeziku
+• Snimke: čuvaj kopije spremljenih pozicija s datumom i vrati se na neku od njih, iz izbornika pauze ili iz detalja igre
+• Varalice u izborniku pauze: zlato, liječenje, razine, predmeti, varijable i prekidači
+• Za svaku igru dodaj do osam tipki tipkovnice kao dodatne tipke na zaslonu ili otvori tipkovnicu na zaslonu
