@@ -191,28 +191,28 @@ struct GuideArticleView: View {
 
 private struct ImportArticle: View {
     var body: some View {
-        GuideStep(number: 1, title: "Get the PC version", text: "Download the **Windows** version of an RPG Maker game you own, from the creator's page or a store like itch.io. It usually comes as a ZIP file.") {
+        GuideStep(number: 1, title: "Get the PC version", text: "Download the **Windows** version of an RPG Maker game you own, from the creator's page or a store like itch.io. It usually comes as a ZIP, 7z or RAR file.") {
             ZipContentsDiagram()
         }
-        GuideStep(number: 2, title: "Save it to Files", text: "Keep the ZIP in the Files app, in **On My iPhone** or **iCloud Drive**. Safari saves downloads to the **Downloads** folder.") {
+        GuideStep(number: 2, title: "Save it to Files", text: "Keep the file in the Files app, in **On My iPhone** or **iCloud Drive**. Safari saves downloads to the **Downloads** folder.") {
             FilesDiagram()
         }
-        GuideStep(number: 3, title: "Import it", text: "In the Library, tap **+** and choose the ZIP, or the game's folder if it's already extracted. The engine is detected for you.") {
+        GuideStep(number: 3, title: "Import it", text: "In the Library, tap **+** and choose the file, or the game's folder if it's already extracted. The engine is detected for you.") {
             ImportFlowDiagram()
         }
         GuideStep(number: 4, title: "Play", text: "Tap the game's card. It opens full screen in landscape, with on-screen buttons.") {
             PlayDiagram()
                 .environment(\.layoutDirection, .leftToRight) // gamepads are never mirrored
         }
-        GuideTip(text: "You can also open a ZIP from Files or Safari: tap **Share**, then choose this app.", systemImage: "square.and.arrow.up")
-        GuideTip(text: "7z and RAR files can't be imported yet. Extract them with another app first, then import the folder.")
+        GuideTip(text: "You can also open the file from Files or Safari: tap **Share**, then choose this app.", systemImage: "square.and.arrow.up")
+        GuideTip(text: "ZIP, 7z, RAR, TAR and ISO files all work. If an archive comes in several parts, select all the parts together.")
     }
 }
 
 private struct EnginesArticle: View {
     var body: some View {
         GuideSection(title: "Supported") {
-            Text("RPG Maker **XP**, **VX**, **VX Ace**, **MV** and **MZ** games made for Windows. Look inside the game's folder for these files:")
+            Text("RPG Maker **2000**, **2003**, **XP**, **VX**, **VX Ace**, **MV** and **MZ** games made for Windows. Look inside the game's folder for these files:")
                 .font(Theme.Fonts.body)
                 .foregroundStyle(Theme.Colors.textSecondary)
             EngineFilesDiagram()
@@ -233,7 +233,7 @@ private struct ControlsArticle: View {
                 .frame(maxWidth: .infinity)
                 .padding(.vertical, 6)
             GuideRow(systemImage: "1.circle.fill", title: "Direction pad", text: "Move and pick menu items. Slide your thumb between arrows; corners move diagonally.")
-            GuideRow(systemImage: "2.circle.fill", title: "Turbo / Dash", text: "MV and MZ: tap to play at 3× speed. XP, VX and VX Ace: hold while moving to run.")
+            GuideRow(systemImage: "2.circle.fill", title: "Turbo / Dash", text: "MV and MZ: tap to play at 3× speed. XP, VX and VX Ace: hold while moving to run. 2000 and 2003: the Shift key.")
             GuideRow(systemImage: "3.circle.fill", title: "A · Confirm", text: "Talk, open chests, select.")
             GuideRow(systemImage: "4.circle.fill", title: "B · Cancel", text: "Go back. In many games it also opens the menu.")
             GuideRow(systemImage: "5.circle.fill", title: "Menu", text: "Opens the game's main menu.")
@@ -274,8 +274,8 @@ private struct TroubleshootingArticle: View {
     var body: some View {
         GuideSection(title: "Importing") {
             FAQItem(question: "“This game is missing its image files”", answer: "You picked the game's editor project, not the finished game. Download the playable release from the creator.")
-            FAQItem(question: "“No RPG Maker game was found”", answer: "Check the engine list in Which Games Work. RPG Maker 2000 and 2003 games aren't supported yet. Some downloads contain an installer (.exe) rather than the game; those can't be opened on iPhone.")
-            FAQItem(question: "7z or RAR file won't import", answer: "Only ZIP files and folders can be imported for now. Extract the archive with another app, then import the folder.")
+            FAQItem(question: "“No RPG Maker game was found”", answer: "Check the engine list in Which Games Work. Some downloads contain an installer (.exe) rather than the game; those can't be opened on iPhone, unless the installer is the self-extracting package RPG Maker itself makes.")
+            FAQItem(question: "An archive in parts or with a password won't import", answer: "Select all the parts of a split archive together when importing. A ZIP with a password asks for it. A 7z or RAR file with a password has to be extracted with another app first; then import the folder.")
             FAQItem(question: "Import is slow", answer: "Big games can be several gigabytes. Keep the app open until the import finishes.")
         }
         GuideSection(title: "Playing") {

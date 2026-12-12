@@ -70,6 +70,82 @@
   let speed = 1;
   let paused = false;
 
+  // ---- Translation table (original text → translation), swapped in as the game draws text ----
+  const textTable = new Map(Object.entries(window.__QP_TEXT__ || {}));
+  // Live translation: text drawn without a translation is reported to the app once, which
+  // translates it and hands the result back through addTranslations().
+  const liveText = !!window.__QP_LIVE__;
+  const reportedText = new Set();
+  function reportText(raw, converted, isMessage) {
+    if (!liveText || typeof raw !== "string" || raw.length < 2 || reportedText.size > 20000) return;
+    const key = (isMessage ? "m" : "t") + raw;
+    if (reportedText.has(key)) return;
+    reportedText.add(key);
+    post({ op: "text", raw: raw, converted: typeof converted === "string" ? converted : null, message: !!isMessage });
+  }
+  function addTranslations(entries) {
+    for (const [raw, translation] of Object.entries(entries || {})) textTable.set(raw, translation);
+  }
+
+  // One line or label, as it is in the table.
+  function translateLine(text) {
+    if (typeof text !== "string" || text === "") return text;
+    const hit = textTable.get(text);
+    if (hit !== undefined) return hit;
+    const trimmed = text.trim();
+    if (trimmed !== text && trimmed !== "") {
+      const inner = textTable.get(trimmed);
+      if (inner !== undefined) return text.replace(trimmed, () => inner);
+    }
+    return text;
+  }
+
+  // A message: the whole block when the table has it, otherwise line by line.
+  function translateBlock(text) {
+    if (typeof text !== "string" || text === "") return text;
+    const body = text.replace(/\n+$/, "");
+    const tail = text.slice(body.length);
+    const hit = textTable.get(body);
+    if (hit !== undefined) return hit + tail;
+    if (body.indexOf("\n") < 0) return translateLine(body) + tail;
+    return body.split("\n").map(translateLine).join("\n") + tail;
+  }
+
+  let textHooksInstalled = false;
+  function installTextHooks() {
+    if (textHooksInstalled) return;
+    textHooksInstalled = true;
+    // Messages, choices, help texts and everything else drawn with control codes.
+    if (window.Window_Base && typeof Window_Base.prototype.convertEscapeCharacters === "function") {
+      const convert = Window_Base.prototype.convertEscapeCharacters;
+      Window_Base.prototype.convertEscapeCharacters = function (text) {
+        const translated = translateBlock(text);
+        const converted = convert.call(this, translated);
+        if (liveText && translated === text) {
+          reportText(text, converted, !!window.Window_Message && this instanceof Window_Message);
+        }
+        return converted;
+      };
+    }
+    // Plain labels: menu commands, names, terms.
+    if (window.Bitmap && typeof Bitmap.prototype.drawText === "function") {
+      const drawText = Bitmap.prototype.drawText;
+      Bitmap.prototype.drawText = function (text, ...rest) {
+        if (typeof text !== "string") return drawText.call(this, text, ...rest);
+        const translated = translateLine(text);
+        // Messages are drawn one character at a time through here; only whole labels are reported.
+        if (liveText && translated === text && text.length > 1) reportText(text, null, false);
+        return drawText.call(this, translated, ...rest);
+      };
+      const measure = Bitmap.prototype.measureTextWidth;
+      if (typeof measure === "function") {
+        Bitmap.prototype.measureTextWidth = function (text) {
+          return measure.call(this, typeof text === "string" ? translateLine(text) : text);
+        };
+      }
+    }
+  }
+
   // Called by the app right after rpg_managers.js / rmmz_managers.js is evaluated.
   function patchEngine() {
     if (window.StorageManager && typeof StorageManager.forageKey === "function") {
@@ -128,6 +204,14 @@
         };
       }
     }
+    if ((textTable.size > 0 || liveText) && window.SceneManager && typeof SceneManager.run === "function") {
+      // The window classes and the plugins load after this point; hook text when the game starts.
+      const run = SceneManager.run;
+      SceneManager.run = function () {
+        installTextHooks();
+        return run.apply(this, arguments);
+      };
+    }
     if (window.WebAudio && typeof WebAudio.prototype._onXhrLoad === "function") {
       // MV: audio the app converted from Ogg to WAV carries its loop points in response headers.
       const onXhrLoad = WebAudio.prototype._onXhrLoad;
@@ -163,7 +247,7 @@
     }
   }
 
-  window.__qp = { patchEngine, setSpeed, setPaused, key };
+  window.__qp = { patchEngine, setSpeed, setPaused, key, addTranslations };
 
   // Report the game's resolution so the app can tell whether its controls cover the game.
   let reportedSize = "";

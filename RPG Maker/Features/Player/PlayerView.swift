@@ -13,6 +13,8 @@ struct PlayerView: View {
     @State var viewModel: PlayerViewModel
     @Environment(\.dismiss) private var dismiss
     @Environment(\.scenePhase) private var scenePhase
+    /// Game controllers and a hardware keyboard, while the game is on screen.
+    @State private var externalInput: ExternalInput?
     @AppStorage(PreferenceKey.hasSeenControlsGuide) private var hasSeenControlsGuide = false
 
     var body: some View {
@@ -32,7 +34,7 @@ struct PlayerView: View {
 
             if viewModel.session != nil && viewModel.showsControls {
                 GeometryReader { geometry in
-                    VirtualGamepadView(coversGame: coversGame(in: geometry.size)) { button, isPressed in
+                    VirtualGamepadView(coversGame: coversGame(in: geometry.size), extraKeys: viewModel.extraKeys) { button, isPressed in
                         viewModel.handle(button, isPressed: isPressed)
                     }
                 }
@@ -49,6 +51,21 @@ struct PlayerView: View {
                 .environment(\.layoutDirection, .leftToRight) // callouts follow the unmirrored gamepad
             }
 
+            if let translator = viewModel.translator, !viewModel.isPaused {
+                TranslationCaptionView(translator: translator, onDevice: viewModel.onDeviceTranslation)
+            }
+
+            if viewModel.showsKeyboard && !viewModel.isPaused && viewModel.session != nil {
+                OnScreenKeyboardView { key, isPressed in
+                    viewModel.handle(.key(key), isPressed: isPressed)
+                } onClose: {
+                    viewModel.showsKeyboard = false
+                }
+                .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .bottom)
+                .padding(.bottom, 6)
+                .transition(.move(edge: .bottom).combined(with: .opacity))
+            }
+
             if viewModel.isPaused {
                 PauseMenu(viewModel: viewModel) {
                     Task {
@@ -57,12 +74,79 @@ struct PlayerView: View {
                     }
                 }
             }
+
+            if let toast = viewModel.toast {
+                GameToastView(toast: toast)
+                    .frame(maxHeight: .infinity, alignment: .top)
+                    .padding(.top, 12)
+                    .transition(.move(edge: .top).combined(with: .opacity))
+            }
         }
         .statusBarHidden()
         .persistentSystemOverlays(.hidden)
         .onAppear { OrientationLock.set(.landscape) }
-        .onDisappear { OrientationLock.set(.portrait) }
-        .task { await viewModel.start() }
+        .onDisappear {
+            OrientationLock.set(.portrait)
+            externalInput?.stop()
+            externalInput = nil
+        }
+        .task {
+            externalInput = ExternalInput(readsKeyboard: true) { button, isPressed in
+                viewModel.handle(button, isPressed: isPressed)
+            } onPause: {
+                viewModel.isPaused.toggle()
+            }
+            await viewModel.start()
+            #if DEBUG
+            let arguments = ProcessInfo.processInfo.arguments
+            // `-webExtraKeys Q,W,F1`: give the game these extra buttons; `-webKeyboard`: show the on-screen
+            // keyboard; `-webEditKeys`: open the pause menu's Buttons page, each 12 s after the start.
+            if let index = arguments.firstIndex(of: "-webExtraKeys"), arguments.indices.contains(index + 1) {
+                viewModel.extraKeys = arguments[index + 1].split(separator: ",").compactMap { GameKey.named(String($0)) }
+            }
+            if arguments.contains("-webKeyboard") || arguments.contains("-webEditKeys") {
+                try? await Task.sleep(for: .seconds(12))
+                if arguments.contains("-webKeyboard") {
+                    viewModel.showsKeyboard = true
+                } else {
+                    viewModel.isPaused = true
+                    viewModel.isEditingKeys = true
+                }
+            }
+            // `-webCheats`: 14 s after the start, add 5,000 gold, print the lists and open the Cheats page.
+            if arguments.contains("-webCheats"), let session = viewModel.session {
+                try? await Task.sleep(for: .seconds(14))
+                let cheats = GameCheats.web(session)
+                await cheats.addGold(5000)
+                for list in GameCheats.List.allCases {
+                    let entries = await cheats.list(list)
+                    print("[CHEAT] \(list.rawValue): \(entries.count) entries, first: \(entries.prefix(3).map { "\($0.id)=\($0.value) \($0.name)" })")
+                }
+                if let item = await cheats.list(.items).first {
+                    await cheats.set(.items, item, 7)
+                    print("[CHEAT] item \(item.id) now \(await cheats.list(.items).first?.value ?? -1)")
+                }
+                let gold = try? await session.webView.evaluateJavaScript("$gameParty.gold()")
+                print("[CHEAT] gold now \(String(describing: gold))")
+                viewModel.isPaused = true
+                viewModel.isCheating = true
+            }
+            // `-webSnapshot 25`: take a save snapshot this many seconds after the game starts, as the pause menu does.
+            if let index = arguments.firstIndex(of: "-webSnapshot"), arguments.indices.contains(index + 1),
+               let seconds = Double(arguments[index + 1]) {
+                try? await Task.sleep(for: .seconds(seconds))
+                // `-webForceSave`: first save into file 1 the way the game's own Save screen does.
+                if arguments.contains("-webForceSave") {
+                    let saved = try? await viewModel.session?.webView.evaluateJavaScript(
+                        "(function () { try { $gameSystem.onBeforeSave(); return String(DataManager.saveGame(1)); } catch (e) { return String(e); } })()")
+                    print("[SNAPSHOT] forced save: \(String(describing: saved))")
+                    try? await Task.sleep(for: .seconds(1))
+                }
+                await viewModel.snapshot()
+                print("[SNAPSHOT] web: \(viewModel.toast?.isError == false)")
+            }
+            #endif
+        }
         .onChange(of: scenePhase) { _, phase in
             if phase == .active {
                 viewModel.appDidBecomeActive()
@@ -174,6 +258,35 @@ private struct PauseMenu: View {
                 }
                 .buttonStyle(.pixelSecondary)
 
+                HStack(spacing: 12) {
+                    Button {
+                        viewModel.isEditingKeys = true
+                    } label: {
+                        Text("Buttons").frame(maxWidth: .infinity)
+                    }
+                    Button {
+                        viewModel.showsKeyboard = true
+                        viewModel.isPaused = false
+                    } label: {
+                        Text("Keyboard").frame(maxWidth: .infinity)
+                    }
+                }
+                .buttonStyle(.pixelSecondary)
+
+                HStack(spacing: 12) {
+                    Button {
+                        Task { await viewModel.snapshot() }
+                    } label: {
+                        Text("Snapshot").frame(maxWidth: .infinity)
+                    }
+                    Button {
+                        viewModel.isCheating = true
+                    } label: {
+                        Text("Cheats").frame(maxWidth: .infinity)
+                    }
+                }
+                .buttonStyle(.pixelSecondary)
+
                 Button(action: onQuit) {
                     Text("Quit Game").frame(maxWidth: .infinity)
                 }
@@ -183,9 +296,23 @@ private struct PauseMenu: View {
                     .font(Theme.Fonts.caption)
                     .foregroundStyle(Theme.Colors.textSecondary)
             }
-            .padding(22)
-            .frame(width: 380)
+            .padding(.horizontal, 22)
+            .padding(.vertical, 14)
+            .frame(width: 400)
             .pixelFrame(.window)
+            .opacity(viewModel.isEditingKeys || viewModel.isCheating ? 0 : 1)
+
+            if viewModel.isCheating, let session = viewModel.session {
+                CheatsView(cheats: .web(session)) {
+                    viewModel.isCheating = false
+                }
+            }
+
+            if viewModel.isEditingKeys {
+                KeysEditorView(selection: $viewModel.extraKeys, defaults: ExtraKeys.defaults(for: viewModel.game.engine)) {
+                    viewModel.isEditingKeys = false
+                }
+            }
         }
     }
 }

@@ -20,6 +20,8 @@ extern "C" {
 bool MKXPIsAvailable(void);
 
 @class UIViewController;
+@class NSString;
+@class UIImage;
 
 /// Starts the game in `gameRoot` (the folder with Game.ini) from the main run loop and calls
 /// `completion` with mkxp-z's exit status once it quits. SDL runs its own event loop meanwhile.
@@ -28,6 +30,23 @@ void MKXPStartGame(const char *gameRoot, void (^completion)(int status));
 /// Provides the view controller laid over the game (on-screen controls, pause menu). It is asked
 /// for on the main thread once the game's window and GL view exist.
 void MKXPSetOverlayProvider(UIViewController *(^provider)(void));
+
+/// Lays the provided overlay over the SDL window that is on screen now (main thread). mkxp-z does
+/// this by itself; other SDL runtimes (EasyRPG Player) call it once their window exists.
+void MKXPInstallOverlay(void);
+/// Takes the overlay off again, when a game has quit.
+void MKXPRemoveOverlay(void);
+/// Runs Ruby on the game's own thread at its next frame (it must not be paused) and calls
+/// `completion` on the main thread with what the script returned, as text. Main thread only.
+void MKXPRunScript(NSString *ruby, void (^completion)(NSString *result));
+
+/// Live translation: called on the main thread with each piece of text the game drew untranslated,
+/// as "M" (a message) or "T" (other text), the text as the game has it and the text with its
+/// control codes resolved (may be empty), separated by U+001F. Pass nil to stop.
+void MKXPSetTextHandler(void (^handler)(NSString *report));
+
+/// A picture of the game as it is on screen, without the overlay (main thread). Nil when no game runs.
+UIImage *MKXPCaptureGame(void);
 
 /// Reports how far the next game has loaded, on the main thread: `progress` (0...1) while mkxp-z
 /// prepares the game's scripts, then `finished` once the game shows its first frame.

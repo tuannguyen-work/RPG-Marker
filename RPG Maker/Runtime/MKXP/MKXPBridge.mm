@@ -35,6 +35,9 @@ void mkxpz_reset_library_pointer_state(void);
 void mkxpz_set_speed(int speed);
 // Quick save / load requests (ThirdParty/mkxp-ios/patches: ios/binding-mri-ios.cpp).
 void mkxpz_request_game_action(int action);
+// Scripts for the game's own thread, e.g. the Cheats page (same file).
+void mkxpz_request_script(int identifier, const char *ruby);
+void mkxpz_reset_scripts(void);
 
 // ---- Symbols mkxp-z (RPGPlayer iOS fork) expects the host app to provide.
 
@@ -96,6 +99,27 @@ void mkxpz_host_game_action_result(int action, int result) {
     if (handler) dispatch_async(dispatch_get_main_queue(), ^{ handler(action, result); });
 }
 
+static NSMutableDictionary<NSNumber *, void (^)(NSString *)> *scriptHandlers;
+static int nextScriptIdentifier = 1;
+
+static void (^textHandler)(NSString *report);
+
+/// What a script returned, on the RGSS thread. Number 0 is not a script: it is text the game drew
+/// without a translation (live translation, see the Main patch).
+void mkxpz_host_script_result(int identifier, const char *result) {
+    NSString *text = result ? (@(result) ?: @"") : @"";
+    if (identifier == 0) {
+        void (^handler)(NSString *) = textHandler;
+        if (handler) dispatch_async(dispatch_get_main_queue(), ^{ handler(text); });
+        return;
+    }
+    dispatch_async(dispatch_get_main_queue(), ^{
+        void (^handler)(NSString *) = scriptHandlers[@(identifier)];
+        [scriptHandlers removeObjectForKey:@(identifier)];
+        if (handler) handler(text);
+    });
+}
+
 static std::atomic<int> framesPresented{0};
 
 /// Called after every frame: the first one of a game ends its loading screen.
@@ -139,6 +163,49 @@ static void installOverlay(void) {
     }
 }
 
+void MKXPRunScript(NSString *ruby, void (^completion)(NSString *result)) {
+    if (!scriptHandlers) scriptHandlers = [NSMutableDictionary dictionary];
+    int identifier = nextScriptIdentifier++;
+    scriptHandlers[@(identifier)] = [completion copy];
+    mkxpz_request_script(identifier, ruby.UTF8String);
+}
+
+void MKXPSetTextHandler(void (^handler)(NSString *report)) {
+    textHandler = [handler copy];
+}
+
+void MKXPInstallOverlay(void) { installOverlay(); }
+
+UIImage *MKXPCaptureGame(void) {
+    Class sdlWindowClass = NSClassFromString(@"SDL_uikitwindow");
+    for (UIScene *scene in UIApplication.sharedApplication.connectedScenes) {
+        if (![scene isKindOfClass:UIWindowScene.class]) continue;
+        for (UIWindow *window in ((UIWindowScene *)scene).windows) {
+            UIView *view = window.rootViewController.view;
+            if (![window isKindOfClass:sdlWindowClass] || !view) continue;
+            // Without the app's controls and menus, which sit in the same view.
+            BOOL wasHidden = installedOverlay.view.hidden;
+            installedOverlay.view.hidden = YES;
+            UIGraphicsImageRendererFormat *format = [UIGraphicsImageRendererFormat preferredFormat];
+            format.scale = 1;
+            UIGraphicsImageRenderer *renderer = [[UIGraphicsImageRenderer alloc] initWithSize:view.bounds.size format:format];
+            UIImage *image = [renderer imageWithActions:^(UIGraphicsImageRendererContext *context) {
+                [view drawViewHierarchyInRect:view.bounds afterScreenUpdates:YES];
+            }];
+            installedOverlay.view.hidden = wasHidden;
+            return image;
+        }
+    }
+    return nil;
+}
+
+void MKXPRemoveOverlay(void) {
+    [installedOverlay willMoveToParentViewController:nil];
+    [installedOverlay.view removeFromSuperview];
+    [installedOverlay removeFromParentViewController];
+    installedOverlay = nil;
+}
+
 static int runGame(const char *gameRoot) {
     if (const char *level = getenv("MKXPZ_LOG_LEVEL")) g_mkxpz_log_level = atoi(level);
     setenv("MKXPZ_GAME_ROOT", gameRoot, 1);
@@ -148,21 +215,23 @@ static int runGame(const char *gameRoot) {
     // No Bluetooth: SDL's HIDAPI joystick driver scans for Bluetooth LE controllers with CoreBluetooth,
     // which asks for Bluetooth permission. Controllers aren't supported yet; touch controls are used.
     setenv("SDL_JOYSTICK_HIDAPI", "0", 1);
+    // Controllers are read by the app (ExternalInput) and arrive as key presses, so a button isn't
+    // also reported through SDL's own controller driver with a different meaning.
+    setenv("SDL_JOYSTICK_MFI", "0", 1);
     static char name[] = "mkxp-z";
     char *argv[] = { name, NULL };
 
     mkxpz_reset_library_injected_key_state();
     mkxpz_reset_library_pointer_state();
+    mkxpz_reset_scripts();
+    [scriptHandlers removeAllObjects];
     firstFramePresented = false;
     mkxpz_set_speed(1);
     // SDL creates its window in the app's window scene (ThirdParty/mkxp-deps/patches).
     SDL_SetMainReady();
     int status = SDL_main(1, argv);
 
-    [installedOverlay willMoveToParentViewController:nil];
-    [installedOverlay.view removeFromSuperview];
-    [installedOverlay removeFromParentViewController];
-    installedOverlay = nil;
+    MKXPRemoveOverlay();
     return status;
 }
 
@@ -219,6 +288,11 @@ void MKXPRequestQuit(void) {
 bool MKXPIsAvailable(void) { return false; }
 void MKXPStartGame(const char *gameRoot, void (^completion)(int status)) { completion(-1); }
 void MKXPSetOverlayProvider(UIViewController *(^provider)(void)) {}
+void MKXPInstallOverlay(void) {}
+void MKXPRemoveOverlay(void) {}
+UIImage *MKXPCaptureGame(void) { return nil; }
+void MKXPRunScript(NSString *ruby, void (^completion)(NSString *result)) { completion(@""); }
+void MKXPSetTextHandler(void (^handler)(NSString *report)) {}
 void MKXPSetLoadingHandler(void (^handler)(double progress, bool finished)) {}
 void MKXPSetKey(int scancode, bool pressed) {}
 void MKXPSetPointer(double x, double y, int buttons) {}

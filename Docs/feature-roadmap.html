@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RPG Deck: lộ trình tính năng</title>
+<style>
+  :root {
+    --bg: #f6f5f1; --card: #ffffff; --ink: #1d1c1a; --muted: #6b675f; --line: #e2dfd7;
+    --accent: #b4532a; --todo: #8a857b; --doing: #b7791f; --done: #2f7d4f; --hold: #7a5ea8;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg: #16161a; --card: #1f1f25; --ink: #ecebe6; --muted: #a09c93; --line: #33333c;
+            --accent: #e08a5b; --todo: #8f8b82; --doing: #e0a93f; --done: #5fbf85; --hold: #b39ae0; }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink);
+         font: 16px/1.55 -apple-system, "Segoe UI", Roboto, "Helvetica Neue", sans-serif; }
+  main { max-width: 1040px; margin: 0 auto; padding: 40px 20px 80px; }
+  h1 { font-size: 30px; line-height: 1.2; margin: 0 0 6px; }
+  h2 { font-size: 21px; margin: 44px 0 10px; padding-top: 16px; border-top: 1px solid var(--line); }
+  p { margin: 8px 0; }
+  .meta { color: var(--muted); font-size: 14px; }
+  a { color: var(--accent); }
+  nav { margin: 18px 0 0; font-size: 14px; display: flex; flex-wrap: wrap; gap: 6px 16px; }
+  .scroll { overflow-x: auto; background: var(--card); border: 1px solid var(--line); border-radius: 10px; margin: 14px 0; }
+  table { border-collapse: collapse; width: 100%; font-size: 14.5px; }
+  th, td { text-align: left; vertical-align: top; padding: 10px 12px; border-bottom: 1px solid var(--line); }
+  th { font-size: 12.5px; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); white-space: nowrap; }
+  tr:last-child td { border-bottom: 0; }
+  td.id { font-weight: 600; white-space: nowrap; }
+  td.size { white-space: nowrap; color: var(--muted); }
+  .badge { display: inline-block; padding: 2px 9px; border-radius: 999px; font-size: 12.5px; font-weight: 600;
+           white-space: nowrap; border: 1px solid currentColor; }
+  .todo { color: var(--todo); } .doing { color: var(--doing); } .done { color: var(--done); } .hold { color: var(--hold); }
+  .progress { display: flex; align-items: center; gap: 12px; margin: 14px 0 4px; }
+  .bar { flex: 1; height: 10px; border-radius: 999px; background: var(--line); overflow: hidden; }
+  .bar > span { display: block; height: 100%; background: var(--done); }
+  ul { margin: 8px 0; padding-left: 22px; }
+  li { margin: 4px 0; }
+  .legend { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0; }
+</style>
+</head>
+<body>
+<main>
+  <h1>RPG Deck: lộ trình tính năng sau phân tích ZScripter</h1>
+  <p class="meta">Cập nhật: <span id="updated">12/12/2026</span></p>
+  <nav>
+    <a href="#nhom-a">Nhóm A</a><a href="#con-lai">Việc còn lại</a><a href="#nhat-ky">Nhật ký chơi thử</a><a href="#nhom-b">Nhóm B</a>
+    <a href="#nhom-c">Nhóm C</a><a href="#khong-lam">Không làm</a><a href="#so-sanh">So sánh</a><a href="#zscripter">ZScripter</a>
+  </nav>
+
+  <h2 id="tom-tat">Tóm tắt</h2>
+  <p>RPG Deck tích hợp 7 tính năng nhóm A trước; nhóm B và nhóm C để sau. Danh sách rút ra từ việc đối chiếu mã nguồn
+     RPG Deck 1.2.2 với mô tả và ghi chú phiên bản của ZScripter 2026.4.0 trên App Store, đọc ngày 11/12/2026.</p>
+  <p>ZScripter chưa được cài hay chạy thử. Mọi thông tin về ứng dụng đó là lời tự mô tả của nhà phát triển.</p>
+  <p>Mỗi tính năng nhóm A chỉ được coi là xong sau khi chơi thử bằng 2 đến 3 game trên máy ảo hoặc iPhone.</p>
+
+  <h2 id="nhom-a">Nhóm A: đang tích hợp</h2>
+  <p>Bảy mục này gỡ đúng những chỗ người chơi RPG Maker đang bị chặn, nên được làm trước.</p>
+  <!-- PROGRESS: cập nhật số mục đã xong và độ rộng thanh (số xong / 7) -->
+  <div class="progress"><div class="bar"><span id="bar-a" style="width: 71%"></span></div><strong id="count-a">5 / 7 đã xong</strong></div>
+  <div class="legend">
+    <span class="badge todo">Chưa làm</span><span class="badge doing">Đang làm</span>
+    <span class="badge done">Đã xong, đã chơi thử</span><span class="badge hold">Tạm hoãn</span>
+  </div>
+  <div class="scroll"><table>
+    <tr><th>#</th><th>Tính năng</th><th>Cỡ</th><th>Trạng thái</th><th>Cách làm và ghi chú</th></tr>
+    <tr id="a1"><td class="id">A1</td><td>Nhập 7z, RAR, TAR, ISO, file chia phần, file có mật khẩu</td><td class="size">Vừa</td>
+      <td><span class="badge done">Đã xong, đã chơi thử</span></td>
+      <td>libarchive 3.8.11 và liblzma (XZ 5.8.5) dựng từ nguồn, giấy phép BSD và 0BSD. Đọc được 7z, RAR4, RAR5, TAR (gz, bz2, xz), ISO, LHA, CAB, EXE tự giải nén kiểu RAR/7z, file chia phần (.part1.rar, .r00, .7z.001), ZIP có mật khẩu (ZipCrypto, AES) và cả gói EXE tự giải nén do chính RPG Maker XP/VX/VX Ace tạo ra (thực chất là CAB).
+        Còn thiếu: 7z và RAR có mật khẩu (libarchive không giải mã được, app báo rõ); chưa thử trên iPhone thật; chưa thử chọn nhiều file bằng tay trong ứng dụng Tệp.</td></tr>
+    <tr id="a2"><td class="id">A2</td><td>RPG Maker 2000 và 2003</td><td class="size">Lớn</td>
+      <td><span class="badge done">Đã xong, đã chơi thử</span></td>
+      <td>EasyRPG Player 0.8.1.1 (GPL-3) dựng thành thư viện riêng, dùng chung SDL với bộ chạy XP/VX/VX Ace và được gộp sao cho hai bộ chạy không đụng tên nhau. Có nhạc MIDI, MP3, Ogg, WAV; tự đoán bảng mã chữ (Nhật, Trung, Hàn, Nga, Tây Âu); ảnh bìa lấy từ thư mục Title (kể cả định dạng XYZ); save nằm chung kho save và iCloud như các engine khác. Nút trên màn hình: di chuyển, A, B, Menu, Shift, tốc độ ×1/×3/×5.
+        Còn thiếu: chưa thử game tiếng Nhật; game cần bộ RTP 2000/2003 sẽ thiếu hình và tiếng (xem B8); chưa có lưu nhanh từ menu tạm dừng; chưa thử trên iPhone thật.</td></tr>
+    <tr id="a3"><td class="id">A3</td><td>Áp bản vá hoặc bản dịch lên game đã nhập; đọc file dịch MTool</td><td class="size">Nhỏ đến vừa</td>
+      <td><span class="badge done">Đã xong, đã chơi thử</span></td>
+      <td>Trang chi tiết game có thêm mục Apply a Patch (nhận ZIP, 7z, RAR, thư mục hoặc một file lẻ) và ô Translation (thêm, thay, xoá file ManualTransFile.json). Bản vá được ghép vào đúng thư mục game dù tên viết hoa thường khác nhau; save không bị đụng tới. Bảng dịch được tra khi game vẽ chữ, không sửa file game.
+        Còn thiếu: game Pokémon Essentials dùng hệ lời thoại riêng nên mới dịch được nhãn, chưa dịch lời thoại; chưa thử trên iPhone thật.</td></tr>
+    <tr id="a4"><td class="id">A4</td><td>Dịch trong game</td><td class="size">Lớn</td>
+      <td><span class="badge doing">Đang làm</span></td>
+      <td>Đã viết và đã thử đường ống trong máy ảo: bật "Translate While Playing" theo từng game (trang chi tiết game), chọn ngôn ngữ của game; trong Settings chọn bộ dịch (trên máy của Apple, hoặc Claude bằng khoá API của người dùng, lưu trong Keychain), ngôn ngữ đích và model. Khi chơi, câu chưa có bản dịch hiện thành phụ đề ở đầu màn hình ngay khi dịch xong; bản dịch được nhớ theo từng game, lần sau game tự vẽ câu đã dịch. Chạy cho MV, MZ, XP, VX, VX Ace.
+        Chưa kiểm được: dịch trên máy của Apple (cần iOS 18 trở lên và không chạy trong máy ảo) và gọi Claude thật (cần khoá API của bạn); mới thử bằng bộ dịch giả lập và một máy chủ giả đúng định dạng API. Chưa có cho 2000/2003. Game Pokémon Essentials mới bắt được nhãn, chưa bắt lời thoại.</td></tr>
+    <tr id="a5"><td class="id">A5</td><td>Nút tuỳ biến, bàn phím ảo, tay cầm ngoài, bàn phím rời</td><td class="size">Vừa</td>
+      <td><span class="badge doing">Đang làm</span></td>
+      <td>Đã có và đã thử trong máy ảo: menu tạm dừng có mục Buttons (chọn tối đa 8 phím làm nút thêm, nhớ theo từng game; 4 nút nằm trên Menu, 4 nút nằm trên Dash/Turbo) và mục Keyboard (bàn phím ảo đủ chữ, số, Esc, Tab, Shift, Space, Enter). Chạy trên cả ba bộ chạy.
+        Đã viết nhưng chưa kiểm được: tay cầm ngoài (MFi, PlayStation, Xbox: cần điều khiển để di chuyển, A xác nhận, B huỷ, X menu, Y tua/chạy, L1/R1 là Q/W, nút Menu để tạm dừng) và bàn phím rời. Máy ảo không nhận phím giả lập và mình không có tay cầm để bấm; cần thử trên iPhone thật.
+        Chưa làm: kéo thả đổi vị trí nút, gán lại từng nút tay cầm.</td></tr>
+    <tr id="a6"><td class="id">A6</td><td>Menu cheat và sửa save</td><td class="size">Vừa</td>
+      <td><span class="badge done">Đã xong, đã chơi thử</span></td>
+      <td>Menu tạm dừng có mục Cheats, sửa trực tiếp game đang chạy: cộng vàng (1.000, 10.000, 100.000), hồi đầy cả đội, lên 1 cấp, đi xuyên tường, tắt gặp quái ngẫu nhiên (trừ 2000/2003), và ba danh sách có ô tìm kiếm: vật phẩm (tăng giảm số lượng), biến (đổi giá trị), công tắc (bật tắt). Muốn giữ kết quả thì lưu game như bình thường.
+        Còn thiếu: vũ khí và giáp chưa có trong danh sách; game Pokémon Essentials mới sửa được tiền, hồi máu và cấp độ (túi đồ riêng chưa hỗ trợ).</td></tr>
+    <tr id="a7"><td class="id">A7</td><td>Nhiều ô lưu nhanh có ảnh và thời gian; hoàn tác lần tải gần nhất</td><td class="size">Nhỏ đến vừa</td>
+      <td><span class="badge done">Đã xong, đã chơi thử</span></td>
+      <td>Làm dưới dạng Snapshot: bản sao toàn bộ file save của game tại một thời điểm, kèm ảnh màn hình và giờ chụp. Chụp từ menu tạm dừng (mọi engine) hoặc từ trang chi tiết game; khôi phục từ trang chi tiết. Trước khi khôi phục, app tự chụp save hiện tại thành một điểm "Before a restore" để hoàn tác. Giữ tối đa 20 snapshot mỗi game.
+        Lưu ý: snapshot chứa những gì game đã tự lưu, không phải đúng khoảnh khắc đang chơi; các engine này chỉ chơi tiếp được từ file save của chính chúng.</td></tr>
+  </table></div>
+
+  <h2 id="con-lai">Việc còn lại trước khi phát hành nhóm A</h2>
+  <p>Mọi thứ ở trên mới chạy trong máy ảo. Các việc dưới đây chưa làm được trong máy ảo hoặc cần quyết định của chủ dự án.</p>
+  <ul>
+    <li>Cài bản dựng lên iPhone thật và chơi lại mỗi engine một game: tốc độ khung hình, âm thanh, lưu game, snapshot.</li>
+    <li>A4: bật dịch trên máy của Apple trên iPhone chạy iOS 18 trở lên (tải ngôn ngữ, phụ đề, độ trễ); nhập khoá API Anthropic thật và thử dịch bằng Claude.</li>
+    <li>A5: nối tay cầm (PlayStation, Xbox hoặc MFi) và bàn phím rời, thử từng nút trên cả ba bộ chạy.</li>
+    <li>A1: chọn nhiều phần của một file chia phần trong ứng dụng Tệp; mở file 7z và RAR từ Safari hoặc Tệp bằng "Mở bằng".</li>
+    <li>A2: thử một game 2000/2003 tiếng Nhật (bảng mã 932) và một game cần bộ RTP.</li>
+    <li>Cập nhật mô tả App Store, What's New và ảnh chụp cho các tính năng mới; quyết định số phiên bản (1.2.2 đang chờ gửi duyệt chưa có các tính năng này).</li>
+    <li>Thư mục Docs nằm trong kho mã sẽ công khai nếu được commit; cân nhắc trước khi đưa bản phân tích đối thủ lên.</li>
+  </ul>
+
+  <h2 id="nhat-ky">Nhật ký tích hợp và chơi thử</h2>
+  <p>Mới nhất ở trên. Game thử chỉ lấy từ nguồn miễn phí chính thức hoặc file do chủ dự án cung cấp.</p>
+  <div class="scroll"><table id="log">
+    <tr><th>Ngày</th><th>Mục</th><th>Game thử</th><th>Kết quả</th></tr>
+    <!-- LOG: thêm dòng mới ngay dưới dòng này -->
+    <tr><td>12/12/2026</td><td>Ngôn ngữ</td><td></td><td>86 chuỗi mới của nhóm A đã dịch sang 46 ngôn ngữ và gộp vào app (tổng 349 chuỗi); 18 chuỗi không còn dùng đã gỡ. Đã xem bằng tiếng Việt: menu tạm dừng, trang Cheats và trang chi tiết game hiện đúng, chữ vừa khung. Các ngôn ngữ khác chưa được người bản xứ đọc lại; tiếng Odia là bản kém chắc nhất.</td></tr>
+    <tr><td>12/12/2026</td><td>A2</td><td>Đoán bảng mã</td><td>Thử trên dữ liệu mẫu của 7 ngôn ngữ: Nhật 932, Trung giản thể 936, Trung phồn thể 950, Hàn 949, Nga 1251, Đức 1252 đều nhận đúng; tiếng Anh để mặc định.</td></tr>
+    <tr><td>11/12/2026</td><td>Bản dựng</td><td></td><td>Bản Release cho máy thật dựng và liên kết được với cả ba thư viện (mkxp-z, libarchive, EasyRPG); thư viện dựng sẵn cho CI đã cập nhật và khớp nguồn. Chưa cài lên iPhone.</td></tr>
+    <tr><td>11/12/2026</td><td>A4</td><td>RPG Deck Demo (MV) với máy chủ giả Claude</td><td>Máy ảo: app gửi đúng yêu cầu (model claude-opus-5-5, định dạng JSON, có dự phòng khi bị từ chối) và đọc được trả lời; tên game trên màn hình Load đã đổi theo bản dịch trả về.</td></tr>
+    <tr><td>11/12/2026</td><td>A4</td><td>The Adventure of a new life (MV), Brutal Oni Demo (XP), The Last Boarding Call (VX Ace) với bộ dịch giả lập</td><td>Máy ảo: phụ đề hiện ở đầu màn hình cho lời thoại của MV và XP; mở lại game MV thì menu tiêu đề được vẽ thẳng bằng bản dịch đã nhớ; cả ba game đều lưu được bản dịch theo ngôn ngữ đích.</td></tr>
+    <tr><td>11/12/2026</td><td>A6</td><td>A Brief Tale (MV)</td><td>Máy ảo: cộng 5.000 vàng, đọc lại trong game đúng 5.000; liệt kê được 20 biến và 20 công tắc kèm tên.</td></tr>
+    <tr><td>11/12/2026</td><td>A6</td><td>Brutal Oni Demo (XP), The Last Boarding Call (VX Ace)</td><td>Máy ảo: XP liệt kê 7 vật phẩm, 50 biến, 100 công tắc; đặt "Stairs key" lên 4 và đọc lại đúng 4. VX Ace liệt kê 100 biến, 100 công tắc; đặt biến 1 thành 9 và đọc lại đúng 9.</td></tr>
+    <tr><td>11/12/2026</td><td>A6</td><td>Phantom Negative (2000)</td><td>Máy ảo: liệt kê 41 vật phẩm và các công tắc; đặt Potion lên 3 và biến 1 thành 42, đọc lại đúng. Trang Cheats và danh sách vật phẩm hiện đúng.</td></tr>
+    <tr><td>11/12/2026</td><td>A5</td><td>The Last Boarding Call (VX Ace), Phantom Negative (2000), A Brief Tale (MV)</td><td>Máy ảo: thêm 8 nút phím hiện thành hai hàng không đè lên thanh tốc độ; lựa chọn còn nguyên khi mở lại game; bàn phím ảo và trang chọn nút hiện đúng trên cả ba bộ chạy. Phím gửi từ bàn phím Mac không tới được game trong máy ảo nên phần bàn phím rời chưa kết luận được.</td></tr>
+    <tr><td>11/12/2026</td><td>A7</td><td>Khôi phục snapshot (Phantom Negative)</td><td>Máy ảo: thêm một save mới hơn rồi khôi phục snapshot cũ; save mới bị gỡ ở cả kho save lẫn thư mục game, và có sẵn một snapshot "Before a restore" chứa đủ hai save để hoàn tác. Danh sách snapshot trong trang chi tiết hiện đúng ảnh và giờ.</td></tr>
+    <tr><td>11/12/2026</td><td>A7</td><td>RPG Deck Demo (MV)</td><td>Máy ảo: lưu vào file 1 rồi chụp snapshot; có 2 file save và ảnh màn hình game.</td></tr>
+    <tr><td>11/12/2026</td><td>A7</td><td>Brutal Oni Demo (XP)</td><td>Máy ảo: chụp snapshot từ menu tạm dừng; có file save và ảnh màn hình game.</td></tr>
+    <tr><td>11/12/2026</td><td>A7</td><td>Phantom Negative (2000)</td><td>Máy ảo: chụp snapshot từ menu tạm dừng; ảnh thu nhỏ đúng màn hình game, không dính các nút của app. Game chưa có save thì app báo "Save in the game first".</td></tr>
+    <tr><td>11/12/2026</td><td>A2</td><td>Chuyển qua lại giữa hai bộ chạy</td><td>Máy ảo: chơi Phantom Negative (EasyRPG) rồi The Last Boarding Call (mkxp-z) trong cùng một lần mở app, và ngược lại; cả hai chiều đều vào game và thoát về thư viện bình thường.</td></tr>
+    <tr><td>11/12/2026</td><td>A2</td><td>Phantom Negative (RPG Maker 2000), ZIP tải từ itch.io</td><td>Máy ảo: vào game, qua đoạn mở đầu, mở menu, lưu vào ô 1; file Save01.lsd được đưa về kho save của app. Menu tạm dừng và thoát game hoạt động.</td></tr>
+    <tr><td>11/12/2026</td><td>A2</td><td>Охота на друзей (bản tiếng Nga của Friend Hunt, RPG Maker 2003), 7z</td><td>Máy ảo: chữ Nga trong game hiện đúng (tự nhận bảng mã 1251); tạm dừng, tua ×5 và thoát đều chạy.</td></tr>
+    <tr><td>11/12/2026</td><td>A2</td><td>Friend Hunt (RPG Maker 2003), 7z tải từ itch.io</td><td>Máy ảo: nhập từ 7z, hình 4:3 nằm giữa màn hình, lời thoại chạy bằng nút A.</td></tr>
+    <tr><td>11/12/2026</td><td>Phát hiện</td><td>Akumu Oni, Brutal Oni (XP)</td><td>Cả hai game dùng âm thanh hệ thống của bộ RTP RPG Maker XP, không kèm trong gói, nên trước đây tự thoát ngay khi mở. Đã sửa: âm thanh thiếu được bỏ qua, game chạy tiếp (không có tiếng đó). Hình ảnh RTP thiếu thì vẫn lỗi; xem mục B8.</td></tr>
+    <tr><td>11/12/2026</td><td>A3</td><td>格斗纹章 (VX)</td><td>Máy ảo: bảng dịch 5 dòng, dòng phiên bản trên màn hình tiêu đề đổi sang tiếng Anh; các mục menu là ảnh nên giữ nguyên. Bản vá thư mục viết thường (graphics/system) ghi đúng vào Graphics/System.</td></tr>
+    <tr><td>11/12/2026</td><td>A3</td><td>Brutal Oni Demo (XP), RAR5 tải từ itch.io</td><td>Máy ảo: nhập từ RAR5, bảng dịch 3 dòng, lời thoại mở đầu hiện tiếng Việt có dấu.</td></tr>
+    <tr><td>11/12/2026</td><td>A3</td><td>The Last Boarding Call (VX Ace), ZIP tải từ itch.io</td><td>Máy ảo: bảng dịch 6 dòng, khối thoại 4 dòng hiện tiếng Việt, mã màu tên riêng giữ nguyên.</td></tr>
+    <tr><td>11/12/2026</td><td>A3</td><td>A Brief Tale (MV)</td><td>Máy ảo: bảng dịch 8 dòng, menu tiêu đề và lời thoại nhiều dòng hiện tiếng Việt. Bản vá ZIP dạng www/data/System.json và bản vá một file lẻ đều đổi được tên game trên màn hình tiêu đề.</td></tr>
+    <tr><td>11/12/2026</td><td>A3</td><td>The Adventure of a new life (MV)</td><td>Máy ảo: bản vá bọc trong thư mục "Fix v2" với tên viết hoa khác (DATA/system.JSON) thay đúng file cũ, thêm được plugin mới, không sinh thư mục trùng. Bản vá không liên quan bị từ chối kèm thông báo.</td></tr>
+    <tr><td>11/12/2026</td><td>A1</td><td>Akumu Oni EN.exe (XP), gói EXE của RPG Maker</td><td>Máy ảo: nhập thẳng từ file EXE tự giải nén, nhận đúng engine XP.</td></tr>
+    <tr><td>11/12/2026</td><td>A1</td><td>Kiểm tra định dạng bằng dòng lệnh</td><td>Game mẫu đóng gói 7z (LZMA2, PPMd, BZip2, solid), tar.gz, tar.bz2, tar.xz, ISO, ZIP nén LZMA: nội dung giải nén trùng khớp bản gốc. Mẫu RAR4, RAR5, RAR nhiều phần, LHA và CAB tên tiếng Nhật của libarchive: đọc đúng. 7z và RAR mã hoá: báo "chưa hỗ trợ". ZIP nén Deflate64: không đọc được, báo hỏng.</td></tr>
+    <tr><td>11/12/2026</td><td>A1</td><td>RPG Deck Demo (MV), ZIP mã hoá AES</td><td>Máy ảo: hiện hộp nhập mật khẩu, nhập sai thì hỏi lại, nhập đúng thì game vào thư viện.</td></tr>
+    <tr><td>11/12/2026</td><td>A1</td><td>The Genesis Order demo (MV), 7z chia 4 phần</td><td>Máy ảo: chỉ chọn phần 2, app tự gom đủ 4 phần, nhập xong vào được New Game.</td></tr>
+    <tr><td>11/12/2026</td><td>A1</td><td>格斗纹章 (VX), 7z tên tiếng Trung</td><td>Máy ảo: nhập xong lên màn hình tiêu đề, tên file tiếng Trung giữ đúng.</td></tr>
+    <tr><td>11/12/2026</td><td>A1</td><td>The Adventure of a new life (MV), 7z solid tải từ itch.io</td><td>Máy ảo: nhập xong, vào game tới đoạn hội thoại có lựa chọn.</td></tr>
+    <tr><td>11/12/2026</td><td>A1</td><td>A Brief Tale (MV), RAR tải từ itch.io</td><td>Máy ảo: nhập xong, New Game, đi tới bản đồ đầu và hội thoại.</td></tr>
+    <tr><td>11/12/2026</td><td>Khởi động</td><td></td><td>Lập danh sách, bắt đầu A1.</td></tr>
+  </table></div>
+
+  <h2 id="nhom-b">Nhóm B: việc nhỏ, làm sau nhóm A</h2>
+  <div class="scroll"><table>
+    <tr><th>#</th><th>Tính năng</th><th>Cỡ</th><th>Trạng thái</th><th>Ghi chú</th></tr>
+    <tr id="b1"><td class="id">B1</td><td>Chuyển game từ máy tính qua Wi-Fi</td><td class="size">Nhỏ đến vừa</td><td><span class="badge todo">Chưa làm</span></td><td>Tiện cho game vài GB; máy chủ HTTP nhỏ ngay trong app.</td></tr>
+    <tr id="b2"><td class="id">B2</td><td>Nhập từ EXE tự giải nén (Inno Setup, NSIS) và từ APK</td><td class="size">Vừa</td><td><span class="badge todo">Chưa làm</span></td><td>APK là ZIP nên gần như có sẵn; Inno Setup cần bộ giải riêng.</td></tr>
+    <tr id="b3"><td class="id">B3</td><td>Chụp màn hình, đặt làm ảnh bìa, chọn bìa từ Ảnh</td><td class="size">Nhỏ</td><td><span class="badge todo">Chưa làm</span></td><td></td></tr>
+    <tr id="b4"><td class="id">B4</td><td>Thư viện: ghi chú, trạng thái đang chơi hoặc đã xong, chấm điểm, thống kê thời gian chơi, chọn game ngẫu nhiên</td><td class="size">Nhỏ</td><td><span class="badge todo">Chưa làm</span></td><td></td></tr>
+    <tr id="b5"><td class="id">B5</td><td>Widget Chơi tiếp ngoài màn hình chính</td><td class="size">Nhỏ đến vừa</td><td><span class="badge todo">Chưa làm</span></td><td></td></tr>
+    <tr id="b6"><td class="id">B6</td><td>Hướng màn hình dọc theo từng game</td><td class="size">Nhỏ</td><td><span class="badge todo">Chưa làm</span></td><td>Một số game MV làm cho điện thoại chạy dọc.</td></tr>
+    <tr id="b7"><td class="id">B7</td><td>Sao chép lời thoại và nhật ký lời thoại</td><td class="size">Nhỏ</td><td><span class="badge todo">Chưa làm</span></td><td>Làm sau A4 vì dùng chung chỗ móc vào chữ của game.</td></tr>
+    <tr id="b8"><td class="id">B8</td><td>Bộ RTP cho XP, VX, VX Ace</td><td class="size">Vừa</td><td><span class="badge todo">Chưa làm</span></td><td>Nhiều game cũ dùng hình và tiếng của bộ RTP mà người chơi Windows đã cài sẵn. Cho người dùng tự nhập bộ RTP (tải miễn phí từ trang chính thức) để các game này đủ tài nguyên. Hiện mới bỏ qua được tiếng bị thiếu.</td></tr>
+  </table></div>
+
+  <h2 id="nhom-c">Nhóm C: engine ngoài RPG Maker</h2>
+  <p>Nhóm này mở rộng RPG Deck sang visual novel, chỉ nên làm khi nhóm A và B đã ổn.</p>
+  <div class="scroll"><table>
+    <tr><th>#</th><th>Engine</th><th>Cỡ</th><th>Trạng thái</th><th>Ghi chú</th></tr>
+    <tr id="c1"><td class="id">C1</td><td>TyranoScript, HTML5, Twine, WebGAL</td><td class="size">Vừa</td><td><span class="badge todo">Chưa làm</span></td><td>Chạy trên nền web đang dùng cho MV và MZ.</td></tr>
+    <tr id="c2"><td class="id">C2</td><td>ONScripter, KiriKiri</td><td class="size">Lớn</td><td><span class="badge todo">Chưa làm</span></td><td>Mỗi engine là một bộ chạy C++ riêng phải dựng cho iOS.</td></tr>
+    <tr id="c3"><td class="id">C3</td><td>Ren'Py</td><td class="size">Rất lớn</td><td><span class="badge todo">Chưa làm</span></td><td>Phải nhúng Python và nhiều phiên bản Ren'Py; dung lượng app tăng mạnh.</td></tr>
+  </table></div>
+
+  <h2 id="khong-lam">Không làm</h2>
+  <p>Bốn hướng sau tốn công rất lớn mà không đúng định vị RPG của ứng dụng.</p>
+  <ul>
+    <li>Khoảng 25 engine visual novel thương mại Nhật (Siglus, RealLive, CatSystem2 và các engine tương tự): mỗi engine là một bản viết lại riêng.</li>
+    <li>Giả lập máy tính và máy chơi game cổ: cần BIOS và phục vụ tệp người dùng khác.</li>
+    <li>Adobe Flash.</li>
+    <li>Giao diện theo mùa và các trang trí tương tự.</li>
+  </ul>
+
+  <h2 id="so-sanh">So sánh với RPG Deck</h2>
+  <p>RPG Deck hơn ở dung lượng (khoảng 56 MB so với 1,29 GB), đồng bộ save qua iCloud và 47 ngôn ngữ giao diện;
+     ZScripter hơn ở số engine, định dạng nhập, dịch trong game và công cụ quanh save.</p>
+  <div class="scroll"><table>
+    <tr><th>Hạng mục</th><th>RPG Deck 1.2.2</th><th>ZScripter có thêm</th></tr>
+    <tr><td>Engine RPG Maker</td><td>XP, VX, VX Ace, MV, MZ</td><td>2000, 2003</td></tr>
+    <tr><td>Engine khác</td><td>Không</td><td>Ren'Py, TyranoScript, HTML5, Twine, WebGAL, KiriKiri, ONScripter, khoảng 25 engine visual novel Nhật</td></tr>
+    <tr><td>Nhập game</td><td>ZIP, thư mục, mở từ Tệp hoặc Safari</td><td>7z, RAR, TAR, ISO, LHA, file chia phần, EXE tự giải nén (Inno Setup, NSIS), APK và IPA, chuyển qua Wi-Fi, nhập từ web</td></tr>
+    <tr><td>Dịch trong game</td><td>Không</td><td>Dịch trên máy của Apple (iOS 18+), AI bằng khoá API của người dùng, bản dịch MTool</td></tr>
+    <tr><td>Bản vá</td><td>Không</td><td>Áp bản vá và bản dịch lên game</td></tr>
+    <tr><td>Điều khiển</td><td>Tay cầm ảo (cỡ, độ mờ, rung), chạm như chuột, tua nhanh, ẩn nút theo từng game</td><td>Tuỳ biến bố cục nút, gán nút tay cầm ngoài, hướng màn hình theo từng game</td></tr>
+    <tr><td>Lưu game</td><td>Lưu và tải nhanh, iCloud, xuất và nhập ZIP</td><td>Sửa save (giá trị, cờ), nhiều ảnh chụp trạng thái, hoàn tác tải nhanh</td></tr>
+    <tr><td>Thư viện</td><td>Yêu thích, sắp xếp, tìm kiếm, đổi tên, thời gian chơi</td><td>Chấm điểm 1–10, ghi chú, ngày bắt đầu và kết thúc, thống kê, chọn ngẫu nhiên, widget</td></tr>
+    <tr><td>Ảnh</td><td>Bìa tự trích từ game</td><td>Chụp màn hình, lưu vào Ảnh, đặt làm bìa</td></tr>
+    <tr><td>Văn bản</td><td>Không</td><td>Sao chép lời thoại, nhật ký lời thoại, tra từ, đổi phông</td></tr>
+    <tr><td>Ngôn ngữ giao diện</td><td>47</td><td>44</td></tr>
+  </table></div>
+
+  <h2 id="zscripter">ZScripter</h2>
+  <p>ZScripter là trình chơi visual novel miễn phí, chạy hơn 30 engine và trùng toàn bộ 5 engine RPG Maker của RPG Deck.
+     Nguồn: <a href="https://apps.apple.com/us/app/id6782178844">trang App Store của ZScripter</a>.</p>
+  <div class="scroll"><table>
+    <tr><th>Thuộc tính</th><th>Giá trị</th></tr>
+    <tr><td>Nhà phát triển</td><td>Connor Kulczytzky</td></tr>
+    <tr><td>Giá</td><td>Miễn phí</td></tr>
+    <tr><td>Phiên bản</td><td>2026.4.0, cập nhật 10/12/2026</td></tr>
+    <tr><td>Ra mắt</td><td>24/06/2026</td></tr>
+    <tr><td>Đánh giá tại Mỹ</td><td>4,9 sao, 132 lượt</td></tr>
+    <tr><td>Dung lượng</td><td>1,29 GB</td></tr>
+    <tr><td>iOS tối thiểu</td><td>15.0</td></tr>
+    <tr><td>Danh mục</td><td>Công cụ nhà phát triển, Trò chơi</td></tr>
+    <tr><td>Độ tuổi</td><td>17+</td></tr>
+    <tr><td>Ngôn ngữ giao diện</td><td>44</td></tr>
+  </table></div>
+  <p>Engine họ kê khai:</p>
+  <ul>
+    <li>RPG Maker 2000, 2003, XP, VX, VX Ace, MV, MZ, kèm bản vá và bản dịch MTool.</li>
+    <li>Ren'Py (146 bản phát hành từ 6.15 đến 8.6), TyranoScript, HTML5, Twine, WebGAL.</li>
+    <li>KiriKiri (kèm bản vá Kirikiroid2), NScripter, ONScripter và các nhánh, PONScripter.</li>
+    <li>Khoảng 25 engine visual novel Nhật: RealLive, Siglus, CatSystem2, Ethornell BGI, Artemis, N2System, AI5WIN, AI6WIN, YU-RIS, QLIE, Majiro, AliceSoft System 1–4 và các engine khác.</li>
+    <li>Adobe Flash và giả lập máy cổ: PC-98, MSX, Amiga, Apple II, ZX Spectrum, Atari 2600, Sega Master System và các máy khác.</li>
+  </ul>
+</main>
+</body>
+</html>

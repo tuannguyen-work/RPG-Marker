@@ -7,3 +7,7 @@
 
 #import "OggVorbisDecoder.h"
 #import "../MKXP/MKXPBridge.h"
+#import "../EasyRPG/EasyRPGBridge.h"
+// libarchive, built by ThirdParty/archive-ios/build.sh (7z, RAR, TAR, ISO and LHA import).
+#include "../../../ThirdParty/archive-ios/include/archive.h"
+#include "../../../ThirdParty/archive-ios/include/archive_entry.h"

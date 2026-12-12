@@ -21,12 +21,31 @@ final class WebGameSession: NSObject {
     private var saveWrites: Task<Void, Never>?
 
     /// Loads the saves first: they are handed to the page before any game script runs.
-    static func make(contentRoot: URL, engine: GameEngine, saveStore: GameSaveStore) async throws -> WebGameSession {
-        let saves = try await saveStore.loadAll()
-        return try WebGameSession(contentRoot: contentRoot, engine: engine, saveStore: saveStore, saves: saves)
+    /// A picture of the game as it is on screen.
+    func capture() async -> UIImage? {
+        try? await webView.takeSnapshot(configuration: nil)
     }
 
-    private init(contentRoot: URL, engine: GameEngine, saveStore: GameSaveStore, saves: [String: String]) throws {
+    /// `translation`: original → translated lines the page swaps in as the game draws text.
+    /// With `reportsText` the page also tells the app which text it drew untranslated (`onText`).
+    static func make(contentRoot: URL, engine: GameEngine, saveStore: GameSaveStore,
+                     translation: [String: String] = [:], reportsText: Bool = false) async throws -> WebGameSession {
+        let saves = try await saveStore.loadAll()
+        return try WebGameSession(contentRoot: contentRoot, engine: engine, saveStore: saveStore, saves: saves,
+                                  translation: translation, reportsText: reportsText)
+    }
+
+    /// Text the game drew without a translation: as the game has it, with its control codes
+    /// resolved when known, and whether a message window drew it.
+    var onText: ((_ raw: String, _ converted: String?, _ isMessage: Bool) -> Void)?
+
+    /// Text the game can draw translated from now on.
+    func addTranslations(_ entries: [String: String]) {
+        webView.evaluateJavaScript("window.__qp && window.__qp.addTranslations(\(TranslationTable.javaScriptLiteral(entries)))")
+    }
+
+    private init(contentRoot: URL, engine: GameEngine, saveStore: GameSaveStore, saves: [String: String],
+                 translation: [String: String], reportsText: Bool) throws {
         self.saveStore = saveStore
 
         let configuration = WKWebViewConfiguration()
@@ -40,7 +59,7 @@ final class WebGameSession: NSObject {
         let bridge = try String(contentsOf: bridgeURL, encoding: .utf8)
         let savesJSON = String(decoding: try JSONEncoder().encode(saves), as: UTF8.self)
         configuration.userContentController.addUserScript(WKUserScript(
-            source: "window.__QP_STORE__ = \(savesJSON);\n\(bridge)",
+            source: "window.__QP_STORE__ = \(savesJSON);\nwindow.__QP_TEXT__ = \(TranslationTable.javaScriptLiteral(translation));\nwindow.__QP_LIVE__ = \(reportsText);\n\(bridge)",
             injectionTime: .atDocumentStart,
             forMainFrameOnly: true
         ))
@@ -139,7 +158,7 @@ final class WebGameSession: NSObject {
         case .cancel: 88   // X → "escape" (cancel)
         case .menu: 27     // Escape → "escape" (menu)
         case .turbo: nil   // handled by the app
-        case .x, .y, .z, .f5: nil  // XP/VX/VX Ace only
+        case .key(let key): key.keyCode
         }
     }
 
@@ -171,6 +190,10 @@ final class WebGameSession: NSObject {
         case "screen":
             if let width = message["width"] as? Double, let height = message["height"] as? Double, width > 0, height > 0 {
                 onScreenSize?(CGSize(width: width, height: height))
+            }
+        case "text":
+            if let raw = message["raw"] as? String {
+                onText?(raw, message["converted"] as? String, message["message"] as? Bool ?? false)
             }
         case "log":
             let text = message["message"] as? String ?? ""

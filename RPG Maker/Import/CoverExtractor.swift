@@ -41,7 +41,40 @@ nonisolated enum CoverExtractor {
                 if let image = firstImage(in: resolver.resolve(folder)).flatMap(thumbnail) { return image }
             }
             return ["png", "jpg", "bmp"].lazy.compactMap { resolver.resolve("Graphics/System/Title.\($0)") }.first.flatMap(thumbnail)
+        case .rm2k:
+            // The Title folder usually holds just the title screen, as PNG, BMP or the engine's own XYZ.
+            let folder = resolver.resolve("Title")
+            if let image = firstImage(in: folder).flatMap(thumbnail) { return image }
+            return ((try? FileManager.default.contentsOfDirectory(at: folder ?? contentRoot.appending(path: "Title"), includingPropertiesForKeys: nil)) ?? [])
+                .filter { $0.pathExtension.lowercased() == "xyz" }
+                .min { $0.lastPathComponent < $1.lastPathComponent }
+                .flatMap(xyzImage)
         }
+    }
+
+    /// RPG Maker 2000/2003's XYZ picture: "XYZ1", width, height, then a zlib stream holding a
+    /// 256-color palette and one byte per pixel.
+    private static func xyzImage(_ url: URL) -> CGImage? {
+        guard let data = try? Data(contentsOf: url), data.count > 10, data.prefix(4) == Data("XYZ1".utf8) else { return nil }
+        let width = Int(data[data.startIndex + 4]) | Int(data[data.startIndex + 5]) << 8
+        let height = Int(data[data.startIndex + 6]) | Int(data[data.startIndex + 7]) << 8
+        // Past the two-byte zlib header: Foundation reads the raw deflate stream inside.
+        guard width > 0, height > 0, width <= 4096, height <= 4096,
+              let raw = try? (Data(data.dropFirst(10)) as NSData).decompressed(using: .zlib) as Data,
+              raw.count >= 768 + width * height else { return nil }
+        var pixels = [UInt8](repeating: 255, count: width * height * 4)
+        raw.withUnsafeBytes { (bytes: UnsafeRawBufferPointer) in
+            for index in 0..<(width * height) {
+                let color = Int(bytes[768 + index]) * 3
+                pixels[index * 4] = bytes[color]
+                pixels[index * 4 + 1] = bytes[color + 1]
+                pixels[index * 4 + 2] = bytes[color + 2]
+            }
+        }
+        guard let provider = CGDataProvider(data: Data(pixels) as CFData) else { return nil }
+        return CGImage(width: width, height: height, bitsPerComponent: 8, bitsPerPixel: 32, bytesPerRow: width * 4,
+                       space: CGColorSpaceCreateDeviceRGB(), bitmapInfo: CGBitmapInfo(rawValue: CGImageAlphaInfo.noneSkipLast.rawValue),
+                       provider: provider, decode: nil, shouldInterpolate: false, intent: .defaultIntent)
     }
 
     private static func firstImage(in directory: URL?) -> URL? {

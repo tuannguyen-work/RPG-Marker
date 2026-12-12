@@ -192,11 +192,12 @@ nonisolated final class CloudSaves: Sendable {
                     parts.append("\(id)")
                 }
             }
-        } else if let url = resolver.resolve("Game.ini"), let data = try? Data(contentsOf: url) {
+        } else if let url = resolver.resolve(game.engine == .rm2k ? "RPG_RT.ini" : "Game.ini"), let data = try? Data(contentsOf: url) {
             let text = String(data: data, encoding: .utf8) ?? String(decoding: data, as: UTF8.self)
+            let titleKey = game.engine == .rm2k ? "gametitle" : "title"
             for line in text.split(whereSeparator: \.isNewline) {
                 let pair = line.split(separator: "=", maxSplits: 1, omittingEmptySubsequences: false)
-                if pair.count == 2, pair[0].trimmingCharacters(in: .whitespaces).lowercased() == "title" {
+                if pair.count == 2, pair[0].trimmingCharacters(in: .whitespaces).lowercased() == titleKey {
                     parts.append(String(pair[1]))
                     break
                 }

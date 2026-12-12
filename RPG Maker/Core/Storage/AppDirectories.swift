@@ -13,6 +13,8 @@ import Foundation
 ///     <root>/Games/<id>/…        imported game files (excluded from iCloud backup: large, re-importable)
 ///     <root>/Saves/<id>/…        save data, one file per key (backed up)
 ///     <root>/Covers/<id>.png     library cover made from the game's title screen
+///     <root>/Translations/<id>.json  translation table added to a game (TranslationTable)
+///     <root>/Snapshots/<id>/…    dated copies of a game's saves (SaveSnapshots)
 ///     <root>/Staging/<id>/…      in-progress imports, moved into Games/ when complete
 nonisolated struct AppDirectories: Sendable {
     let root: URL
@@ -21,6 +23,8 @@ nonisolated struct AppDirectories: Sendable {
     var saves: URL { root.appending(path: "Saves", directoryHint: .isDirectory) }
     var covers: URL { root.appending(path: "Covers", directoryHint: .isDirectory) }
     var staging: URL { root.appending(path: "Staging", directoryHint: .isDirectory) }
+    var translations: URL { root.appending(path: "Translations", directoryHint: .isDirectory) }
+    var snapshots: URL { root.appending(path: "Snapshots", directoryHint: .isDirectory) }
     var libraryFile: URL { root.appending(path: "library.json", directoryHint: .notDirectory) }
 
     func gameDirectory(for id: UUID) -> URL {

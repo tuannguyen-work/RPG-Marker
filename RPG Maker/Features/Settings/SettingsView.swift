@@ -115,6 +115,8 @@ struct SettingsView: View {
                     }
                 }
 
+                TranslationSettingsSection()
+
                 Section {
                     LabeledContent("Games", value: usage.map { DirectorySize.formatted($0.games) } ?? "…")
                     LabeledContent("Saves", value: usage.map { DirectorySize.formatted($0.saves) } ?? "…")
@@ -242,6 +244,55 @@ nonisolated struct StorageUsage: Sendable {
 }
 
 /// The app's language: the system's, or one of the translations.
+/// How games are translated while playing: with what, into which language, and the API key for Claude.
+/// Which games are translated is chosen in each game's details.
+private struct TranslationSettingsSection: View {
+    @State private var engine = TranslationSettings.engine
+    @State private var target = TranslationSettings.targetLanguage
+    @State private var model = TranslationSettings.claudeModel
+    @State private var apiKey = TranslationSettings.claudeAPIKey
+
+    private var targets: [String] {
+        TranslationSettings.languages.contains(target) ? TranslationSettings.languages : [target] + TranslationSettings.languages
+    }
+
+    var body: some View {
+        Section {
+            Picker("Translate With", selection: $engine) {
+                Text("On-Device Translation").tag(TranslationEngine.onDevice)
+                Text("Claude (Your API Key)").tag(TranslationEngine.claude)
+            }
+            Picker("Translate Into", selection: $target) {
+                ForEach(targets, id: \.self) { code in
+                    Text(verbatim: TranslationSettings.name(of: code)).tag(code)
+                }
+            }
+            if engine == .claude {
+                SecureField("Anthropic API Key", text: $apiKey)
+                    .textInputAutocapitalization(.never)
+                    .autocorrectionDisabled()
+                Picker("Model", selection: $model) {
+                    ForEach(ClaudeModel.allCases) { model in
+                        Text(verbatim: model.displayName).tag(model)
+                    }
+                }
+            }
+        } header: {
+            Text("Game Translation")
+        } footer: {
+            if engine == .claude {
+                Text("The game's text is sent to Anthropic with your own API key, which stays in this device's Keychain. Anthropic bills your account for it. Turn translation on for a game in its details.")
+            } else {
+                Text("Translation happens on this device and needs iOS 18 or later; iOS asks to download a language the first time. Turn translation on for a game in its details.")
+            }
+        }
+        .onChange(of: engine) { _, value in TranslationSettings.engine = value }
+        .onChange(of: target) { _, value in TranslationSettings.targetLanguage = value }
+        .onChange(of: model) { _, value in TranslationSettings.claudeModel = value }
+        .onChange(of: apiKey) { _, value in TranslationSettings.claudeAPIKey = value }
+    }
+}
+
 struct LanguagePickerView: View {
     @State private var selection = AppLanguage.current
     @AppStorage(PreferenceKey.hapticsEnabled) private var hapticsEnabled = true
@@ -382,6 +433,14 @@ struct Acknowledgement: Identifiable {
         Acknowledgement(name: "libpng", license: "libpng License", licenseResource: "License-libpng"),
         Acknowledgement(name: "uchardet", license: "MPL-1.1 / GPL / LGPL", licenseResource: "License-uchardet"),
         Acknowledgement(name: "Ogg, Vorbis, Theora", license: "BSD-3-Clause", licenseResource: "License-Xiph"),
+        Acknowledgement(name: "EasyRPG Player", license: "GPL-3.0-or-later", licenseResource: "License-EasyRPG-Player"),
+        Acknowledgement(name: "liblcf", license: "MIT", licenseResource: "License-liblcf"),
+        Acknowledgement(name: "{fmt}", license: "MIT", licenseResource: "License-fmt"),
+        Acknowledgement(name: "mpg123", license: "LGPL-2.1", licenseResource: "License-mpg123"),
+        Acknowledgement(name: "libsamplerate", license: "BSD-2-Clause", licenseResource: "License-libsamplerate"),
+        Acknowledgement(name: "inih", license: "BSD-3-Clause", licenseResource: "License-inih"),
+        Acknowledgement(name: "libarchive", license: "BSD-2-Clause", licenseResource: "License-libarchive"),
+        Acknowledgement(name: "XZ Utils (liblzma)", license: "0BSD", licenseResource: "License-XZ"),
         Acknowledgement(name: "Liberation Sans", license: "SIL OFL 1.1", licenseResource: "License-Liberation"),
         Acknowledgement(name: "WenQuanYi Micro Hei", license: "Apache-2.0", licenseResource: "License-WenQuanYi"),
         Acknowledgement(name: "GeneralUser GS (MIDI sounds)", license: "GeneralUser GS License", licenseResource: "License-GeneralUser-GS"),

@@ -50,8 +50,21 @@ struct RGSSPlayerView: View {
         try? await repository.save(played)
         saves.restore()
 
-        let session = RGSSSession(title: game.name, gameID: game.id)
+        let session = RGSSSession(game: game)
         self.session = session
+        // Controllers and a hardware keyboard press the same keys as the on-screen controls.
+        let external = ExternalInput(readsKeyboard: true) { button, isPressed in
+            session.handle(button, isPressed: isPressed)
+        } onPause: {
+            session.setPaused(!session.isPaused)
+        }
+        defer { external.stop() }
+        session.takeSnapshot = { [game, directories] in
+            let picture = MKXPCaptureGame().flatMap { GameScreenshot.jpeg(from: $0) }
+            return await Task.detached {
+                (try? SaveSnapshots(game: game, directories: directories).create(thumbnail: picture)) != nil
+            }.value
+        }
         MKXPSetLoadingHandler { progress, finished in
             // The bridge calls this on the main queue.
             MainActor.assumeIsolated { session.updateLoading(progress: progress, finished: finished) }
@@ -204,6 +217,8 @@ struct RGSSPlayerView: View {
             session.setPaused(false)
         }
         defer { fastForward.cancel() }
+        let script = Task { await session.runDebugScript() }
+        defer { script.cancel() }
         #endif
         MKXPSetOverlayProvider {
             let overlay = UIHostingController(rootView: RGSSOverlayView(session: session))
@@ -215,6 +230,41 @@ struct RGSSPlayerView: View {
         defer { GameAudioSession.end() }
         let start = Date.now
         Logger.runtime.info("Starting mkxp-z for \(game.engine.displayName, privacy: .public)")
+        // Live translation: the game reports the text it draws untranslated, and gets translations back.
+        let live = LiveTranslation.setup(for: game, directories: directories)
+        if let live {
+            session.translator = live.translator
+            session.onDeviceTranslation = live.onDevice
+            MKXPSetTextHandler { [weak translator = live.translator] report in
+                let parts = (report ?? "").split(separator: "\u{1F}", maxSplits: 2, omittingEmptySubsequences: false)
+                guard parts.count == 3 else { return }
+                MainActor.assumeIsolated {
+                    translator?.received(raw: String(parts[1]), converted: parts[2].isEmpty ? nil : String(parts[2]), isMessage: parts[0] == "M")
+                }
+            }
+            live.translator.onTranslations = { entries in
+                for (raw, translation) in entries {
+                    MKXPRunScript("MKXPZText.add(\(TranslationTable.rubyLiteral(raw)), \(TranslationTable.rubyLiteral(translation))) if defined?(MKXPZText)") { _ in }
+                }
+            }
+            setenv("MKXPZ_TRANSLATION_LIVE", "1", 1)
+        } else {
+            unsetenv("MKXPZ_TRANSLATION_LIVE")
+        }
+        defer {
+            MKXPSetTextHandler(nil)
+            live?.translator.finish()
+        }
+        // A translation table for this game (and what live translation learned before), in the form
+        // the runtime's Ruby side reads.
+        let known = live?.translator.knownTranslations ?? [:]
+        if let table = await Task.detached(operation: { [game, directories] in
+            TranslationTable.rubyTable(for: game, directories: directories, extra: known)
+        }).value {
+            setenv("MKXPZ_TRANSLATION", table.path, 1)
+        } else {
+            unsetenv("MKXPZ_TRANSLATION")
+        }
         let status = await withCheckedContinuation { continuation in
             MKXPStartGame(directories.contentRoot(for: game).path) { continuation.resume(returning: $0) }
         }
@@ -241,7 +291,8 @@ nonisolated struct RGSSSaveSync {
     let gameRoot: URL
     let saveDirectory: URL
 
-    private static let saveExtensions: Set<String> = ["rxdata", "rvdata", "rvdata2"]
+    /// "lsd": RPG Maker 2000/2003 (Save01.lsd … Save15.lsd), which EasyRPG Player writes there too.
+    private static let saveExtensions: Set<String> = ["rxdata", "rvdata", "rvdata2", "lsd"]
 
     func restore() {
         copy(from: saveDirectory, to: gameRoot) { _ in true }

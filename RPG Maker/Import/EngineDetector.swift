@@ -17,19 +17,16 @@ nonisolated enum EngineDetector {
         let engine: GameEngine
         /// The folder the runtime should load (e.g. the `www` folder for MV).
         let root: URL
-        /// Title from System.json (MV/MZ) or Game.ini (XP/VX/VX Ace), if present.
+        /// Title from System.json (MV/MZ), Game.ini (XP/VX/VX Ace) or RPG_RT.ini (2000/2003), if present.
         let title: String?
     }
 
     enum Failure: Error, Equatable {
-        /// RPG Maker 2000/2003 (RPG_RT.ldb): not supported yet.
-        case rpgMaker2000
         case notFound
     }
 
     static func detect(in directory: URL, maxDepth: Int = 4) throws -> Detection {
         var queue: [(url: URL, depth: Int)] = [(directory, 0)]
-        var sawRPGMaker2000 = false
 
         while !queue.isEmpty {
             let (folder, depth) = queue.removeFirst()
@@ -38,9 +35,6 @@ nonisolated enum EngineDetector {
             if let engine = engine(in: children) {
                 return Detection(engine: engine, root: folder, title: title(for: engine, in: children))
             }
-            if children["rpg_rt.ldb"] != nil {
-                sawRPGMaker2000 = true
-            }
             if depth < maxDepth {
                 for child in children.values.sorted(by: { $0.path < $1.path })
                 where isDirectory(child) && child.lastPathComponent != "__MACOSX" {
@@ -48,7 +42,7 @@ nonisolated enum EngineDetector {
                 }
             }
         }
-        throw sawRPGMaker2000 ? Failure.rpgMaker2000 : Failure.notFound
+        throw Failure.notFound
     }
 
     // MARK: - Engine markers
@@ -58,6 +52,8 @@ nonisolated enum EngineDetector {
             if js["rmmz_core.js"] != nil { return .mz }
             if js["rpg_core.js"] != nil { return .mv }
         }
+        // RPG Maker 2000/2003: the database and the map tree.
+        if children["rpg_rt.ldb"] != nil, children["rpg_rt.lmt"] != nil { return .rm2k }
         // Encrypted archive or project file, then the data files themselves.
         if children["game.rgss3a"] != nil || children["game.rvproj2"] != nil { return .vxAce }
         if children["game.rgss2a"] != nil || children["game.rvproj"] != nil { return .vx }
@@ -82,16 +78,28 @@ nonisolated enum EngineDetector {
                   let title = json["gameTitle"] as? String else { return nil }
             return nonEmpty(title)
         case .xp, .vx, .vxAce:
-            guard let ini = children["game.ini"], let data = try? Data(contentsOf: ini),
-                  let text = LegacyText.decode(data) else { return nil }
-            for line in text.components(separatedBy: .newlines) {
-                let parts = line.split(separator: "=", maxSplits: 1)
-                if parts.count == 2, parts[0].trimmingCharacters(in: .whitespaces).lowercased() == "title" {
-                    return nonEmpty(String(parts[1]))
-                }
+            return iniValue("title", in: children["game.ini"])
+        case .rm2k:
+            // In the code page of the game's database (Cyrillic, for one, can't be told from the title alone).
+            let codePage = children["rpg_rt.ldb"].flatMap { EasyRPGLauncher.codePage(contentRoot: $0.deletingLastPathComponent()) }
+            let encoding = codePage.map {
+                String.Encoding(rawValue: CFStringConvertEncodingToNSStringEncoding(CFStringConvertWindowsCodepageToEncoding(UInt32($0))))
             }
-            return nil
+            return iniValue("gametitle", in: children["rpg_rt.ini"], encoding: encoding)
         }
+    }
+
+    /// The value of `key` (lower case) in a Windows .ini file written in the author's code page.
+    private static func iniValue(_ key: String, in file: URL?, encoding: String.Encoding? = nil) -> String? {
+        guard let file, let data = try? Data(contentsOf: file),
+              let text = encoding.flatMap({ String(data: data, encoding: $0) }) ?? LegacyText.decode(data) else { return nil }
+        for line in text.components(separatedBy: .newlines) {
+            let parts = line.split(separator: "=", maxSplits: 1)
+            if parts.count == 2, parts[0].trimmingCharacters(in: .whitespaces).lowercased() == key {
+                return nonEmpty(String(parts[1]))
+            }
+        }
+        return nil
     }
 
     // MARK: - Helpers

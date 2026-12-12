@@ -8,6 +8,8 @@
 import Foundation
 
 nonisolated enum GameEngine: String, Codable, Sendable, CaseIterable {
+    /// RPG Maker 2000 and 2003 (one runtime, one file format).
+    case rm2k
     case xp
     case vx
     case vxAce
@@ -16,6 +18,7 @@ nonisolated enum GameEngine: String, Codable, Sendable, CaseIterable {
 
     var displayName: String {
         switch self {
+        case .rm2k: "2000/2003"
         case .xp: "XP"
         case .vx: "VX"
         case .vxAce: "VX Ace"
@@ -24,13 +27,32 @@ nonisolated enum GameEngine: String, Codable, Sendable, CaseIterable {
         }
     }
 
-    /// MV and MZ run in the web runtime; XP/VX/VX Ace in mkxp-z, when this build includes it.
+    /// What runs the game.
+    enum Runtime {
+        /// The game's own JavaScript engine in a web view (MV, MZ).
+        case web
+        /// mkxp-z (XP, VX, VX Ace).
+        case rgss
+        /// EasyRPG Player (2000, 2003).
+        case easyRPG
+    }
+
+    var runtime: Runtime {
+        switch self {
+        case .mv, .mz: .web
+        case .xp, .vx, .vxAce: .rgss
+        case .rm2k: .easyRPG
+        }
+    }
+
+    /// MV and MZ run in the web runtime; the others in mkxp-z or EasyRPG Player, when this build
+    /// includes them (both come with the SDL libraries).
     var isPlayable: Bool {
         usesWebRuntime || MKXPIsAvailable()
     }
 
     var usesWebRuntime: Bool {
-        self == .mv || self == .mz
+        runtime == .web
     }
 }
 

@@ -1,0 +1,97 @@
+EasyRPG Player 0.8.1.1 — https://easyrpg.org
+
+EasyRPG Player is free software under the GNU General Public License, version 3 or later.
+The full license text is in this app under Settings > Legal > GNU General Public License v3.
+
+## License
+
+EasyRPG Player is free software available under the GPLv3 license. See the file
+[COPYING] for license conditions. For Author information see [AUTHORS document].
+
+EasyRPG [Logo] and [Logo2] are licensed under the CC-BY-SA 4.0 license.
+
+
+### 3rd party software
+
+EasyRPG Player makes use of the following 3rd party software:
+
+* [FMMidi] YM2608 FM synthesizer emulator - Copyright (c) 2003-2006 yuno
+  (Yoshio Uno), provided under the (3-clause) BSD license
+* [dr_wav] WAV audio loader and writer - Copyright (c) David Reid, provided
+  under public domain or MIT-0
+
+### 3rd party resources
+
+* [Baekmuk] font family (Korean) - Copyright (c) 1986-2002 Kim Jeong-Hwan,
+  provided under the Baekmuk License
+* [Shinonome] font family (Japanese) - Copyright (c) 1999-2000 Yasuyuki
+  Furukawa and contributors, provided under public domain. Glyphs were added
+  and modified for use in EasyRPG Player, all changes under public domain.
+* [ttyp0] font family - Copyright (c) 2012-2015 Uwe Waldmann, provided under
+  ttyp0 license
+* [WenQuanYi] font family (CJK) - Copyright (c) 2004-2010 WenQuanYi Project
+  Contributors provided under the GPLv2 or later with Font Exception
+* [Teenyicons] Tiny minimal 1px icons - Copyright (c) 2020 Anja van Staden,
+  provided under the MIT license (only used by the Emscripten web shell)
+
+[liblcf]: https://github.com/EasyRPG/liblcf
+[BUILDING document]: docs/BUILDING.md
+[#easyrpg at irc.libera.chat]: https://kiwiirc.com/nextclient/#ircs://irc.libera.chat/#easyrpg?nick=rpgguest??
+[COPYING]: COPYING
+[AUTHORS document]: docs/AUTHORS.md
+[Logo]: resources/logo.png
+[Logo2]: resources/logo2.png
+[FMMidi]: http://unhaut.epizy.com/fmmidi
+[dr_wav]: https://github.com/mackron/dr_libs
+[baekmuk]: https://kldp.net/baekmuk
+[Shinonome]: http://openlab.ring.gr.jp/efont/shinonome
+
+Authors:
+
+EasyRPG Player authors
+======================
+
+* Alberto Leon Meaños (albeleon)
+* Alejandro Marzini (vgvgf)
+* Alessio Tosto (Rinnegatamante)
+* BSzili
+* Carsten Teibes (carstene1ns)
+* Christian Breitwieser (ChrisBreiti)
+* DBLobster
+* Desdaemon
+* Diego Pedraza (zegeri)
+* Dino Suvalic (MakoInfused)
+* Dmytro Kushnariov (rohkea)
+* Dr.XGB (drxgb)
+* Ellie (ell1e on GitHub and Codeberg.org)
+* Enzo "EN.I" Barbaguelatta (elsemieni)
+* Erich Newey (enewey)
+* Florian Ignaz "Spatzenfärber" Eßl (florianessl)
+* Francisco de la Peña (fdelapena)
+* Gabriel Kind (Ghabry)
+* gameblabla
+* Glynn Clements (glynnc)
+* Johann Schopplich (johannschopplich)
+* Jorge "Maker" Feitosa (JorgeMaker8000)
+* Khelifi Mehdi (BlisterB)
+* lumiscosity
+* lychees
+* MackValentine
+* Mariano Javier Suligoy (MarianoGNU)
+* Masanori Kakura (kakurasan)
+* Matthew Fioravante (mateofio)
+* Mauro Junior (jetrotal)
+* MikuChan03
+* Patrick Müssig (Tondorian)
+* Paulo "Zhek" Vizcaino (paulo_v)
+* Primekick
+* rikku
+* rueter37
+* scurest
+* Shin-NiL
+* sorlok
+* t20kdc (20kdc)
+* Takeshi Watanabe (takecheeze)
+* ToolMan2k
+* Tora (aidatorajiro)
+* Tyrone Trevorrow (tyrone-sudeium)

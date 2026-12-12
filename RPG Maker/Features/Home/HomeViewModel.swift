@@ -59,6 +59,12 @@ final class HomeViewModel {
     private(set) var projects: [GameProject] = []
     private(set) var isLoading = false
     var importState: ImportState?
+    /// An encrypted archive waiting for its password. `isRetry` after a wrong password.
+    struct PasswordRequest: Equatable {
+        var group: ArchiveVolumes.Group
+        var isRetry: Bool
+    }
+    var passwordRequest: PasswordRequest?
     var errorMessage: String?
     var toast: Toast?
 
@@ -143,20 +149,42 @@ final class HomeViewModel {
 
     @discardableResult
     func importGame(from url: URL) async -> GameProject? {
+        await importGame(from: ArchiveVolumes.group(around: url))
+    }
+
+    @discardableResult
+    func importGame(from group: ArchiveVolumes.Group, password: String? = nil) async -> GameProject? {
         importState = .importing(progress: 0)
         do {
-            let game = try await importer.importGame(from: url) { progress in
+            let game = try await importer.importGame(from: group, password: password) { progress in
                 Task { @MainActor in self.updateImportProgress(progress) }
             }
             importState = nil
             await load()
             toast = .success(L("Added \(game.name)"))
             return game
+        } catch GameImporter.ImportError.passwordRequired {
+            importState = nil
+            passwordRequest = PasswordRequest(group: group, isRetry: false)
+            return nil
+        } catch GameImporter.ImportError.wrongPassword {
+            importState = nil
+            // A wrong password is found within milliseconds, while the first prompt is still closing;
+            // an alert presented during that animation never shows up properly.
+            try? await Task.sleep(for: .milliseconds(700))
+            passwordRequest = PasswordRequest(group: group, isRetry: true)
+            return nil
         } catch {
             Logger.data.error("Import failed: \(error.localizedDescription)")
             importState = .failed(message: error.localizedDescription)
             return nil
         }
+    }
+
+    /// The user closed the password prompt without a password.
+    func cancelPasswordRequest() {
+        if let request = passwordRequest { GameImporter.removeInboxCopies(of: request.group) }
+        passwordRequest = nil
     }
 
     private func updateImportProgress(_ progress: Double) {

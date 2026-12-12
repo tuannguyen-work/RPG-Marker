@@ -247,7 +247,7 @@ nonisolated struct ZipArchive {
         return components.joined(separator: "/")
     }
 
-    private static func isJunk(_ path: String) -> Bool {
+    static func isJunk(_ path: String) -> Bool {
         path.hasPrefix("__MACOSX/") || path == "__MACOSX" || path.hasSuffix(".DS_Store")
     }
 

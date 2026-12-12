@@ -7,10 +7,43 @@
 
 import SwiftUI
 
-/// State of a running mkxp-z game, shared by its overlay and RGSSPlayerView.
+/// How the overlay reaches the game that is running in an SDL window: mkxp-z (XP, VX, VX Ace) or
+/// EasyRPG Player (2000, 2003).
+struct RuntimeDriver {
+    var setKey: (Int32, Bool) -> Void
+    var setSpeed: (Int) -> Void
+    var setPaused: (Bool) -> Void
+    var requestQuit: () -> Void
+    /// Quick save (1) and load (2), and 0 to withdraw a request.
+    var requestAction: (Int32) -> Void
+    /// The game reads touches as its mouse, and has the extra X, Y, Z and F5 keys.
+    var isRGSS: Bool
+
+    static let mkxp = RuntimeDriver(
+        setKey: { MKXPSetKey($0, $1) },
+        setSpeed: { MKXPSetSpeed(Int32($0)) },
+        setPaused: { MKXPSetPaused($0) },
+        requestQuit: { MKXPRequestQuit() },
+        requestAction: { MKXPRequestGameAction($0) },
+        isRGSS: true
+    )
+
+    static let easyRPG = RuntimeDriver(
+        setKey: { EasyRPGSetKey($0, $1) },
+        setSpeed: { EasyRPGSetSpeed(Int32($0)) },
+        setPaused: { EasyRPGSetPaused($0) },
+        requestQuit: { EasyRPGRequestQuit() },
+        requestAction: { _ in },
+        isRGSS: false
+    )
+}
+
+/// State of a game running in an SDL window (mkxp-z or EasyRPG Player), shared by its overlay and
+/// its player view.
 @Observable
 final class RGSSSession {
     let title: String
+    let driver: RuntimeDriver
     private let gameID: UUID
     private(set) var isPaused = false
     /// Off for games played by touch: this game's choice in the pause menu.
@@ -35,9 +68,37 @@ final class RGSSSession {
     var lastGameAction: (action: Int32, result: Int32)?
     #endif
 
-    init(title: String, gameID: UUID) {
-        self.title = title
-        self.gameID = gameID
+    /// The extra on-screen buttons the player picked for this game.
+    var extraKeys: [GameKey] {
+        didSet { ExtraKeys.set(extraKeys, for: game) }
+    }
+    /// What Reset on the Buttons page goes back to.
+    var defaultExtraKeys: [GameKey] { ExtraKeys.defaults(for: game.engine) }
+    /// Translates the game's text as it is drawn, when the player turned that on for this game.
+    var translator: LiveTranslator?
+    /// Apple's on-device translation works through a session the caption view opens.
+    var onDeviceTranslation: AnyObject?
+    /// The pause menu's Cheats page is open. mkxp-z runs scripts only while the game runs, so the
+    /// game is let go on behind the page.
+    var isCheating = false {
+        didSet {
+            guard isCheating != oldValue, driver.isRGSS, isPaused else { return }
+            driver.setPaused(!isCheating)
+        }
+    }
+    var cheats: GameCheats { driver.isRGSS ? .rgss() : .easyRPG() }
+    /// The pause menu's Buttons page is open.
+    var isEditingKeys = false
+    /// The on-screen keyboard is up.
+    var showsKeyboard = false
+    private let game: GameProject
+
+    init(game: GameProject, driver: RuntimeDriver = .mkxp) {
+        self.title = game.name
+        self.gameID = game.id
+        self.game = game
+        self.driver = driver
+        extraKeys = ExtraKeys.keys(for: game)
         showsControls = ControlsVisibility.isVisible(for: gameID)
     }
 
@@ -66,7 +127,7 @@ final class RGSSSession {
 
     func setSpeed(_ value: Int) {
         speed = value
-        MKXPSetSpeed(Int32(value))
+        driver.setSpeed(value)
     }
 
     /// ×1 → ×3 → ×5 → ×1. Long cutscenes (e.g. Pokémon Insurgence's intro) still drag at ×3.
@@ -78,7 +139,7 @@ final class RGSSSession {
     func setPaused(_ paused: Bool) {
         guard paused != isPaused else { return }
         isPaused = paused
-        MKXPSetPaused(paused)
+        driver.setPaused(paused)
     }
 
     func appDidBecomeActive() {
@@ -103,13 +164,13 @@ final class RGSSSession {
     /// Asks the game to save or load; the game does it once the player is free on the map.
     func request(_ action: GameAction) {
         setPaused(false)
-        MKXPRequestGameAction(action.rawValue)
+        driver.requestAction(action.rawValue)
         pendingAction?.cancel()
         pendingAction = Task { [weak self] in
             // The game answers within a frame or two; no answer means it's stuck in a long wait.
             try? await Task.sleep(for: .seconds(4))
             guard !Task.isCancelled, let self else { return }
-            MKXPRequestGameAction(0)
+            driver.requestAction(0)
             showToast(action == .save ? "Couldn't save right now" : "Couldn't load right now", isError: true)
         }
     }
@@ -146,13 +207,28 @@ final class RGSSSession {
         }
     }
 
+    /// Set by the player view: keeps a copy of the game's saves (SaveSnapshots). False when the
+    /// game has no saves yet.
+    var takeSnapshot: (() async -> Bool)?
+
+    /// From the pause menu.
+    func snapshot() {
+        guard let takeSnapshot else { return }
+        Task {
+            let saved = await takeSnapshot()
+            showToast(saved ? "Snapshot saved" : "Save in the game first", isError: !saved)
+        }
+    }
+
     func quit() {
         // A halted game can't process the quit request.
         setPaused(false)
-        MKXPRequestQuit()
+        driver.requestQuit()
     }
 
-    /// SDL scancodes for mkxp-z's default bindings (src/input/keybindings.cpp).
+    /// SDL scancodes for mkxp-z's default bindings (src/input/keybindings.cpp). EasyRPG Player's
+    /// defaults agree on the ones its games use: arrows, Return (decision), X and Escape (cancel,
+    /// which opens the menu) and Shift.
     func handle(_ button: GamepadButton, isPressed: Bool) {
         let scancode: Int32 = switch button {
         case .up: 82
@@ -163,14 +239,69 @@ final class RGSSSession {
         case .cancel: 27   // X → Input::B
         case .menu: 41     // Escape → Input::B (opens the menu)
         case .turbo: 225   // Left Shift → Input::A (dash)
-        case .x: 4         // A → Input::X
-        case .y: 22        // S → Input::Y
-        case .z: 7         // D → Input::Z
-        case .f5: 62       // F5 → Input::F5 (Essentials: registered item)
+        case .key(let key): key.scancode
         }
-        MKXPSetKey(scancode, isPressed)
+        driver.setKey(scancode, isPressed)
     }
 }
+
+#if DEBUG
+extension RGSSSession {
+    /// `-sessionScript "w:5;pause;w:3;resume;speed:3;w:4;speed:1;key:40;keys:Q,W;keyboard;editkeys;quit"`: once the game has
+    /// loaded, do what the pause menu and the controls do, step by step (w: seconds to wait,
+    /// key: an SDL scancode tapped). Each step is printed as "[SESSION] step".
+    func runDebugScript() async {
+        let arguments = ProcessInfo.processInfo.arguments
+        guard let index = arguments.firstIndex(of: "-sessionScript"), arguments.indices.contains(index + 1) else { return }
+        while isLoading {
+            guard (try? await Task.sleep(for: .milliseconds(200))) != nil else { return }
+        }
+        for step in arguments[index + 1].split(separator: ";") {
+            let parts = step.split(separator: ":", maxSplits: 1)
+            let value = parts.count > 1 ? String(parts[1]) : ""
+            switch parts.first.map(String.init) {
+            case "w": guard (try? await Task.sleep(for: .seconds(Double(value) ?? 1))) != nil else { return }
+            case "pause": setPaused(true)
+            case "resume": setPaused(false)
+            case "speed": setSpeed(Int(value) ?? 1)
+            case "key":
+                driver.setKey(Int32(value) ?? 40, true)
+                try? await Task.sleep(for: .milliseconds(120))
+                driver.setKey(Int32(value) ?? 40, false)
+            case "snapshot": snapshot()
+            case "keys": extraKeys = value.split(separator: ",").compactMap { GameKey.named(String($0)) }
+            case "keyboard": showsKeyboard = value != "off"
+            case "cheats":
+                setPaused(true)
+                isCheating = true
+            case "gold": await cheats.addGold(Int(value) ?? 1000)
+            case "heal": await cheats.healParty()
+            case "level": await cheats.levelUp()
+            case "through": await cheats.setWalkThroughWalls(value != "off")
+            case "list":
+                let entries = await cheats.list(GameCheats.List(rawValue: value) ?? .items)
+                print("[CHEAT] \(value): \(entries.count) entries, first: \(entries.prefix(3).map { "\($0.id)=\($0.value) \($0.name)" })")
+            case "setitem":
+                let parts = value.split(separator: ",").compactMap { Int($0) }
+                if parts.count == 2, let entry = await cheats.list(.items).first(where: { $0.id == parts[0] }) {
+                    await cheats.set(.items, entry, parts[1])
+                }
+            case "setvar":
+                let parts = value.split(separator: ",").compactMap { Int($0) }
+                if parts.count == 2 { await cheats.set(.variables, GameCheats.Entry(id: parts[0], name: "", value: 0), parts[1]) }
+            case "editkeys":
+                setPaused(true)
+                isEditingKeys = true
+            case "save": request(.save)
+            case "load": request(.load)
+            case "quit": quit()
+            default: continue
+            }
+            print("[SESSION] \(step)")
+        }
+    }
+}
+#endif
 
 /// ×1 / ×3 / ×5 in the top-right corner: one tap changes the game speed.
 struct SpeedPicker: View {
@@ -286,7 +417,7 @@ struct RGSSOverlayView: View {
 
     var body: some View {
         ZStack {
-            if !session.isLoading && !session.isPaused {
+            if !session.isLoading && !session.isPaused && session.driver.isRGSS {
                 // Under the controls: touches that miss them go to the game, as its mouse.
                 GameTouchSurface()
                     .ignoresSafeArea()
@@ -297,8 +428,26 @@ struct RGSSOverlayView: View {
                     .transition(.opacity)
             }
 
+            if let translator = session.translator, !session.isPaused, !session.isLoading {
+                TranslationCaptionView(translator: translator, onDevice: session.onDeviceTranslation)
+                    .zIndex(1)
+            }
+
+            if session.showsKeyboard && !session.isPaused && !session.isLoading {
+                OnScreenKeyboardView { key, isPressed in
+                    session.handle(.key(key), isPressed: isPressed)
+                } onClose: {
+                    session.showsKeyboard = false
+                }
+                .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .bottom)
+                .padding(.bottom, 6)
+                .transition(.move(edge: .bottom).combined(with: .opacity))
+                .zIndex(2)
+            }
+
             if session.showsControls && !session.isPaused && !session.isLoading {
-                VirtualGamepadView(turboTitle: "Dash", showsExtraKeys: true) { button, isPressed in
+                // 2000/2003: the fourth button is the Shift key some games read.
+                VirtualGamepadView(turboTitle: session.driver.isRGSS ? "Dash" : "Shift", extraKeys: session.extraKeys) { button, isPressed in
                     session.handle(button, isPressed: isPressed)
                 }
                 .ignoresSafeArea(edges: .horizontal)
@@ -402,17 +551,46 @@ struct RGSSOverlayView: View {
                     }
                 }
 
-                Button {
-                    session.toggleControls()
-                } label: {
-                    Text(session.showsControls ? "Hide Controls" : "Show Controls").frame(maxWidth: .infinity)
+                HStack(spacing: 10) {
+                    Button {
+                        session.toggleControls()
+                    } label: {
+                        Text(session.showsControls ? "Hide Controls" : "Show Controls").frame(maxWidth: .infinity)
+                    }
+                    Button {
+                        session.snapshot()
+                    } label: {
+                        Text("Snapshot").frame(maxWidth: .infinity)
+                    }
                 }
                 .buttonStyle(.pixelSecondary)
 
-                Button {
-                    session.quit()
-                } label: {
-                    Text("Quit Game").frame(maxWidth: .infinity)
+                HStack(spacing: 10) {
+                    Button {
+                        session.isEditingKeys = true
+                    } label: {
+                        Text("Buttons").frame(maxWidth: .infinity)
+                    }
+                    Button {
+                        session.showsKeyboard = true
+                        session.setPaused(false)
+                    } label: {
+                        Text("Keyboard").frame(maxWidth: .infinity)
+                    }
+                }
+                .buttonStyle(.pixelSecondary)
+
+                HStack(spacing: 10) {
+                    Button {
+                        session.isCheating = true
+                    } label: {
+                        Text("Cheats").frame(maxWidth: .infinity)
+                    }
+                    Button {
+                        session.quit()
+                    } label: {
+                        Text("Quit Game").frame(maxWidth: .infinity)
+                    }
                 }
                 .buttonStyle(.pixelSecondary)
 
@@ -420,9 +598,23 @@ struct RGSSOverlayView: View {
                     .font(Theme.Fonts.caption)
                     .foregroundStyle(Theme.Colors.textSecondary)
             }
-            .padding(22)
-            .frame(width: 380)
+            .padding(.horizontal, 22)
+            .padding(.vertical, 14)
+            .frame(width: 400)
             .pixelFrame(.window)
+            .opacity(session.isEditingKeys || session.isCheating ? 0 : 1)
+
+            if session.isCheating {
+                CheatsView(cheats: session.cheats) {
+                    session.isCheating = false
+                }
+            }
+
+            if session.isEditingKeys {
+                KeysEditorView(selection: $session.extraKeys, defaults: session.defaultExtraKeys) {
+                    session.isEditingKeys = false
+                }
+            }
         }
     }
 }

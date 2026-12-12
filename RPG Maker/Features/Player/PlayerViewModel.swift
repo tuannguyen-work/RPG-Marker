@@ -6,6 +6,7 @@
 //
 
 import Foundation
+import SwiftUI
 import Observation
 import os
 
@@ -34,6 +35,7 @@ final class PlayerViewModel {
         self.directories = directories
         self.repository = repository
         showsControls = ControlsVisibility.isVisible(for: game.id)
+        extraKeys = ExtraKeys.keys(for: game)
     }
 
     /// From the pause menu: remembered for this game.
@@ -47,7 +49,24 @@ final class PlayerViewModel {
         GameAudioSession.begin()
         do {
             let store = GameSaveStore(directory: directories.saveDirectory(for: game.id))
-            let session = try await WebGameSession.make(contentRoot: directories.contentRoot(for: game), engine: game.engine, saveStore: store)
+            var translation = await Task.detached { [game, directories] in
+                TranslationTable.load(for: game, directories: directories)
+            }.value
+            // Live translation: what earlier sessions translated is in the table from the start.
+            let live = LiveTranslation.setup(for: game, directories: directories)
+            if let live {
+                translation.merge(live.translator.knownTranslations) { table, _ in table }
+            }
+            let session = try await WebGameSession.make(contentRoot: directories.contentRoot(for: game), engine: game.engine,
+                                                        saveStore: store, translation: translation, reportsText: live != nil)
+            if let live {
+                session.onText = { [weak translator = live.translator] raw, converted, isMessage in
+                    translator?.received(raw: raw, converted: converted, isMessage: isMessage)
+                }
+                live.translator.onTranslations = { [weak session] entries in session?.addTranslations(entries) }
+                translator = live.translator
+                onDeviceTranslation = live.onDevice
+            }
             session.onScreenSize = { [weak self] size in self?.gameSize = size }
             self.session = session
             activeSince = .now
@@ -61,6 +80,7 @@ final class PlayerViewModel {
 
     /// Records play time and makes sure every save reached the disk.
     func stop() async {
+        translator?.finish()
         await recordProgress()
         session?.tearDown()
         session = nil
@@ -91,6 +111,49 @@ final class PlayerViewModel {
     func toggleSpeed() {
         speed = speed == 1 ? 3 : 1
         session?.setSpeed(speed)
+    }
+
+    // MARK: - Live translation
+
+    /// Translates the game's text as it is drawn, when the player turned that on for this game.
+    private(set) var translator: LiveTranslator?
+    /// Apple's on-device translation works through a session the caption view opens.
+    private(set) var onDeviceTranslation: AnyObject?
+
+    // MARK: - Extra keys
+
+    /// The extra on-screen buttons the player picked for this game.
+    var extraKeys: [GameKey] = [] {
+        didSet { ExtraKeys.set(extraKeys, for: game) }
+    }
+    /// The pause menu's Cheats page is open.
+    var isCheating = false
+    /// The pause menu's Buttons page is open.
+    var isEditingKeys = false
+    /// The on-screen keyboard is up.
+    var showsKeyboard = false
+
+    // MARK: - Save snapshots
+
+    /// Short message over the game, e.g. "Snapshot saved".
+    private(set) var toast: GameToast?
+    private var toastDismissal: Task<Void, Never>?
+
+    /// From the pause menu: keeps a copy of the game's saves, with the screen as its picture.
+    func snapshot() async {
+        guard let session else { return }
+        await session.flushSaves()
+        let picture = await session.capture().flatMap { GameScreenshot.jpeg(from: $0) }
+        let saved = await Task.detached { [game, directories] in
+            (try? SaveSnapshots(game: game, directories: directories).create(thumbnail: picture)) != nil
+        }.value
+        toast = GameToast(message: saved ? "Snapshot saved" : "Save in the game first", isError: !saved)
+        toastDismissal?.cancel()
+        toastDismissal = Task { [weak self] in
+            try? await Task.sleep(for: .seconds(2.5))
+            guard !Task.isCancelled else { return }
+            self?.toast = nil
+        }
     }
 
     // MARK: - Play time

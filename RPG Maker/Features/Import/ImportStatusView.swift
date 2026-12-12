@@ -97,6 +97,6 @@ struct PixelProgressBar: View {
 }
 
 #Preview("Failed") {
-    ImportStatusView(state: .failed(message: "RPG Maker 2000 and 2003 games aren't supported yet.")) {}
+    ImportStatusView(state: .failed(message: "No RPG Maker game was found in this file.")) {}
         .background { AppBackground() }
 }

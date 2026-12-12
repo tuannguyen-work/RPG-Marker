@@ -332,6 +332,7 @@ struct EngineFilesDiagram: View {
         (.vxAce, ["Game.rgss3a", "or Data/*.rvdata2"]),
         (.vx, ["Game.rgss2a", "or Data/*.rvdata"]),
         (.xp, ["Game.rgssad", "or Data/*.rxdata"]),
+        (.rm2k, ["RPG_RT.ldb", "RPG_RT.lmt"]),
     ]
 
     var body: some View {
@@ -339,7 +340,7 @@ struct EngineFilesDiagram: View {
             ForEach(rows, id: \.engine) { row in
                 HStack(alignment: .firstTextBaseline, spacing: 10) {
                     EngineBadge(engine: row.engine)
-                        .frame(width: 64, alignment: .leading)
+                        .frame(width: 92, alignment: .leading)
                     VStack(alignment: .leading, spacing: 2) {
                         ForEach(row.hints, id: \.self) { hint in
                             Text(hint)
@@ -353,21 +354,6 @@ struct EngineFilesDiagram: View {
                 }
                 .accessibilityElement(children: .combine)
             }
-            Divider().overlay(Theme.Colors.textSecondary.opacity(0.3))
-            HStack(alignment: .firstTextBaseline, spacing: 10) {
-                Text("2000/2003")
-                    .font(Theme.Fonts.pixelLabel)
-                    .foregroundStyle(Theme.Colors.textSecondary)
-                    .frame(width: 64, alignment: .leading)
-                Text("RPG_RT.exe")
-                    .font(.system(size: 12, weight: .medium, design: .monospaced))
-                    .foregroundStyle(Theme.Colors.textSecondary)
-                Spacer()
-                Image(systemName: "xmark.circle.fill")
-                    .foregroundStyle(Theme.Colors.ember)
-            }
-            .accessibilityElement(children: .combine)
-            .accessibilityLabel("RPG Maker 2000 and 2003, with RPG_RT.exe: not supported")
         }
     }
 }

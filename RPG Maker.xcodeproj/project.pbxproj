@@ -327,6 +327,8 @@
 				OTHER_LDFLAGS = (
 					"$(inherited)",
 					"-lmkxpz-all",
+					"-larchive-all",
+					"-leasyrpg-all",
 					"-lc++",
 					"-lz",
 					"-liconv",
@@ -408,6 +410,8 @@
 				OTHER_LDFLAGS = (
 					"$(inherited)",
 					"-lmkxpz-all",
+					"-larchive-all",
+					"-leasyrpg-all",
 					"-lc++",
 					"-lz",
 					"-liconv",

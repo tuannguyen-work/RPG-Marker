@@ -11,8 +11,8 @@ enum GamepadButton: Hashable, Sendable {
     case up, down, left, right
     case confirm, cancel
     case menu, turbo
-    /// Extra RGSS buttons (keyboard A, S, D and F5), shown for XP/VX/VX Ace games only.
-    case x, y, z, f5
+    /// A keyboard key: a game's extra buttons, the on-screen keyboard, a hardware keyboard.
+    case key(GameKey)
 }
 
 /// On-screen controller overlay. Reports every press and release through `onChange`.
@@ -22,9 +22,9 @@ struct VirtualGamepadView: View {
     var coversGame = false
     /// The small button next to Menu: fast-forward for MV/MZ, dash for XP/VX/VX Ace.
     var turboTitle: LocalizedStringKey = "Turbo"
-    /// X, Y, Z and F5 above Menu, for XP/VX/VX Ace games (e.g. autorun, DexNav and the registered
-    /// item in Pokémon Essentials games).
-    var showsExtraKeys = false
+    /// The game's extra buttons, above Menu: X, Y, Z and F5 for XP/VX/VX Ace games unless the player
+    /// chose others (pause menu → Buttons).
+    var extraKeys: [GameKey] = []
     var onChange: (GamepadButton, _ isPressed: Bool) -> Void
 
     /// Width each side needs for the controls not to overlap the game.
@@ -51,15 +51,24 @@ struct VirtualGamepadView: View {
             SmallPadButton(title: "Menu", button: .menu, onChange: onChange)
                 .scaleEffect(layout.scale)
                 .position(layout.menu)
-            if showsExtraKeys {
+            if !extraKeys.isEmpty {
+                // The first four sit above Menu, the next four above Turbo on the other side.
                 HStack(spacing: 2) {
-                    KeyPadButton(title: "X", button: .x, onChange: onChange)
-                    KeyPadButton(title: "Y", button: .y, onChange: onChange)
-                    KeyPadButton(title: "Z", button: .z, onChange: onChange)
-                    KeyPadButton(title: "F5", button: .f5, onChange: onChange)
+                    ForEach(extraKeys.prefix(4)) { key in
+                        KeyPadButton(title: key.label, button: .key(key), onChange: onChange)
+                    }
                 }
                 .scaleEffect(layout.scale)
                 .position(layout.extraKeys)
+                if extraKeys.count > 4 {
+                    HStack(spacing: 2) {
+                        ForEach(extraKeys.dropFirst(4).prefix(4)) { key in
+                            KeyPadButton(title: key.label, button: .key(key), onChange: onChange)
+                        }
+                    }
+                    .scaleEffect(layout.scale)
+                    .position(layout.moreExtraKeys)
+                }
             }
         }
         .opacity(coversGame ? opacity * 0.5 : opacity)
@@ -81,6 +90,7 @@ struct GamepadLayout {
     let cancel: CGPoint
     let menu: CGPoint
     let extraKeys: CGPoint
+    let moreExtraKeys: CGPoint
 
     /// From the screen edge: clears the Dynamic Island (either side) and keeps the buttons under
     /// the thumbs rather than at the very edge.
@@ -107,6 +117,8 @@ struct GamepadLayout {
         menu = CGPoint(x: aX - 40 * scale, y: thumbY - 78 * scale)
         // XP/VX/VX Ace extra keys: a row above Menu, out of the way of A and B.
         extraKeys = CGPoint(x: aX - 18 * scale, y: thumbY - 126 * scale)
+        // A second row of extra keys: above Turbo, below the pause button.
+        moreExtraKeys = CGPoint(x: dpadX + 22 * scale, y: turbo.y - 40 * scale)
     }
 }
 
@@ -315,6 +327,8 @@ private struct KeyPadButton: View {
     var body: some View {
         Text(title)
             .font(Theme.Fonts.pixelLabel)
+            .lineLimit(1)
+            .minimumScaleFactor(0.5)
             .foregroundStyle(isPressed ? Theme.Colors.background : Theme.Colors.textPrimary)
             .frame(width: 30, height: 30)
             .background {

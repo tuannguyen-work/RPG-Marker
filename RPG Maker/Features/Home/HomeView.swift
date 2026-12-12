@@ -31,9 +31,9 @@ struct HomeView: View {
 
     private let columns = [GridItem(.adaptive(minimum: 150), spacing: 14)]
 
-    /// 7z and RAR can be picked so the user gets a clear "not supported yet" message instead of a greyed-out file.
-    private static let importableTypes: [UTType] = [.zip, .folder]
-        + ["7z", "rar"].compactMap { UTType(filenameExtension: $0) }
+    /// Any file can be picked: the parts of a split archive have endings like ".001" and ".r00",
+    /// which no archive type covers. A file that isn't a game gets a clear message instead.
+    private static let importableTypes: [UTType] = [.archive, .folder, .data]
 
     var body: some View {
         Group {
@@ -99,10 +99,14 @@ struct HomeView: View {
             }
         }
         .animation(.spring(response: 0.4, dampingFraction: 0.8), value: isSyncingSaves)
-        .fileImporter(isPresented: $isFilePickerPresented, allowedContentTypes: Self.importableTypes) { result in
-            guard case .success(let url) = result else { return }
-            importGame(from: url)
+        .fileImporter(isPresented: $isFilePickerPresented, allowedContentTypes: Self.importableTypes,
+                      allowsMultipleSelection: true) { result in
+            guard case .success(let urls) = result, !urls.isEmpty else { return }
+            importGames(from: urls)
         }
+        .modifier(ArchivePasswordPrompt(viewModel: viewModel) { group, password in
+            importGame(from: group, password: password)
+        })
         // "Open in…" / share sheet from Files and other apps.
         .onOpenURL { url in
             guard url.isFileURL else { return }
@@ -163,14 +167,17 @@ struct HomeView: View {
                 #endif
             }
         }) { game in
-            if game.engine.usesWebRuntime {
+            switch game.engine.runtime {
+            case .web:
                 PlayerView(viewModel: PlayerViewModel(
                     game: game,
                     directories: dependencies.directories,
                     repository: dependencies.projectRepository
                 ))
-            } else {
+            case .rgss:
                 RGSSPlayerView(game: game, directories: dependencies.directories, repository: dependencies.projectRepository)
+            case .easyRPG:
+                EasyRPGPlayerView(game: game, directories: dependencies.directories, repository: dependencies.projectRepository)
             }
         }
         .task {
@@ -198,6 +205,26 @@ struct HomeView: View {
                let language = AppLanguage(rawValue: arguments[index + 1]), AppLanguage.current != language {
                 try? await Task.sleep(for: .seconds(2))
                 AppLanguage.select(language)
+            }
+            // `-applyPatch <part of a name> <path>` (may be given several times): apply a patch or a
+            // translation table to a game, as Apply a Patch in its details does. Runs before `-autoplay`.
+            for index in arguments.indices where arguments[index] == "-applyPatch" && arguments.indices.contains(index + 2) {
+                guard let game = viewModel.projects.first(where: { $0.name.localizedCaseInsensitiveContains(arguments[index + 1]) }) else { continue }
+                let group = ArchiveVolumes.group(around: URL(filePath: arguments[index + 2]))
+                let directories = dependencies.directories
+                let result = await Task.detached {
+                    Result { try GamePatcher.apply(group, password: nil, to: game, directories: directories) { _ in } }
+                }.value
+                print("[PATCH] \(game.name) <- \(group.first.lastPathComponent): \(result)")
+            }
+            // `-restoreLatestSnapshot <part of a name>`: restore the game's newest manual snapshot, as its
+            // details screen does.
+            if let index = arguments.firstIndex(of: "-restoreLatestSnapshot"), arguments.indices.contains(index + 1),
+               let game = viewModel.projects.first(where: { $0.name.localizedCaseInsensitiveContains(arguments[index + 1]) }) {
+                let store = SaveSnapshots(game: game, directories: dependencies.directories)
+                if let snapshot = store.list().first(where: { $0.kind == .manual }) {
+                    print("[SNAPSHOT] restore \(snapshot.id): \(Result { try store.restore(snapshot) })")
+                }
             }
             if let index = arguments.firstIndex(of: "-autoplay") {
                 let name = arguments.indices.contains(index + 1) ? arguments[index + 1] : ""
@@ -237,9 +264,24 @@ struct HomeView: View {
     }
 
     private func importGame(from url: URL) {
+        importGame(from: ArchiveVolumes.group(around: url), password: nil)
+    }
+
+    private func importGame(from group: ArchiveVolumes.Group, password: String?) {
         Task {
             // A game played before on this or another device gets its iCloud saves back.
-            if let game = await viewModel.importGame(from: url) {
+            if let game = await viewModel.importGame(from: group, password: password) {
+                await dependencies.cloudSaves.sync(game)
+            }
+        }
+    }
+
+    /// Several picked files: the parts of one split archive, or several games.
+    private func importGames(from urls: [URL]) {
+        guard urls.count > 1 else { return importGame(from: urls[0]) }
+        Task {
+            for group in ArchiveVolumes.groups(of: urls) {
+                guard let game = await viewModel.importGame(from: group) else { break }
                 await dependencies.cloudSaves.sync(game)
             }
         }
@@ -407,4 +449,56 @@ private extension View {
     }
     .environment(dependencies)
     .preferredColorScheme(.dark)
+}
+
+/// Asks for the password of an encrypted archive, then imports it again.
+private struct ArchivePasswordPrompt: ViewModifier {
+    @Bindable var viewModel: HomeViewModel
+    let onSubmit: (ArchiveVolumes.Group, String) -> Void
+    @State private var password = ""
+
+    func body(content: Content) -> some View {
+        content.alert(
+            viewModel.passwordRequest?.isRetry == true ? Text("Wrong Password") : Text("Password Required"),
+            isPresented: Binding(get: { viewModel.passwordRequest != nil }, set: { if !$0 { viewModel.cancelPasswordRequest() } }),
+            presenting: viewModel.passwordRequest
+        ) { request in
+            SecureField("Password", text: $password)
+                .textInputAutocapitalization(.never)
+                .autocorrectionDisabled()
+            Button("Import") {
+                let entered = password
+                password = ""
+                viewModel.passwordRequest = nil
+                onSubmit(request.group, entered)
+            }
+            Button("Cancel", role: .cancel) {
+                password = ""
+                viewModel.cancelPasswordRequest()
+            }
+        } message: { request in
+            Text(request.isRetry ? "That password didn't work. Check it and try again." : "This archive is protected with a password.")
+        }
+        #if DEBUG
+        // `-archivePasswords wrong,right`: answer each password prompt with the next entry, 3 s after
+        // it appears (the simulator's alert can't be typed into from a script).
+        .onChange(of: viewModel.passwordRequest) { _, request in
+            guard let request, let index = ProcessInfo.processInfo.arguments.firstIndex(of: "-archivePasswords"),
+                  ProcessInfo.processInfo.arguments.indices.contains(index + 1) else { return }
+            let passwords = ProcessInfo.processInfo.arguments[index + 1].split(separator: ",").map(String.init)
+            guard debugAnswers < passwords.count else { return }
+            let answer = passwords[debugAnswers]
+            debugAnswers += 1
+            Task {
+                try? await Task.sleep(for: .seconds(3))
+                viewModel.passwordRequest = nil
+                onSubmit(request.group, answer)
+            }
+        }
+        #endif
+    }
+
+    #if DEBUG
+    @State private var debugAnswers = 0
+    #endif
 }
