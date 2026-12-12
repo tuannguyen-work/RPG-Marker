@@ -16,7 +16,8 @@ PREBUILT="$ROOT/ThirdParty/Prebuilt/$PLATFORM"
 [ -f "$OUT/libmkxpz-all.a" ] && [ -d "$ASSETS/Shaders" ] || { echo "Build it first: scripts/ci_build_mkxp.sh $PLATFORM" >&2; exit 1; }
 
 INPUTS=$("$ROOT/scripts/ci_build_mkxp.sh" --inputs)
-rm -rf "$PREBUILT" && mkdir -p "$PREBUILT"
+# Only this script's files: the folder also holds the archive reader (update_prebuilt_archive.sh).
+rm -rf "$PREBUILT/Assets.bundle" && mkdir -p "$PREBUILT"
 cp "$OUT/libmkxpz-all.a" "$PREBUILT/"
 cp -R "$ASSETS" "$PREBUILT/Assets.bundle"
 echo "$INPUTS" > "$PREBUILT/.inputs"

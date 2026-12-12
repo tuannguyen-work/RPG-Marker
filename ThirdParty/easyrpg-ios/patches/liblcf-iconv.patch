@@ -1,0 +1,159 @@
+diff --git a/src/encoder.cpp b/src/encoder.cpp
+index c900058..b03fbc3 100644
+--- a/src/encoder.cpp
++++ b/src/encoder.cpp
+@@ -24,6 +24,8 @@
+ #	include <icu.h>
+ #else
+ #   include <cstdint>
++#   include <cerrno>
++#   include <iconv.h>
+ #endif
+ 
+ #ifdef _WIN32
+@@ -110,12 +112,28 @@ void Encoder::Init() {
+ 	_conv_runtime = conv_runtime;
+ 	_conv_storage = conv_storage;
+ #else
+-	if (storage_encoding != "windows-1252") {
++	// Without ICU the conversion is done by iconv, which knows the Windows code pages by number:
++	// "ibm-943_P15A-2003" is code page 932, "windows-949-2000" is 949, "windows-1252" is 1252.
++	std::string name = storage_encoding;
++	if (name.rfind("ibm-943", 0) == 0) {
++		name = "CP932";
++	} else if (name.rfind("windows-", 0) == 0 && atoi(name.c_str() + 8) > 0) {
++		name = "CP" + std::to_string(atoi(name.c_str() + 8));
++	}
++
++	iconv_t decode = iconv_open("UTF-8", name.c_str());
++	iconv_t encode = iconv_open(name.c_str(), "UTF-8");
++	if (decode == (iconv_t)-1 || encode == (iconv_t)-1) {
++		Log::Error("iconv_open() error for encoding \"%s\"", name.c_str());
++		if (decode != (iconv_t)-1) iconv_close(decode);
++		if (encode != (iconv_t)-1) iconv_close(encode);
+ 		return;
+ 	}
+ 
++	_iconv_decode = decode;
++	_iconv_encode = encode;
+ 	_conv_runtime = 65001;
+-	_conv_storage = 1252;
++	_conv_storage = 1;
+ #endif
+ }
+ 
+@@ -156,62 +174,47 @@ void Encoder::Convert(std::string& str, UConverter* conv_dst, UConverter* conv_s
+ 	str.assign(_buffer.data(), dst_p);
+ }
+ #else
++void Encoder::Reset() {
++	if (_iconv_decode) {
++		iconv_close((iconv_t)_iconv_decode);
++		_iconv_decode = nullptr;
++	}
++	if (_iconv_encode) {
++		iconv_close((iconv_t)_iconv_encode);
++		_iconv_encode = nullptr;
++	}
++	_conv_runtime = 0;
++	_conv_storage = 0;
++}
++
+ void Encoder::Convert(std::string& str, int conv_dst, int) {
+-	if (str.empty()) {
++	iconv_t conv = (iconv_t)(conv_dst == 65001 ? _iconv_decode : _iconv_encode);
++	if (str.empty() || !conv) {
+ 		return;
+ 	}
+ 
+-	size_t buf_idx = 0;
+-
+-	if (conv_dst == 65001) {
+-		// From 1252 to UTF-8
+-		// Based on https://stackoverflow.com/q/4059775/
+-		_buffer.resize(str.size() * 2 + 1);
+-
+-		for (unsigned char ch: str) {
+-			if (ch < 0x80) {
+-				_buffer[buf_idx] = static_cast<char>(ch);
+-			} else {
+-				_buffer[buf_idx] = static_cast<char>(0xC0 | (ch >> 6));
+-				++buf_idx;
+-				_buffer[buf_idx] = static_cast<char>(0x80 | (ch & 0x3F));
+-			}
++	_buffer.resize(str.size() * 4 + 16);
++	char* src = const_cast<char*>(str.data());
++	size_t src_left = str.size();
++	char* dst = _buffer.data();
++	size_t dst_left = _buffer.size();
+ 
+-			++buf_idx;
++	iconv(conv, nullptr, nullptr, nullptr, nullptr);
++	while (src_left > 0) {
++		if (iconv(conv, &src, &src_left, &dst, &dst_left) != (size_t)-1) {
++			break;
+ 		}
+-	} else {
+-		// From UTF-8 to 1252
+-		// Based on https://stackoverflow.com/q/23689733/
+-		_buffer.resize(str.size() + 1);
+-		uint32_t codepoint;
+-
+-		for (size_t str_idx = 0; str_idx < str.size(); ++str_idx) {
+-			unsigned char ch = str[str_idx];
+-			if (ch <= 0x7F) {
+-				codepoint = ch;
+-			} else if (ch <= 0xBF) {
+-				codepoint = (codepoint << 6) | (ch & 0x3F);
+-			} else if (ch <= 0xDF) {
+-				codepoint = ch & 0x1F;
+-			} else if (ch <= 0xEF) {
+-				codepoint = ch & 0x0F;
+-			} else {
+-				codepoint = ch & 0x07;
+-			}
+-			++str_idx;
+-			ch = str[str_idx];
+-			if (((ch & 0xC0) != 0x80) && (codepoint <= 0x10ffff)) {
+-				if (codepoint <= 255) {
+-					_buffer[buf_idx] = static_cast<char>(codepoint);
+-				} else {
+-					_buffer[buf_idx] = '?';
+-				}
+-			}
+-			++buf_idx;
++		if (errno == E2BIG || dst_left == 0) {
++			break;
+ 		}
++		// A byte sequence the encoding doesn't have: keep going after a placeholder.
++		++src;
++		--src_left;
++		*dst++ = '?';
++		--dst_left;
+ 	}
+ 
+-	str.assign(_buffer.data(), buf_idx);
++	str.assign(_buffer.data(), dst);
+ }
+ #endif
+ 
+diff --git a/src/lcf/encoder.h b/src/lcf/encoder.h
+index d9d1db5..8dbd1ff 100644
+--- a/src/lcf/encoder.h
++++ b/src/lcf/encoder.h
+@@ -56,11 +56,14 @@ class Encoder {
+ 		UConverter* _conv_runtime = nullptr;
+ #else
+ 		void Init();
+-		void Reset() {}
++		void Reset();
+ 		void Convert(std::string& str, int conv_dst, int conv_src);
+ 
+ 		int _conv_storage = 0;
+ 		int _conv_runtime = 0;
++		// iconv descriptors: storage encoding -> UTF-8 and back (builds without ICU).
++		void* _iconv_decode = nullptr;
++		void* _iconv_encode = nullptr;
+ #endif
+ 		std::vector<char> _buffer;
+ 		std::string _encoding;

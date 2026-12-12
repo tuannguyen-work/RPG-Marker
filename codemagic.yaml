@@ -31,6 +31,10 @@ workflows:
     scripts:
       - name: Prepare the XP/VX/VX Ace runtime (prebuilt mkxp-z)
         script: MKXP_CACHE="$HOME/mkxp-cache" scripts/ci_build_mkxp.sh iphoneos
+      - name: Prepare the archive reader (prebuilt libarchive)
+        script: scripts/ci_build_archive.sh iphoneos
+      - name: Prepare the 2000/2003 runtime (prebuilt EasyRPG Player)
+        script: scripts/ci_build_easyrpg.sh iphoneos
       - name: Initialize keychain
         script: keychain initialize
       - name: Fetch (or create) the App Store distribution certificate & profile

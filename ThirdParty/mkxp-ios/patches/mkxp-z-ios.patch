@@ -1,3 +1,49 @@
+diff --git a/binding/audio-binding.cpp b/binding/audio-binding.cpp
+index 1e6d177..f63b143 100644
+--- a/binding/audio-binding.cpp
++++ b/binding/audio-binding.cpp
+@@ -24,6 +24,14 @@
+ #include "binding-util.h"
+ #include "exception.h"
+ 
++// A sound the game doesn't ship is skipped instead of stopping the game. Most often it is one from
++// the RPG Maker RTP (system sounds), which Windows players have installed and this device has not.
++#define PLAY_OR_SKIP(call) \
++	try { call; } catch (const Exception &e) { \
++		if (e.type != Exception::NoFileError) throw; \
++		fprintf(stderr, "[MKXP-Z] Missing audio skipped: %s\n", filename); \
++	}
++
+ #define DEF_PLAY_STOP_POS(entity) \
+ 	RB_METHOD_GUARD(audio_##entity##Play) \
+ 	{ \
+@@ -33,7 +41,7 @@
+ 		int pitch = 100; \
+ 		double pos = 0.0; \
+ 		rb_get_args(argc, argv, "z|iif", &filename, &volume, &pitch, &pos RB_ARG_END); \
+-		shState->audio().entity##Play(filename, volume, pitch, pos); \
++		PLAY_OR_SKIP(shState->audio().entity##Play(filename, volume, pitch, pos)) \
+ 		return Qnil; \
+ 	} \
+ 	RB_METHOD_GUARD_END \
+@@ -57,7 +65,7 @@
+ 		int volume = 100; \
+ 		int pitch = 100; \
+ 		rb_get_args(argc, argv, "z|ii", &filename, &volume, &pitch RB_ARG_END); \
+-		shState->audio().entity##Play(filename, volume, pitch); \
++		PLAY_OR_SKIP(shState->audio().entity##Play(filename, volume, pitch)) \
+ 		return Qnil; \
+ 	} \
+ 	RB_METHOD_GUARD_END \
+@@ -98,7 +106,7 @@ RB_METHOD_GUARD(audio_bgmPlay)
+     double pos = 0.0;
+     VALUE track = Qnil;
+     rb_get_args(argc, argv, "z|iifo", &filename, &volume, &pitch, &pos, &track RB_ARG_END);
+-    shState->audio().bgmPlay(filename, volume, pitch, pos, MAYBE_NIL_TRACK(track));
++    PLAY_OR_SKIP(shState->audio().bgmPlay(filename, volume, pitch, pos, MAYBE_NIL_TRACK(track)))
+     return Qnil;
+ }
+ RB_METHOD_GUARD_END
 diff --git a/binding/filesystem-binding.cpp b/binding/filesystem-binding.cpp
 index 9c479a0..3f85f71 100644
 --- a/binding/filesystem-binding.cpp
@@ -194,10 +240,21 @@ index 4bf99c7..01000de 100644
      }
      
 diff --git a/ios/binding-mri-ios.cpp b/ios/binding-mri-ios.cpp
-index 1da3b5c..397891a 100644
+index 1da3b5c..5a778b1 100644
 --- a/ios/binding-mri-ios.cpp
 +++ b/ios/binding-mri-ios.cpp
-@@ -41,6 +41,7 @@
+@@ -19,6 +19,10 @@
+  ** along with mkxp.  If not, see <http://www.gnu.org/licenses/>.
+  */
+ 
++#include <deque>
++#include <mutex>
++#include <string>
++#include <utility>
+ #include "audio/audio.h"
+ #include "filesystem/filesystem.h"
+ #include "display/graphics.h"
+@@ -41,6 +45,7 @@
  #include "eventthread.h"
  
  #include <vector>
@@ -205,7 +262,7 @@ index 1da3b5c..397891a 100644
  #include <unordered_map>
  #include "util/rapidcsv.h"
  
-@@ -441,8 +442,10 @@ static void mriBindingInit() {
+@@ -441,8 +446,10 @@ static void mriBindingInit() {
          _rb_define_module_function(rb_mKernel, "print", mriPrint);
          _rb_define_module_function(rb_mKernel, "p", mriP);
          
@@ -218,7 +275,7 @@ index 1da3b5c..397891a 100644
          _rb_define_module_function(rb_mKernel, "caller", _kernelCaller);
      }
      
-@@ -1315,6 +1318,27 @@ static void mriBindingInit() {
+@@ -1315,6 +1322,27 @@ static void mriBindingInit() {
              "end\n",
              &state);
  
@@ -246,7 +303,7 @@ index 1da3b5c..397891a 100644
          MKXP_INFO_LOG("Legacy Ruby compatibility shims installed for RGSS%d\n", rgssVer);
      } else {
          MKXP_DEBUG_LOG("Skipping legacy shims for RGSS%d (not needed for VX Ace)\n", rgssVer);
-@@ -1337,6 +1361,17 @@ static void mriBindingInit() {
+@@ -1337,6 +1365,17 @@ static void mriBindingInit() {
          "      false\n"
          "    end\n"
          "\n"
@@ -264,7 +321,7 @@ index 1da3b5c..397891a 100644
          "    def target_for(scope)\n"
          "      scope.is_a?(Module) ? scope : Object\n"
          "    end\n"
-@@ -1356,7 +1391,7 @@ static void mriBindingInit() {
+@@ -1356,7 +1395,7 @@ static void mriBindingInit() {
          "    end\n"
          "\n"
          "    def apply_original_alias(owner, new_name, old_name)\n"
@@ -273,7 +330,7 @@ index 1da3b5c..397891a 100644
          "      owner.__send__(:__mkxpz_original_alias_method__, new_name, old_name)\n"
          "      true\n"
          "    rescue NameError\n"
-@@ -1377,7 +1412,7 @@ static void mriBindingInit() {
+@@ -1377,7 +1416,7 @@ static void mriBindingInit() {
          "        if method_available?(owner, old_name)\n"
          "          if apply_original_alias(owner, new_name, old_name)\n"
          "            log_deferred_alias(owner, new_name, old_name)\n"
@@ -282,7 +339,7 @@ index 1da3b5c..397891a 100644
          "            remaining << [new_name, old_name]\n"
          "          end\n"
          "        else\n"
-@@ -1406,7 +1441,7 @@ static void mriBindingInit() {
+@@ -1406,7 +1445,7 @@ static void mriBindingInit() {
          "      new_name = new_name.to_sym\n"
          "      old_name = old_name.to_sym\n"
          "\n"
@@ -291,7 +348,7 @@ index 1da3b5c..397891a 100644
          "\n"
          "      if method_available?(owner, old_name)\n"
          "        apply_original_alias(owner, new_name, old_name)\n"
-@@ -1432,7 +1467,7 @@ static void mriBindingInit() {
+@@ -1432,7 +1471,7 @@ static void mriBindingInit() {
          "    old_name = old_name.to_sym\n"
          "\n"
          "    if MKXPZAliasCompat.method_available?(self, old_name)\n"
@@ -300,7 +357,7 @@ index 1da3b5c..397891a 100644
          "      __mkxpz_original_alias_method__(new_name, old_name)\n"
          "      self\n"
          "    else\n"
-@@ -3586,6 +3621,37 @@ static std::string fixSpecificScriptErrors(const std::string &script, const char
+@@ -3586,6 +3625,37 @@ static std::string fixSpecificScriptErrors(const std::string &script, const char
          }
      }
  
@@ -338,7 +395,7 @@ index 1da3b5c..397891a 100644
      return result;
  }
  
-@@ -3859,8 +3925,87 @@ static std::string applyTargetedSyntaxRecovery(const std::string& script, const
+@@ -3859,8 +3929,117 @@ static std::string applyTargetedSyntaxRecovery(const std::string& script, const
  
  #define SCRIPT_SECTION_FMT (rgssVer >= 3 ? "{%04ld}" : "Section%03ld")
  
@@ -365,6 +422,34 @@ index 1da3b5c..397891a 100644
 +    return Qnil;
 +}
 +
++// Scripts from the host app (its Cheats page): each is run once by the game's own thread at its
++// next Graphics.update, and the text it returns goes back to the host with the script's number.
++static std::mutex hostScriptMutex;
++static std::deque<std::pair<int, std::string>> hostScripts;
++extern "C" void mkxpz_request_script(int identifier, const char *ruby) {
++    std::lock_guard<std::mutex> lock(hostScriptMutex);
++    hostScripts.emplace_back(identifier, ruby ? ruby : "");
++}
++extern "C" void mkxpz_reset_scripts(void) {
++    std::lock_guard<std::mutex> lock(hostScriptMutex);
++    hostScripts.clear();
++}
++extern "C" void mkxpz_host_script_result(int identifier, const char *result) __attribute__((weak));
++
++static VALUE mkxpzHostTakeScript(VALUE) {
++    std::lock_guard<std::mutex> lock(hostScriptMutex);
++    if (hostScripts.empty()) return Qnil;
++    std::pair<int, std::string> job = hostScripts.front();
++    hostScripts.pop_front();
++    return rb_ary_new3(2, INT2FIX(job.first), rb_utf8_str_new(job.second.data(), (long)job.second.size()));
++}
++static VALUE mkxpzHostScriptResult(VALUE, VALUE identifier, VALUE result) {
++    VALUE text = rb_obj_as_string(result);
++    if (mkxpz_host_script_result)
++        mkxpz_host_script_result(NUM2INT(identifier), StringValueCStr(text));
++    return Qnil;
++}
++
 +// Mouse buttons for GetAsyncKeyState/GetKeyState (VK 1, 2, 4), read from the pointer the host app
 +// feeds (mkxpz_set_library_pointer_state). 1 = pressed.
 +static VALUE mkxpzHostMouseButton(VALUE, VALUE key) {
@@ -383,6 +468,8 @@ index 1da3b5c..397891a 100644
 +    rb_define_module_function(host, "request", RUBY_METHOD_FUNC(mkxpzHostRequest), 0);
 +    rb_define_module_function(host, "take_request", RUBY_METHOD_FUNC(mkxpzHostTakeRequest), 0);
 +    rb_define_module_function(host, "report", RUBY_METHOD_FUNC(mkxpzHostReport), 2);
++    rb_define_module_function(host, "take_script", RUBY_METHOD_FUNC(mkxpzHostTakeScript), 0);
++    rb_define_module_function(host, "script_result", RUBY_METHOD_FUNC(mkxpzHostScriptResult), 2);
 +}
 +
 +static void resetRubyStateFromPreviousGame() {
@@ -426,7 +513,7 @@ index 1da3b5c..397891a 100644
      const Config &conf = shState->rtData().config;
      const std::string &scriptPack = conf.game.scripts;
      MKXP_DEBUG_LOG("Script pack path: %s\n", scriptPack.c_str());
-@@ -3955,6 +4100,8 @@ static void runRMXPScripts(BacktraceData &btData) {
+@@ -3955,6 +4134,8 @@ static void runRMXPScripts(BacktraceData &btData) {
          std::string processedScript = applyScriptPreprocessing(decodeBuffer.c_str(), RSTRING_PTR(scriptName));
          
          rb_ary_store(script, 3, rb_utf8_str_new_cstr(processedScript.c_str()));
@@ -435,7 +522,7 @@ index 1da3b5c..397891a 100644
      }
      
      /* Execute preloaded scripts */
-@@ -4231,6 +4378,228 @@ else
+@@ -4231,6 +4412,414 @@ else
    puts "[MKXP-Z] MiniFFI class not defined yet, skipping patch"
  end
  
@@ -661,10 +748,196 @@ index 1da3b5c..397891a 100644
 +end
 +MKXPZHost.report(0, (defined?(MKXPZQuick) && MKXPZQuick.kind) ? 1 : 0) if defined?(MKXPZHost)
 +
++# ---------- Translation table from the app (MKXPZ_TRANSLATION) ----------
++# A text file of escaped lines, original and translation alternating. Text is swapped as the game
++# draws it: a whole message when the table has it, otherwise line by line; labels one by one.
++# $__mkxpz_text is the table's module for the game that is running (nil for a game without one),
++# so the hook on Bitmap, which outlives a game, costs nothing afterwards.
++# With MKXPZ_TRANSLATION_LIVE=1 the app translates as the game runs: text drawn without a
++# translation is reported to it once (MKXPZHost.script_result with number 0), and it adds the
++# translation to the table (MKXPZText.add), so the next drawing of that text is translated.
++if !defined?(MKXPZText) && (ENV["MKXPZ_TRANSLATION_LIVE"] == "1" ||
++   (ENV["MKXPZ_TRANSLATION"] && !ENV["MKXPZ_TRANSLATION"].empty? && File.file?(ENV["MKXPZ_TRANSLATION"])))
++  module MKXPZText
++    TABLE = {}
++    LIVE = ENV["MKXPZ_TRANSLATION_LIVE"] == "1"
++    REPORTED = {}
++    begin
++      if ENV["MKXPZ_TRANSLATION"] && File.file?(ENV["MKXPZ_TRANSLATION"])
++        rows = File.binread(ENV["MKXPZ_TRANSLATION"]).force_encoding("UTF-8").split("\n", -1)
++        unescape = lambda { |s| s.gsub(/\\(.)/) { $1 == "n" ? "\n" : $1 } }
++        (0...(rows.size / 2)).each { |i| TABLE[unescape.call(rows[i * 2])] = unescape.call(rows[i * 2 + 1]) }
++      end
++    rescue => e
++      puts "[MKXP-Z] Translation table not loaded: #{e.message}"
++    end
++
++    def self.add(raw, translation)
++      TABLE[raw] = translation
++      "ok"
++    end
++
++    # kind: "M" a message window's text, "T" any other text.
++    def self.report(kind, raw, converted = nil)
++      return unless LIVE && raw.is_a?(String) && raw.size > 1 && REPORTED.size < 20000
++      key = kind + raw
++      return if REPORTED[key]
++      REPORTED[key] = true
++      MKXPZHost.script_result(0, kind + "\x1f" + utf8(raw) + "\x1f" + (converted ? utf8(converted.to_s) : ""))
++    rescue
++    end
++
++    def self.utf8(text)
++      text.encoding == Encoding::UTF_8 ? text : text.dup.force_encoding("UTF-8")
++    end
++
++    # One line or label, as it is in the table.
++    def self.lookup(text)
++      return text unless text.is_a?(String) && !text.empty?
++      key = utf8(text)
++      hit = TABLE[key]
++      return hit.dup if hit
++      stripped = key.strip
++      if stripped != key && !stripped.empty? && (inner = TABLE[stripped])
++        return key.sub(stripped) { inner }
++      end
++      text
++    rescue
++      text
++    end
++
++    # A label drawn with draw_text; reported to the app when it has no translation.
++    def self.line(text)
++      result = lookup(text)
++      report("T", text) if LIVE && result.equal?(text)
++      result
++    end
++
++    # A message. With `keep_lines` its number of lines must stay (choices are counted by line).
++    def self.block(text, keep_lines = false)
++      return text unless text.is_a?(String) && !text.empty?
++      key = utf8(text)
++      body = key.sub(/\n+\z/, "")
++      tail = key[body.size..-1].to_s
++      hit = TABLE[body]
++      return hit + tail if hit && (!keep_lines || hit.count("\n") == body.count("\n"))
++      return lookup(body) + tail unless body.include?("\n")
++      body.split("\n", -1).map { |l| lookup(l) }.join("\n") + tail
++    rescue
++      text
++    end
++
++    # VX Ace: messages, choices and help texts all pass through convert_escape_characters.
++    module EscapeHook
++      def convert_escape_characters(text)
++        table = $__mkxpz_text
++        return super unless table
++        translated = table.block(text)
++        result = super(translated)
++        if MKXPZText::LIVE && text.is_a?(String) && translated == MKXPZText.utf8(text)
++          table.report(is_a?(Window_Message) ? "M" : "T", text, result)
++        end
++        result
++      end
++    end
++
++    # VX: the message window builds its text from $game_message.texts.
++    module VXMessageHook
++      def start_message
++        table = $__mkxpz_text
++        message = $game_message
++        if table && message && message.respond_to?(:texts) && message.texts.is_a?(Array) && !message.texts.empty?
++          joined = message.texts.join("\n")
++          has_choices = message.respond_to?(:choice_max) && message.choice_max.to_i > 0
++          translated = table.block(joined, has_choices)
++          if translated == MKXPZText.utf8(joined)
++            table.report("M", joined)
++          else
++            message.texts.replace(translated.split("\n", -1))
++          end
++        end
++        super
++      end
++    end
++
++    # XP: the message window draws $game_temp.message_text.
++    module XPMessageHook
++      def refresh
++        table = $__mkxpz_text
++        temp = $game_temp
++        if table && temp && temp.respond_to?(:message_text) && temp.message_text.is_a?(String)
++          has_choices = temp.respond_to?(:choice_max) && temp.choice_max.to_i > 0
++          translated = table.block(temp.message_text, has_choices)
++          if translated == MKXPZText.utf8(temp.message_text)
++            table.report("M", temp.message_text)
++          else
++            temp.message_text = translated
++          end
++        end
++        super
++      end
++    end
++  end
++
++  if !MKXPZText::TABLE.empty? || MKXPZText::LIVE
++    $__mkxpz_text = MKXPZText
++    unless Bitmap.method_defined?(:__mkxpz_text_hook)
++      Bitmap.prepend(Module.new do
++        def __mkxpz_text_hook; end
++
++        # Labels: menu commands, names, terms. Single characters are left alone: VX and VX Ace draw
++        # messages one character at a time.
++        def draw_text(*args)
++          table = $__mkxpz_text
++          if table
++            index = args[0].is_a?(Rect) ? 1 : 4
++            text = args[index]
++            args[index] = table.line(text) if text.is_a?(String) && text.size > 1
++          end
++          super(*args)
++        end
++
++        def text_size(text)
++          table = $__mkxpz_text
++          super(table && text.is_a?(String) && text.size > 1 ? table.line(text) : text)
++        end
++      end)
++    end
++    if defined?(Window_Base) && (Window_Base.method_defined?(:convert_escape_characters) || Window_Base.private_method_defined?(:convert_escape_characters))
++      Window_Base.prepend(MKXPZText::EscapeHook)
++    elsif defined?(Window_Message) && defined?(Game_Message) && (Window_Message.method_defined?(:start_message) || Window_Message.private_method_defined?(:start_message))
++      Window_Message.prepend(MKXPZText::VXMessageHook)
++    elsif defined?(Window_Message) && Window_Message.method_defined?(:refresh)
++      Window_Message.prepend(MKXPZText::XPMessageHook)
++    end
++    puts "[MKXP-Z] Translation table: #{MKXPZText::TABLE.size} lines"
++  end
++end
++
++# ---------- Scripts from the app (its Cheats page) ----------
++# Run on the game's thread, after a frame was drawn. The hook outlives a game, like Graphics does.
++if defined?(MKXPZHost) && MKXPZHost.respond_to?(:take_script) && !Graphics.singleton_class.method_defined?(:__mkxpz_script_hook)
++  Graphics.singleton_class.prepend(Module.new do
++    def __mkxpz_script_hook; end
++
++    def update(*args)
++      super
++      while (job = MKXPZHost.take_script)
++        result = begin
++          eval(job[1], TOPLEVEL_BINDING).to_s
++        rescue Exception => e
++          "error: #{e.class}: #{e.message}"
++        end
++        MKXPZHost.script_result(job[0], result)
++      end
++    end
++  end)
++end
++
  # ---------- NEW: YEA Debug Extension F10-trap neutralizer ----------
  # Yanfly Engine Ace - Debug Extension hooks Scene_Base#update so that pressing
  # F10 opens an in-game eval window via a Ruby `loop do` that only exits on
-@@ -5036,7 +5405,7 @@ static void mriBindingExecute() {
+@@ -5036,7 +5625,7 @@ static void mriBindingExecute() {
          // We use the volatile stack_anchor_start declared at the top of this function.
          MKXP_DEBUG_LOG("About to call ruby_init_stack with stack anchor at %p...\n", 
                  (void*)&stack_anchor_start);
@@ -673,7 +946,7 @@ index 1da3b5c..397891a 100644
          MKXP_DEBUG_LOG("ruby_init_stack completed");
          
          MKXP_DEBUG_LOG("About to call ruby_init...");
-@@ -5056,9 +5425,13 @@ static void mriBindingExecute() {
+@@ -5056,9 +5645,13 @@ static void mriBindingExecute() {
          MKXP_DEBUG_LOG("Ruby already initialized, skipping init calls");
          // Even when reusing Ruby, we need to ensure the stack is properly anchored
          // This is important for proper GC behavior across game launches
@@ -688,7 +961,7 @@ index 1da3b5c..397891a 100644
      MKXP_DEBUG_LOG("About to call ruby_options...");
      std::vector<const char*> rubyArgsC{"mkxp-z"};
      rubyArgsC.push_back("-e ");
-@@ -5113,6 +5486,7 @@ static void mriBindingExecute() {
+@@ -5113,6 +5706,7 @@ static void mriBindingExecute() {
          shState->rtData().rqTermAck.set();
          return;
      }

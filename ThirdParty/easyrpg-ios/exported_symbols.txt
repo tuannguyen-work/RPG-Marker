@@ -1,0 +1,6 @@
+_easyrpg_run
+_easyrpg_request_exit
+_easyrpg_set_key
+_easyrpg_set_paused
+_easyrpg_set_speed
+_easyrpg_cheat

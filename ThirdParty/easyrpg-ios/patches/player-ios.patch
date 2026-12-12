@@ -1,0 +1,45 @@
+diff --git a/src/output.cpp b/src/output.cpp
+index f12f569..3ced364 100644
+--- a/src/output.cpp
++++ b/src/output.cpp
+@@ -283,22 +283,14 @@ void Output::ErrorStr(std::string const& err) {
+ 	} else {
+ 		// Fallback to Console if the display is not ready yet
+ 		std::cout << error << std::endl;
+-#if defined (PLAYER_NINTENDO) || defined(__vita__)
+-		// stdin is non-blocking
+-		Game_Clock::SleepFor(5s);
+-#elif defined (EMSCRIPTEN)
+-		// Don't show JavaScript Window.prompt from stdin call
+-		std::cout << " Process finished.";
+-#else
+-		std::cout << " Press any key..." << std::endl;
+-		std::cin.get();
+-#endif
+ 	}
++	recursive_call = false;
+ 
+ 	Player::exit_code = EXIT_FAILURE;
+ 
+-	// FIXME: No idea how to indicate error from core in libretro
+-	exit(Player::exit_code);
++	// Embedded in an app: leave the game through the host's call (easyrpg_bridge.cpp) instead of
++	// ending the whole process.
++	throw Output::FatalError{};
+ }
+ 
+ void Output::WarningStr(std::string const& warn) {
+diff --git a/src/output.h b/src/output.h
+index e8ec066..71a0ac1 100644
+--- a/src/output.h
++++ b/src/output.h
+@@ -39,6 +39,9 @@ using LogCallbackFn = void (*)(LogLevel lvl, std::string const& message,
+  * Output Namespace.
+  */
+ namespace Output {
++	/** Thrown by Error() after the message was shown: the host ends the game. */
++	struct FatalError {};
++
+ 	/** @return the configurated log level */
+ 	LogLevel GetLogLevel();
+ 
